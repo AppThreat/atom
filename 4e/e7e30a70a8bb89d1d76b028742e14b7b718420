@@ -1,0 +1,29 @@
+wrapper/nodejs/test/java-command.test.js
+  s_b5affced86454c::t_65bf96a2ae44cf 1-5,7-52
+  s_b5affced86454c::t_477e564c7692cc 6
+wrapper/nodejs/packages/atom/java-command.js
+  s_b5affced86454c::t_e57170028bfb92 1-37
+wrapper/nodejs/packages/atom/index.js
+  s_b5affced86454c::t_bb027df988db2f 9
+  s_b5affced86454c::t_089c3c60f5ba0a 62
+  s_b5affced86454c::t_ef366fdb6d5424 114-120,130-133
+  s_b5affced86454c::t_008f79fc668ebb 15-25
+wrapper/nodejs/packages/atom/package.json
+  s_b5affced86454c::t_b99a5d452f3121 4,35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4ee7e30a70a8bb89d1d76b028742e14b7b718420",
+  "prompts": {},
+  "sessions": {
+    "s_b5affced86454c": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_cc92d870-c4f3-47c7-b100-4345f46e814a",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
