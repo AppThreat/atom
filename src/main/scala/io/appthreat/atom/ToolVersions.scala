@@ -1,5 +1,7 @@
 package io.appthreat.atom
 
+import io.appthreat.x2cpg.utils.ExecutableLookup
+
 import java.nio.charset.StandardCharsets
 import java.nio.file.{Files, Path, Paths, StandardOpenOption}
 import java.util.concurrent.TimeUnit
@@ -50,7 +52,7 @@ object ToolVersions:
     env: Map[String, String] = sys.env,
     os: String = System.getProperty("os.name", ""),
     arch: String = System.getProperty("os.arch", ""),
-    excluded: Seq[Path] = Seq(Paths.get(System.getProperty("user.dir")))
+    excluded: Seq[Path] = Nil
   ): Versions =
     val pkgDir = findAstgen(env, isWindows(os), excluded).flatMap(parsetoolsDir)
     Versions(
@@ -104,14 +106,8 @@ object ToolVersions:
           .filter(_.isAbsolute)
           .map(_.normalize)
 
-  /** Whether `candidate` stays outside every directory of `excluded`, by its path and real path. */
   private def isOutside(candidate: Path, excluded: Seq[Path]): Boolean =
-      excluded.forall { root =>
-          val rootPath = root.toAbsolutePath.normalize
-          val realRoot = Try(rootPath.toRealPath()).getOrElse(rootPath)
-          val real     = Try(candidate.toRealPath()).getOrElse(candidate.toAbsolutePath.normalize)
-          !candidate.toAbsolutePath.normalize.startsWith(rootPath) && !real.startsWith(realRoot)
-      }
+      excluded.isEmpty || ExecutableLookup.isOutside(candidate, excluded)
 
   private def onPath(
     env: Map[String, String],
@@ -174,9 +170,9 @@ object ToolVersions:
   ): Option[Path] =
     val bin = if isWindows(os) then "parsa.exe" else "parsa"
     val fromEnv =
-        env.get("ASTGEN_NATIVE_BIN").filter(_.nonEmpty).map(Paths.get(_)).filter(
-          Files.isRegularFile(_)
-        ).filter(isOutside(_, excluded))
+        // a relative ASTGEN_NATIVE_BIN would name a file in the working directory
+        env.get("ASTGEN_NATIVE_BIN").filter(_.nonEmpty).flatMap(p => Try(Paths.get(p)).toOption)
+            .filter(p => p.isAbsolute && Files.isRegularFile(p) && isOutside(p, excluded))
     def packaged =
         for
           dir  <- pkgDir

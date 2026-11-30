@@ -1212,7 +1212,12 @@ object Atom:
         parseReportContext = None
         try
           val result = runParsed(args.toList)
-          ToolVersions.appendToPerfReport(ToolVersions.current())
+          // a tool inside the scanned input is not reported as the one the run used
+          ToolVersions.appendToPerfReport(
+            ToolVersions.current(excluded =
+                parseReportContext.map(_._2).filter(_.nonEmpty).map(java.nio.file.Paths.get(_)).toSeq
+            )
+          )
           result
         finally writeParseReport()
   end run
