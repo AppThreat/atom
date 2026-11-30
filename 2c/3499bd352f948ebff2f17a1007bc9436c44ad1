@@ -1,0 +1,30 @@
+src/test/scala/io/appthreat/atom/HelperCommandTests.scala
+  s_b5affced86454c::t_2a754fed9484f3 32-33
+  s_b5affced86454c::t_44c398fd9b6fdd 9-12,27,29,34,40-45,51-83,107,110-119
+src/main/scala/io/appthreat/atom/Atom.scala
+  s_b5affced86454c::t_52ee383332354e 1599-1604,2062-2067
+src/main/scala/io/appthreat/atom/ToolVersions.scala
+  s_b5affced86454c::t_33fb5905a38a53 52-53,55,62
+  s_b5affced86454c::t_32e348a85e55ad 94-97,104-120,123,125-131
+  s_b5affced86454c::t_5e7846472e3cc7 172-173,179,192
+src/main/scala/io/appthreat/atom/HelperCommand.scala
+  s_b5affced86454c::t_a1e080ebc53c9f 27-28,35-36
+  s_b5affced86454c::t_6867fda4c98ea6 38-43,45-48
+  s_b5affced86454c::t_cac3e18658de51 3,5,12-22,26,30,33-34,37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2c3499bd352f948ebff2f17a1007bc9436c44ad1",
+  "prompts": {},
+  "sessions": {
+    "s_b5affced86454c": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_cc92d870-c4f3-47c7-b100-4345f46e814a",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
