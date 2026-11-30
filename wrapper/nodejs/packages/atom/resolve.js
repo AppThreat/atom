@@ -1,6 +1,8 @@
 import { dirname, join, sep } from "node:path";
 import fs from "node:fs";
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { resolveProgramPath } from "./java-command.js";
 import { fileURLToPath } from "node:url";
 
 const SELF_DIR = dirname(fileURLToPath(import.meta.url));
@@ -38,7 +40,13 @@ export function getLinuxLibc() {
   }
 
   try {
-    const lddOutput = execSync("ldd --version", { stdio: ["ignore", "pipe", "ignore"] }).toString();
+    const ldd = resolveProgramPath("ldd");
+    const lddOutput = ldd
+      ? execFileSync(ldd, ["--version"], {
+          cwd: tmpdir(),
+          stdio: ["ignore", "pipe", "ignore"]
+        }).toString()
+      : "";
     if (lddOutput.includes("musl")) {
       return "musl";
     }
@@ -176,9 +184,21 @@ function queriedGlobalRoots() {
     return _queriedGlobalRoots;
   }
   const roots = new Set();
-  for (const cmd of ["npm root -g", "pnpm root -g"]) {
+  for (const name of ["npm", "pnpm"]) {
     try {
-      const out = execSync(cmd, {
+      // Started by absolute path, from a directory that is not the scanned project. npm and
+      // pnpm are .cmd scripts on Windows, which only cmd.exe can start.
+      const program = resolveProgramPath(name);
+      if (!program) {
+        continue;
+      }
+      const isBatch = /\.(cmd|bat)$/i.test(program);
+      const systemRoot = process.env.SystemRoot || "C:\\Windows";
+      const [file, args] = isBatch
+        ? [join(systemRoot, "System32", "cmd.exe"), ["/d", "/c", "call", program, "root", "-g"]]
+        : [program, ["root", "-g"]];
+      const out = execFileSync(file, args, {
+        cwd: tmpdir(),
         stdio: ["ignore", "pipe", "ignore"],
         encoding: "utf8"
       }).trim();

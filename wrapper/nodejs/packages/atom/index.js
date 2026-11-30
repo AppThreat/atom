@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { locateAtomBinary, describeAtomSearch } from "./resolve.js";
-import { resolveJavaPath } from "./java-command.js";
+import { absolutePathDirectories, resolveJavaPath } from "./java-command.js";
 import { splitRuntimeOptions, superviseRuntime } from "./supervise.js";
 
 export { TIMEOUT_EXIT_CODE } from "./supervise.js";
@@ -16,9 +16,9 @@ const isWin = _platform() === "win32";
 // On Windows the JVM and its children search the working directory of the process that starts
 // them for a program named without a path, and that working directory is the scanned project.
 // The variable takes effect in the environment of the process doing the lookup, so setting it
-// here stops this process and every child inheriting this environment from searching. Every
-// program this module starts is named by absolute path anyway; this is defence in depth for
-// what the JVM itself starts.
+// here stops this process and every child inheriting this environment from searching. The
+// programs this package starts are named by absolute path; this is defence in depth for what
+// the JVM and its children start.
 if (isWin && process.env.NoDefaultCurrentDirectoryInExePath === undefined) {
   process.env.NoDefaultCurrentDirectoryInExePath = "1";
 }
@@ -59,7 +59,11 @@ if (provider) {
 }
 
 function detectJava() {
-  const result = spawnSync(resolveJavaPath(), ["-version"], {
+  const java = resolveJavaPath();
+  if (!java) {
+    return false;
+  }
+  const result = spawnSync(java, ["-version"], {
     encoding: "utf-8"
   });
   return result.status === 0 && !result.error;
@@ -111,13 +115,12 @@ export const executeAtom = (atomArgs) => {
   if (!detectJava()) {
     const atomJavaHome = process.env.ATOM_JAVA_HOME || process.env.JAVA_HOME;
     if (atomJavaHome) {
-      // Appending without a trailing delimiter: an empty PATH entry means the working
-      // directory on POSIX, and this directory is the scanned project.
-      const currentPath = process.env.PATH || "";
-      const trimmedPath = currentPath.endsWith(delimiter)
-        ? currentPath.slice(0, -delimiter.length)
-        : currentPath;
-      process.env.PATH = join(atomJavaHome, "bin") + delimiter + trimmedPath;
+      // Only absolute entries are kept: an empty PATH entry means the working directory on
+      // POSIX, and this directory is the scanned project.
+      process.env.PATH = [
+        join(atomJavaHome, "bin"),
+        ...absolutePathDirectories(process.env.PATH)
+      ].join(delimiter);
       env.PATH = process.env.PATH;
     } else {
       console.warn(
@@ -128,15 +131,16 @@ export const executeAtom = (atomArgs) => {
   }
 
   // The JVM starts by absolute path: JAVA_HOME's java when there is one, else the java found
-  // in the absolute PATH directories (never the bare name, which the working directory could
-  // supply on Windows).
-  let JAVACMD = resolveJavaCommand();
-  if (process.env.JAVA_HOME) {
-    JAVACMD = join(
-      process.env.JAVA_HOME,
-      "bin",
-      "java" + (isWin ? ".exe" : "")
+  // in the absolute PATH directories (never a bare name, which the working directory could
+  // supply).
+  const JAVACMD = process.env.JAVA_HOME
+    ? join(process.env.JAVA_HOME, "bin", "java" + (isWin ? ".exe" : ""))
+    : resolveJavaPath();
+  if (!JAVACMD) {
+    console.warn(
+      "java was not found in the absolute PATH directories. Set JAVA_HOME, or install JDK version 21 or higher."
     );
+    process.exit(1);
   }
 
   // Runtime options given in front of the atom arguments belong to the JVM. They come after
