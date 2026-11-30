@@ -111,9 +111,9 @@ class ToolVersionsTests extends AnyFunSuite with Matchers:
   test("ASTGEN_NATIVE_BIN inside the scanned project is ignored"):
     assume(!Properties.isWin)
     withDir { root =>
-      val pkg     = parsetools(root.resolve("pt"), "2.0.0")
-      val bin     = Files.createDirectories(root.resolve("bin"))
-      val scan    = Files.createDirectories(root.resolve("project"))
+      val pkg  = parsetools(root.resolve("pt"), "2.0.0")
+      val bin  = Files.createDirectories(root.resolve("bin"))
+      val scan = Files.createDirectories(root.resolve("project"))
       Files.createSymbolicLink(bin.resolve("astgen"), pkg.resolve("astgen.js"))
       val planted = fakeParsa(scan.resolve("parsa"), "9.9.9")
       val v = ToolVersions.current(

@@ -6,10 +6,9 @@ import org.scalatest.matchers.should.Matchers
 
 import java.nio.file.attribute.PosixFilePermissions
 
-/** [[HelperCommand]] starts `atom-tools` and `scalasem` with an argument vector whose first
-  * element is always an absolute path found outside the scanned project, so shell syntax in a
-  * scanned path stays part of one argument and no program is ever looked up in the working
-  * directory.
+/** [[HelperCommand]] starts `atom-tools` and `scalasem` with an argument vector whose first element
+  * is always an absolute path found outside the scanned project, so shell syntax in a scanned path
+  * stays part of one argument and no program is ever looked up in the working directory.
   */
 class HelperCommandTests extends AnyFunSuite with Matchers:
 

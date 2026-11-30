@@ -93,9 +93,9 @@ object ToolVersions:
           .flatMap(p => Option(p.getImplementationVersion))
           .getOrElse("unknown")
 
-  /** The absolute directories a `PATH` value lists. A relative entry (or an empty one, which
-    * POSIX reads as the working directory) depends on where this process was started - the
-    * scanned project - and is skipped.
+  /** The absolute directories a `PATH` value lists. A relative entry (or an empty one, which POSIX
+    * reads as the working directory) depends on where this process was started - the scanned
+    * project - and is skipped.
     */
   private def pathDirs(env: Map[String, String]): Seq[Path] =
       env.collectFirst { case (k, v) if k.equalsIgnoreCase("PATH") => v }
@@ -123,8 +123,11 @@ object ToolVersions:
     windows: Boolean,
     excluded: Seq[Path] = Nil
   ): Option[Path] =
-      onPath(env, if windows then Seq("astgen.cmd", "astgen.exe", "astgen") else Seq("astgen"),
-          excluded)
+      onPath(
+        env,
+        if windows then Seq("astgen.cmd", "astgen.exe", "astgen") else Seq("astgen"),
+        excluded
+      )
 
   /** The atom-parsetools package directory for the `astgen` command found on the PATH. */
   private[atom] def parsetoolsDir(astgen: Path): Option[Path] =

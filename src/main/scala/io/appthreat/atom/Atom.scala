@@ -2080,6 +2080,7 @@ object Atom:
             println(
               s"Failed to run scalasem. Use the atom container image and re-run this command. Exception: ${exception.getMessage}"
             )
+  end handleScalaSemantics
 
   private def scalaSemanticsWorkDir(config: BaseConfig): String =
       sys.env.getOrElse("ATOM_SCALASEM_WORK_DIR", config.inputPath.pathAsString)

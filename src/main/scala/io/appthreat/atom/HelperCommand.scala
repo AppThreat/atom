@@ -9,13 +9,13 @@ import scala.util.{Failure, Try}
   * argument per array element and no shell, so a path or name in an argument is never parsed as
   * shell syntax.
   *
-  * The program is resolved with [[ExecutableLookup.command]] on every operating system: a bare
-  * name comes from the absolute `PATH` directories only, outside `excluded` (the scanned project,
-  * and for `scalasem` its work directory). Nothing is looked up in the working directory, which
-  * is where the operating system searches first on Windows and which is the scanned project: the
-  * JDK resolves a bare name against the parent process's working directory before `PATH`. A
-  * helper that is not found there fails with a message naming the miss instead of handing a bare
-  * name to the operating system.
+  * The program is resolved with [[ExecutableLookup.command]] on every operating system: a bare name
+  * comes from the absolute `PATH` directories only, outside `excluded` (the scanned project, and
+  * for `scalasem` its work directory). Nothing is looked up in the working directory, which is
+  * where the operating system searches first on Windows and which is the scanned project: the JDK
+  * resolves a bare name against the parent process's working directory before `PATH`. A helper that
+  * is not found there fails with a message naming the miss instead of handing a bare name to the
+  * operating system.
   *
   * On Windows a batch script (`npm` installs its commands as `.cmd`) runs through the absolute
   * `cmd.exe`, which expands `%` and treats `"`, `^`, `&`, `|`, `<` and `>` specially even inside
