@@ -3,7 +3,7 @@ package io.appthreat.atom
 import org.scalatest.funsuite.AnyFunSuite
 import org.scalatest.matchers.should.Matchers
 
-import java.nio.file.{Files, Path}
+import java.nio.file.{Files, Path, Paths}
 import java.nio.file.attribute.PosixFilePermissions
 import scala.util.Properties
 
@@ -95,6 +95,35 @@ class ToolVersionsTests extends AnyFunSuite with Matchers:
       val v = ToolVersions.current(env(root), "Linux", "amd64")
       v.atomParsetools shouldBe None
       v.lines(2) should startWith("atom-parsetools not found")
+    }
+
+  test("a relative PATH entry, which the lookup reads as the working directory, is skipped"):
+    assume(!Properties.isWin)
+    withDir { root =>
+      val pkg = parsetools(root.resolve("pt"), "2.0.0")
+      val bin = Files.createDirectories(root.resolve("bin"))
+      Files.createSymbolicLink(bin.resolve("astgen"), pkg.resolve("astgen.js"))
+      val relative = Paths.get("").toAbsolutePath.relativize(bin).toString
+      ToolVersions.findAstgen(Map("PATH" -> relative), windows = false) shouldBe None
+      ToolVersions.findAstgen(env(bin), windows = false) shouldBe Some(bin.resolve("astgen"))
+    }
+
+  test("ASTGEN_NATIVE_BIN inside the scanned project is ignored"):
+    assume(!Properties.isWin)
+    withDir { root =>
+      val pkg     = parsetools(root.resolve("pt"), "2.0.0")
+      val bin     = Files.createDirectories(root.resolve("bin"))
+      val scan    = Files.createDirectories(root.resolve("project"))
+      Files.createSymbolicLink(bin.resolve("astgen"), pkg.resolve("astgen.js"))
+      val planted = fakeParsa(scan.resolve("parsa"), "9.9.9")
+      val v = ToolVersions.current(
+        env(bin) + ("ASTGEN_NATIVE_BIN" -> planted.toString),
+        "Linux",
+        "aarch64",
+        excluded = Seq(scan)
+      )
+      v.atomParsetools.map(_.version) shouldBe Some("2.0.0")
+      v.parsa shouldBe None
     }
 
   test("platform package names match astgen's"):
