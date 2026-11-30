@@ -1,0 +1,20 @@
+src/test/scala/io/appthreat/atom/ToolVersionsTests.scala
+  s_b5affced86454c::t_4de0f3b88fbba8 6,100-127
+  s_b5affced86454c::t_60f774eb6469c9 128
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "581cfc35b3dcd0b5ac3aaca23ceefffcfeb0ec52",
+  "prompts": {},
+  "sessions": {
+    "s_b5affced86454c": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_cc92d870-c4f3-47c7-b100-4345f46e814a",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
