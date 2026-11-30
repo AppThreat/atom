@@ -1596,7 +1596,12 @@ object Atom:
           s"$atomToolsWorkDir${java.io.File.separator}$openapiFileName"
         )
         println(("atom-tools" +: toolArgs).mkString(" "))
-        HelperCommand.run("atom-tools", toolArgs, atomToolsWorkDir) match
+        HelperCommand.run(
+          "atom-tools",
+          toolArgs,
+          atomToolsWorkDir,
+          excluded = Seq(config.inputPath.path, File(atomToolsWorkDir).path)
+        ) match
           case Success(_) =>
               println(s"$openapiFileName created successfully.")
           case Failure(exception) =>
@@ -2054,7 +2059,12 @@ object Atom:
     if isScalaSemanticsSliceReusable(semanticSlicesFile, workDir) then
       println(s"Semantic slices file '$semanticSlicesFile' reused.")
     else
-      HelperCommand.run("scalasem", Seq(workDir, semanticSlicesFile), workDir) match
+      HelperCommand.run(
+        "scalasem",
+        Seq(workDir, semanticSlicesFile),
+        workDir,
+        excluded = Seq(config.inputPath.path, File(workDir).path)
+      ) match
         case Success(_) =>
             if File(semanticSlicesFile).exists then
               println(s"Semantic slices file '$semanticSlicesFile' created successfully.")
