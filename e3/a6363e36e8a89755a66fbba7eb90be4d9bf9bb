@@ -1,0 +1,20 @@
+src/test/scala/io/appthreat/atom/CryptoAndExpressWorkflowTests.scala
+  s_c0ec28ee5ae4b4::t_2ee69d9ba82483 19-23
+  s_c0ec28ee5ae4b4::t_6021cf9b3d3209 1-18,24-302
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e3a6363e36e8a89755a66fbba7eb90be4d9bf9bb",
+  "prompts": {},
+  "sessions": {
+    "s_c0ec28ee5ae4b4": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_5bf718f7-1991-4bcd-a737-0d66e9396776",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
