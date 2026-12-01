@@ -985,10 +985,15 @@ object ReachableSlicing:
         ))
       else if PYTHON_LANGUAGES.contains(language) then
         List(atom.tag.name(CRYPTO_GENERATE_TAG).call.reachableByFlows(
-          atom.tag.name(CRYPTO_ALGORITHM_TAG).call
+          atom.tag.name(CRYPTO_ALGORITHM_TAG).call,
+          atom.tag.name(CRYPTO_ALGORITHM_TAG).literal
         ))
       else
-        List.empty
+        List(atom.tag.name(CRYPTO_GENERATE_TAG).call.reachableByFlows(
+          atom.tag.name(CRYPTO_ALGORITHM_TAG).literal,
+          atom.tag.name(CRYPTO_ALGORITHM_TAG).call,
+          atom.tag.name(CRYPTO_ALGORITHM_TAG).identifier
+        ))
 
   private def collectLanguageSpecificFlows(
     atom: Cpg,
