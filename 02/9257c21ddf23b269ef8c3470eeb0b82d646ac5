@@ -1,0 +1,27 @@
+src/main/resources/META-INF/native-image/reachability-metadata.json
+  s_c0ec28ee5ae4b4::t_2a6510e49a8fd2 52,57,62,97,137,152,157,162,167,172,177,182,187,192,207,212,217,222,227,232,237,242,247,252,257,267,272,282,287,292,297,302,307,322,327,337,352,357,362,367,372,382,387,392,402,412,417,422,427,432,437,442,447,457,462,467,472,477,487,492,502,507,512,517,522,527,542,547,557,562,567,582,5565
+docs/docs/cli.md
+  s_c0ec28ee5ae4b4::t_0ce4c91a11e8e5 821
+ci/trace-native-image.sh
+  s_c0ec28ee5ae4b4::t_e8cc8041d258b0 17-18
+ci/native-smoke.sh
+  s_c0ec28ee5ae4b4::t_0dc52a730bbf33 193-250
+src/test/scala/io/appthreat/atom/NativeImageReflectionTests.scala
+  s_c0ec28ee5ae4b4::t_e1e8de58ca6399 80-92,102,105-107,114,116-126
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "029257c21ddf23b269ef8c3470eeb0b82d646ac5",
+  "prompts": {},
+  "sessions": {
+    "s_c0ec28ee5ae4b4": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_5bf718f7-1991-4bcd-a737-0d66e9396776",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
