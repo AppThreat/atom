@@ -1,0 +1,21 @@
+wrapper/nodejs/packages/atom/package.json
+  s_c0ec28ee5ae4b4::t_3eb2eb6c422a13 3
+build.sbt
+  s_c0ec28ee5ae4b4::t_b39d9fc1949845 3,6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "96316ba1e0b8899404bd59d40109a77920497005",
+  "prompts": {},
+  "sessions": {
+    "s_c0ec28ee5ae4b4": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_5bf718f7-1991-4bcd-a737-0d66e9396776",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
