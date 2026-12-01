@@ -1,0 +1,19 @@
+src/main/scala/io/appthreat/atom/slicing/ReachableSlicing.scala
+  s_c0ec28ee5ae4b4::t_de285a84711bbd 988-989,992-996
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "83bea09d156b94ed00a2327971aa750ddb821121",
+  "prompts": {},
+  "sessions": {
+    "s_c0ec28ee5ae4b4": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_5bf718f7-1991-4bcd-a737-0d66e9396776",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
