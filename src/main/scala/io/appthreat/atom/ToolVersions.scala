@@ -1,5 +1,7 @@
 package io.appthreat.atom
 
+import io.appthreat.x2cpg.utils.ExecutableLookup
+
 import java.nio.charset.StandardCharsets
 import java.nio.file.{Files, Path, Paths, StandardOpenOption}
 import java.util.concurrent.TimeUnit
@@ -49,16 +51,17 @@ object ToolVersions:
   def current(
     env: Map[String, String] = sys.env,
     os: String = System.getProperty("os.name", ""),
-    arch: String = System.getProperty("os.arch", "")
+    arch: String = System.getProperty("os.arch", ""),
+    excluded: Seq[Path] = Nil
   ): Versions =
-    val pkgDir = findAstgen(env, isWindows(os)).flatMap(parsetoolsDir)
+    val pkgDir = findAstgen(env, isWindows(os), excluded).flatMap(parsetoolsDir)
     Versions(
       versionOf(Atom.getClass),
       versionOf(classOf[io.appthreat.x2cpg.passes.taggers.ChennaiTagsPass]),
       pkgDir.flatMap(dir =>
           packageVersion(dir.resolve("package.json")).map(v => Found(v, Some(dir)))
       ),
-      findParsa(env, pkgDir, os, arch).map(bin =>
+      findParsa(env, pkgDir, os, arch, excluded).map(bin =>
           Found(parsaVersion(bin).getOrElse("unknown"), Some(bin))
       )
     )
@@ -90,20 +93,41 @@ object ToolVersions:
           .flatMap(p => Option(p.getImplementationVersion))
           .getOrElse("unknown")
 
+  /** The absolute directories a `PATH` value lists. A relative entry (or an empty one, which POSIX
+    * reads as the working directory) depends on where this process was started - the scanned
+    * project - and is skipped.
+    */
   private def pathDirs(env: Map[String, String]): Seq[Path] =
       env.collectFirst { case (k, v) if k.equalsIgnoreCase("PATH") => v }
           .toSeq
           .flatMap(_.split(java.io.File.pathSeparator))
           .filter(_.nonEmpty)
           .flatMap(d => Try(Paths.get(d)).toOption)
+          .filter(_.isAbsolute)
+          .map(_.normalize)
 
-  private def onPath(env: Map[String, String], names: Seq[String]): Option[Path] =
+  private def isOutside(candidate: Path, excluded: Seq[Path]): Boolean =
+      excluded.isEmpty || ExecutableLookup.isOutside(candidate, excluded)
+
+  private def onPath(
+    env: Map[String, String],
+    names: Seq[String],
+    excluded: Seq[Path] = Nil
+  ): Option[Path] =
       pathDirs(env).iterator
           .flatMap(d => names.iterator.map(d.resolve))
-          .find(Files.isRegularFile(_))
+          .find(p => Files.isRegularFile(p) && isOutside(p, excluded))
 
-  private[atom] def findAstgen(env: Map[String, String], windows: Boolean): Option[Path] =
-      onPath(env, if windows then Seq("astgen.cmd", "astgen.exe", "astgen") else Seq("astgen"))
+  private[atom] def findAstgen(
+    env: Map[String, String],
+    windows: Boolean,
+    excluded: Seq[Path] = Nil
+  ): Option[Path] =
+      onPath(
+        env,
+        if windows then Seq("astgen.cmd", "astgen.exe", "astgen") else Seq("astgen"),
+        excluded
+      )
 
   /** The atom-parsetools package directory for the `astgen` command found on the PATH. */
   private[atom] def parsetoolsDir(astgen: Path): Option[Path] =
@@ -144,13 +168,14 @@ object ToolVersions:
     env: Map[String, String],
     pkgDir: Option[Path],
     os: String,
-    arch: String
+    arch: String,
+    excluded: Seq[Path] = Nil
   ): Option[Path] =
     val bin = if isWindows(os) then "parsa.exe" else "parsa"
     val fromEnv =
-        env.get("ASTGEN_NATIVE_BIN").filter(_.nonEmpty).map(Paths.get(_)).filter(
-          Files.isRegularFile(_)
-        )
+        // a relative ASTGEN_NATIVE_BIN would name a file in the working directory
+        env.get("ASTGEN_NATIVE_BIN").filter(_.nonEmpty).flatMap(p => Try(Paths.get(p)).toOption)
+            .filter(p => p.isAbsolute && Files.isRegularFile(p) && isOutside(p, excluded))
     def packaged =
         for
           dir  <- pkgDir
@@ -163,7 +188,7 @@ object ToolVersions:
             dir.resolveSibling(name).resolve("bin").resolve(bin)
           ).find(Files.isRegularFile(_))
         yield p
-    fromEnv.orElse(packaged).orElse(onPath(env, Seq(bin)))
+    fromEnv.orElse(packaged).orElse(onPath(env, Seq(bin), excluded))
   end findParsa
 
   /** `parsa --version` prints "<version> (TypeScript <commit>)". */

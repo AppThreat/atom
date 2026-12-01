@@ -75,6 +75,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - uses: ./.github/actions/maven-central-mirror
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           repository: 'ShiftLeftSecurity/shiftleft-java-example'
@@ -193,6 +194,10 @@ jobs:
         run: brew install sbt
         if: runner.os == 'macOS'
       - uses: ./.github/actions/github-packages
+        with:
+          # Temporary: chen 4.0.6 is not released yet. Build the chen fix branch until it
+          # merges, then main until the release.
+          chen-ref: main
       - run: |
           sbt --server "stage; createDistribution"
           python -m pip install atom-tools

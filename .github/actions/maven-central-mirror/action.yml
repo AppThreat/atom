@@ -1,0 +1,14 @@
+name: Maven Central through Google's mirror
+description: >-
+  Routes the job's Maven Central traffic through Google's mirror of Maven Central, which serves the
+  same artifacts. Central answers HTTP 429 to the shared addresses of GitHub-hosted runners, and
+  `cs install` (coursier/setup-action) and the sbt launcher fetch from Central whatever
+  COURSIER_REPOSITORIES says. Sets COURSIER_MIRRORS and MVNW_REPOURL for the rest of the job,
+  mirrors `central` in ~/.m2/settings.xml and adds a Gradle init script. Run it before any step
+  that resolves from Central. Self-hosted runners keep their own configuration.
+runs:
+  using: composite
+  steps:
+    - name: Route Maven Central through Google's mirror
+      shell: bash
+      run: node "$GITHUB_ACTION_PATH/maven-central-mirror.mjs"

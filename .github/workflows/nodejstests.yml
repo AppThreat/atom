@@ -66,6 +66,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
+      - uses: ./.github/actions/maven-central-mirror
       - name: Use Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
         with:
@@ -147,6 +148,10 @@ jobs:
           sudo apt install -y zlib1g php-zip
         if: runner.os == 'Linux'
       - uses: ./.github/actions/github-packages
+        with:
+          # Temporary: chen 4.0.6 is not released yet. Build the chen fix branch until it
+          # merges, then main until the release.
+          chen-ref: main
       - name: atom node tests
         run: |
           sbt --server "stage; createDistribution"
@@ -190,6 +195,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
+      - uses: ./.github/actions/maven-central-mirror
       - name: Use Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
         with:
@@ -241,6 +247,10 @@ jobs:
         with:
           apps: scala3 scalac
       - uses: ./.github/actions/github-packages
+        with:
+          # Temporary: chen 4.0.6 is not released yet. Build the chen fix branch until it
+          # merges, then main until the release.
+          chen-ref: main
       - name: build
         shell: pwsh
         run: |

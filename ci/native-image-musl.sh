@@ -118,6 +118,15 @@ mkdir -p "${SBT_CACHE_DIR}" "${IVY_CACHE_DIR}" "${COURSIER_CACHE_DIR}" "${BOOT_C
 
 OUTPUT_ABS="${REPO_ROOT}/${OUTPUT}"
 
+# When the maven-central-mirror action set COURSIER_MIRRORS, the container fetches the sbt launcher
+# and its Maven Central dependencies through the same mirror as the host.
+MAVEN_CENTRAL="https://repo1.maven.org/maven2"
+MIRROR_ARGS=()
+if [[ -n "${COURSIER_MIRRORS:-}" && -f "${COURSIER_MIRRORS}" ]]; then
+  MAVEN_CENTRAL="$(sed -n 's/^central\.to=//p' "${COURSIER_MIRRORS}")"
+  MIRROR_ARGS=(-e COURSIER_MIRRORS=/tmp/coursier-mirror.properties -v "${COURSIER_MIRRORS}:/tmp/coursier-mirror.properties:ro")
+fi
+
 echo "Building linux/${ARCH} musl native image with ${ENGINE} using ${IMAGE}"
 
 "${ENGINE}" run --rm \
@@ -127,6 +136,8 @@ echo "Building linux/${ARCH} musl native image with ${ENGINE} using ${IMAGE}"
   -e GITHUB_TOKEN="${GITHUB_TOKEN}" \
   -e ATOM_GRAALVM_LIBC=musl \
   -e COURSIER_CACHE=/tmp/home/.cache/coursier \
+  -e MAVEN_CENTRAL="${MAVEN_CENTRAL}" \
+  ${MIRROR_ARGS[@]+"${MIRROR_ARGS[@]}"} \
   -v "${REPO_ROOT}:/workspace" \
   -v "${SBT_CACHE_DIR}:/tmp/home/.sbt" \
   -v "${IVY_CACHE_DIR}:/tmp/home/.ivy2" \
@@ -138,7 +149,7 @@ echo "Building linux/${ARCH} musl native image with ${ENGINE} using ${IMAGE}"
     set -euo pipefail
     microdnf install -y git findutils tar gzip unzip which >/dev/null
     if [ ! -f /usr/local/bin/sbt-launch.jar ]; then
-      curl -fsSL https://repo1.maven.org/maven2/org/scala-sbt/sbt-launch/1.12.11/sbt-launch-1.12.11.jar -o /usr/local/bin/sbt-launch.jar
+      curl -fsSL "${MAVEN_CENTRAL}/org/scala-sbt/sbt-launch/1.12.11/sbt-launch-1.12.11.jar" -o /usr/local/bin/sbt-launch.jar
     fi
     # Java takes user.home from the passwd entry (/root), not from HOME, so without it sbt misses
     # the Ivy repository mounted under HOME, and with it the locally published chen.

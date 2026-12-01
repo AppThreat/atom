@@ -79,6 +79,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - uses: ./.github/actions/maven-central-mirror
       - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78  # v6.2.0
         if: env.CODE == 'true'
         with:
@@ -95,6 +96,10 @@ jobs:
         if: env.CODE == 'true'
       - uses: ./.github/actions/github-packages
         if: env.CODE == 'true'
+        with:
+          # Temporary: chen 4.0.6 is not released yet. Build the chen fix branch until it
+          # merges, then main until the release.
+          chen-ref: main
       # Before `sbt test`: the C frontend workflow tests cancel their EDG cases without edga
       - uses: ./.github/actions/edga
         if: env.CODE == 'true'
@@ -121,6 +126,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - uses: ./.github/actions/maven-central-mirror
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           repository: 'juice-shop/juice-shop'
@@ -137,6 +143,10 @@ jobs:
           package-manager-cache: false
       - uses: coursier/cache-action@ee0650f98295f27a505e4bfd284c9bfaa913a465  # v9.0.1
       - uses: ./.github/actions/github-packages
+        with:
+          # Temporary: chen 4.0.6 is not released yet. Build the chen fix branch until it
+          # merges, then main until the release.
+          chen-ref: main
       # Before `sbt test`: the workflow tests probe for astgen and cancel without it
       - uses: ./.github/actions/parsetools-from-main
       # only the JavaScript groups of the cross-language suite: a checkout of atom-parsetools has no
@@ -159,6 +169,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - uses: ./.github/actions/maven-central-mirror
       - uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199  # v1.338.0
         with:
           ruby-version: '4.0.5'
@@ -219,6 +230,10 @@ jobs:
         with:
           apps: scala3 scalac
       - uses: ./.github/actions/github-packages
+        with:
+          # Temporary: chen 4.0.6 is not released yet. Build the chen fix branch until it
+          # merges, then main until the release.
+          chen-ref: main
       # Before `sbt test`: the C frontend workflow tests cancel their EDG cases without edga
       - uses: ./.github/actions/edga
       - run: |

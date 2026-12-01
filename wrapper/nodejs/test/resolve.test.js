@@ -7,6 +7,10 @@ import { fileURLToPath } from "node:url";
 import { resolveAtomProvider, locateAtomBinary } from "../packages/atom/resolve.js";
 
 const RESOLVE_SRC = fileURLToPath(new URL("../packages/atom/resolve.js", import.meta.url));
+// resolve.js imports its program lookup from this sibling module
+const JAVA_COMMAND_SRC = fileURLToPath(
+  new URL("../packages/atom/java-command.js", import.meta.url)
+);
 
 test("resolveAtomProvider mappings", () => {
   assert.deepEqual(resolveAtomProvider({ platform: "win32", arch: "x64" }), {
@@ -109,6 +113,7 @@ test("locateAtomBinary across package-manager layouts", async () => {
   const placeParent = (atomDir) => {
     fs.mkdirSync(atomDir, { recursive: true });
     fs.copyFileSync(RESOLVE_SRC, path.join(atomDir, "resolve.js"));
+    fs.copyFileSync(JAVA_COMMAND_SRC, path.join(atomDir, "java-command.js"));
     fs.writeFileSync(path.join(atomDir, "package.json"), '{"version":"3.0.0"}\n');
   };
   const locate = async (atomDir, opts) => {
@@ -192,6 +197,7 @@ test("locateAtomBinary finds global install via argv[1] prefix", async () => {
     const srcDir = path.join(tmp, "checkout", "wrapper", "nodejs", "packages", "atom");
     fs.mkdirSync(srcDir, { recursive: true });
     fs.copyFileSync(RESOLVE_SRC, path.join(srcDir, "resolve.js"));
+    fs.copyFileSync(JAVA_COMMAND_SRC, path.join(srcDir, "java-command.js"));
     fs.writeFileSync(path.join(srcDir, "package.json"), '{"version":"3.0.0"}\n');
 
     // Global prefix with the bin shim and the jar package under lib/node_modules.

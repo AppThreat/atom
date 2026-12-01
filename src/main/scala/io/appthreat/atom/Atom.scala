@@ -1212,7 +1212,12 @@ object Atom:
         parseReportContext = None
         try
           val result = runParsed(args.toList)
-          ToolVersions.appendToPerfReport(ToolVersions.current())
+          // a tool inside the scanned input is not reported as the one the run used
+          ToolVersions.appendToPerfReport(
+            ToolVersions.current(excluded =
+                parseReportContext.map(_._2).filter(_.nonEmpty).map(java.nio.file.Paths.get(_)).toSeq
+            )
+          )
           result
         finally writeParseReport()
   end run
@@ -1596,7 +1601,12 @@ object Atom:
           s"$atomToolsWorkDir${java.io.File.separator}$openapiFileName"
         )
         println(("atom-tools" +: toolArgs).mkString(" "))
-        HelperCommand.run("atom-tools", toolArgs, atomToolsWorkDir) match
+        HelperCommand.run(
+          "atom-tools",
+          toolArgs,
+          atomToolsWorkDir,
+          excluded = Seq(config.inputPath.path, File(atomToolsWorkDir).path)
+        ) match
           case Success(_) =>
               println(s"$openapiFileName created successfully.")
           case Failure(exception) =>
@@ -2054,7 +2064,12 @@ object Atom:
     if isScalaSemanticsSliceReusable(semanticSlicesFile, workDir) then
       println(s"Semantic slices file '$semanticSlicesFile' reused.")
     else
-      HelperCommand.run("scalasem", Seq(workDir, semanticSlicesFile), workDir) match
+      HelperCommand.run(
+        "scalasem",
+        Seq(workDir, semanticSlicesFile),
+        workDir,
+        excluded = Seq(config.inputPath.path, File(workDir).path)
+      ) match
         case Success(_) =>
             if File(semanticSlicesFile).exists then
               println(s"Semantic slices file '$semanticSlicesFile' created successfully.")
@@ -2065,6 +2080,7 @@ object Atom:
             println(
               s"Failed to run scalasem. Use the atom container image and re-run this command. Exception: ${exception.getMessage}"
             )
+  end handleScalaSemantics
 
   private def scalaSemanticsWorkDir(config: BaseConfig): String =
       sys.env.getOrElse("ATOM_SCALASEM_WORK_DIR", config.inputPath.pathAsString)

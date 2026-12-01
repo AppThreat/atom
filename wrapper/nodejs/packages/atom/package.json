@@ -1,7 +1,7 @@
 {
   "name": "@appthreat/atom",
   "version": "4.0.4",
-  "description": "Create atom (⚛) representation for your application, packages and libraries",
+  "description": "Create atom (\u269b) representation for your application, packages and libraries",
   "exports": "./index.js",
   "type": "module",
   "bin": {
@@ -32,6 +32,7 @@
     "index.js",
     "resolve.js",
     "supervise.js",
+    "java-command.js",
     "README.md",
     "LICENSE"
   ],
