@@ -196,7 +196,7 @@ jobs:
         with:
           # Temporary: chen 4.0.6 is not released yet. Build the chen fix branch until it
           # merges, then main until the release.
-          chen-ref: fix/links-and-program-lookup
+          chen-ref: main
       - run: |
           sbt --server "stage; createDistribution"
           python -m pip install atom-tools

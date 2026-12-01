@@ -98,7 +98,7 @@ jobs:
         with:
           # Temporary: chen 4.0.6 is not released yet. Build the chen fix branch until it
           # merges, then main until the release.
-          chen-ref: fix/links-and-program-lookup
+          chen-ref: main
       # Before `sbt test`: the C frontend workflow tests cancel their EDG cases without edga
       - uses: ./.github/actions/edga
         if: env.CODE == 'true'
@@ -144,7 +144,7 @@ jobs:
         with:
           # Temporary: chen 4.0.6 is not released yet. Build the chen fix branch until it
           # merges, then main until the release.
-          chen-ref: fix/links-and-program-lookup
+          chen-ref: main
       # Before `sbt test`: the workflow tests probe for astgen and cancel without it
       - uses: ./.github/actions/parsetools-from-main
       # only the JavaScript groups of the cross-language suite: a checkout of atom-parsetools has no
@@ -230,7 +230,7 @@ jobs:
         with:
           # Temporary: chen 4.0.6 is not released yet. Build the chen fix branch until it
           # merges, then main until the release.
-          chen-ref: fix/links-and-program-lookup
+          chen-ref: main
       # Before `sbt test`: the C frontend workflow tests cancel their EDG cases without edga
       - uses: ./.github/actions/edga
       - run: |

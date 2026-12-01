@@ -49,7 +49,7 @@ jobs:
         with:
           # Temporary: chen 4.0.6 is not released yet. A pull request builds the chen fix branch
           # until it merges, then main until the release; a tag build uses the released chen.
-          chen-ref: ${{ github.event_name == 'pull_request' && 'fix/links-and-program-lookup' || '' }}
+          chen-ref: ${{ github.event_name == 'pull_request' && 'main' || '' }}
       - uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756  # v1.13.0
         with:
           arch: amd64
@@ -119,7 +119,7 @@ jobs:
         with:
           # Temporary: chen 4.0.6 is not released yet. A pull request builds the chen fix branch
           # until it merges, then main until the release; a tag build uses the released chen.
-          chen-ref: ${{ github.event_name == 'pull_request' && 'fix/links-and-program-lookup' || '' }}
+          chen-ref: ${{ github.event_name == 'pull_request' && 'main' || '' }}
       - uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756  # v1.13.0
         with:
           arch: arm64
@@ -177,7 +177,7 @@ jobs:
         with:
           # Temporary: chen 4.0.6 is not released yet. A pull request builds the chen fix branch
           # until it merges, then main until the release; a tag build uses the released chen.
-          chen-ref: ${{ github.event_name == 'pull_request' && 'fix/links-and-program-lookup' || '' }}
+          chen-ref: ${{ github.event_name == 'pull_request' && 'main' || '' }}
       - run: |
           wget https://github.com/upx/upx/releases/download/v5.0.1/upx-5.0.1-amd64_linux.tar.xz
           tar -xvf upx-5.0.1-amd64_linux.tar.xz
@@ -286,7 +286,7 @@ jobs:
         with:
           # Temporary: chen 4.0.6 is not released yet. A pull request builds the chen fix branch
           # until it merges, then main until the release; a tag build uses the released chen.
-          chen-ref: ${{ github.event_name == 'pull_request' && 'fix/links-and-program-lookup' || '' }}
+          chen-ref: ${{ github.event_name == 'pull_request' && 'main' || '' }}
       - run: |
           wget https://github.com/upx/upx/releases/download/v5.0.1/upx-5.0.1-arm64_linux.tar.xz
           tar -xvf upx-5.0.1-arm64_linux.tar.xz
@@ -379,7 +379,7 @@ jobs:
         with:
           # Temporary: chen 4.0.6 is not released yet. A pull request builds the chen fix branch
           # until it merges, then main until the release; a tag build uses the released chen.
-          chen-ref: ${{ github.event_name == 'pull_request' && 'fix/links-and-program-lookup' || '' }}
+          chen-ref: ${{ github.event_name == 'pull_request' && 'main' || '' }}
       - run: |
           # macOS runner images ship no PHP, which the PHP case of ci/native-smoke.sh needs
           brew install coreutils php
@@ -448,7 +448,7 @@ jobs:
         with:
           # Temporary: chen 4.0.6 is not released yet. A pull request builds the chen fix branch
           # until it merges, then main until the release; a tag build uses the released chen.
-          chen-ref: ${{ github.event_name == 'pull_request' && 'fix/links-and-program-lookup' || '' }}
+          chen-ref: ${{ github.event_name == 'pull_request' && 'main' || '' }}
           setup-jdk: 'true'
           ivy-home: ${{ github.workspace }}/.cache/native-image-musl/ivy2
       - run: |
@@ -518,7 +518,7 @@ jobs:
         with:
           # Temporary: chen 4.0.6 is not released yet. A pull request builds the chen fix branch
           # until it merges, then main until the release; a tag build uses the released chen.
-          chen-ref: ${{ github.event_name == 'pull_request' && 'fix/links-and-program-lookup' || '' }}
+          chen-ref: ${{ github.event_name == 'pull_request' && 'main' || '' }}
           setup-jdk: 'true'
           ivy-home: ${{ github.workspace }}/.cache/native-image-musl/ivy2
       - run: |
@@ -585,7 +585,7 @@ jobs:
         with:
           # Temporary: chen 4.0.6 is not released yet. A pull request builds the chen fix branch
           # until it merges, then main until the release; a tag build uses the released chen.
-          chen-ref: ${{ github.event_name == 'pull_request' && 'fix/links-and-program-lookup' || '' }}
+          chen-ref: ${{ github.event_name == 'pull_request' && 'main' || '' }}
       - name: Install deps
         run: |
           sudo apt update -y
