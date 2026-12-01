@@ -2,13 +2,6 @@ name: repotests
 on:
   pull_request:
   merge_group:
-  push:
-    branches:
-      - main
-      - release/3.x
-    paths-ignore:
-      - 'docs/**'
-      - '**.md'
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}

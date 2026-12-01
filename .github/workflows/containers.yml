@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - release/3.x
     tags:
       - 'v*'
   workflow_dispatch:
