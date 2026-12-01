@@ -1,0 +1,25 @@
+.github/workflows/nodejstests.yml
+  s_05adfe6e994e55::t_9bc75cb41f3776 153,251
+.github/workflows/pr.yml
+  s_05adfe6e994e55::t_c716e47b20fbdb 101,147,233
+.github/workflows/release.yml
+  s_05adfe6e994e55::t_a9d668d7e2f6a9 52,122,180,289,382,451,521,588
+.github/workflows/repotests.yml
+  s_05adfe6e994e55::t_9f8d31a0d988d1 199
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4a053b3e394a58aa700dfa04a9591d65f9dd3377",
+  "prompts": {},
+  "sessions": {
+    "s_05adfe6e994e55": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cede5428-4573-4fb7-bae6-6735f3353900",
+        "model": "unknown"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
