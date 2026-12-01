@@ -49,14 +49,17 @@
     },
     {
       "type": "com.github.javaparser.ast.ImportDeclaration",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.Modifier",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.Node",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
@@ -91,6 +94,7 @@
     },
     {
       "type": "com.github.javaparser.ast.body.CompactConstructorDeclaration",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
@@ -130,6 +134,7 @@
     },
     {
       "type": "com.github.javaparser.ast.body.ReceiverParameter",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
@@ -144,38 +149,47 @@
     },
     {
       "type": "com.github.javaparser.ast.body.VariableDeclarator",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.comments.BlockComment",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.comments.Comment",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.comments.JavadocComment",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.comments.LineComment",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.comments.MarkdownComment",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.comments.TraditionalJavadocComment",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.expr.AnnotationExpr",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.expr.ArrayAccessExpr",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
@@ -190,46 +204,57 @@
     },
     {
       "type": "com.github.javaparser.ast.expr.AssignExpr",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.expr.BinaryExpr",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.expr.BooleanLiteralExpr",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.expr.CastExpr",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.expr.CharLiteralExpr",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.expr.ClassExpr",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.expr.ComponentPatternExpr",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.expr.ConditionalExpr",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.expr.DoubleLiteralExpr",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.expr.EnclosedExpr",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.expr.Expression",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
@@ -239,10 +264,12 @@
     },
     {
       "type": "com.github.javaparser.ast.expr.InstanceOfExpr",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.expr.IntegerLiteralExpr",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
@@ -252,26 +279,32 @@
     },
     {
       "type": "com.github.javaparser.ast.expr.LiteralExpr",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.expr.LiteralStringValueExpr",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.expr.LongLiteralExpr",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.expr.MarkerAnnotationExpr",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.expr.MatchAllPatternExpr",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.expr.MemberValuePair",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
@@ -286,10 +319,12 @@
     },
     {
       "type": "com.github.javaparser.ast.expr.Name",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.expr.NameExpr",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
@@ -299,6 +334,7 @@
     },
     {
       "type": "com.github.javaparser.ast.expr.NullLiteralExpr",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
@@ -313,22 +349,27 @@
     },
     {
       "type": "com.github.javaparser.ast.expr.RecordPatternExpr",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.expr.SimpleName",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.expr.SingleMemberAnnotationExpr",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.expr.StringLiteralExpr",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.expr.SuperExpr",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
@@ -338,14 +379,17 @@
     },
     {
       "type": "com.github.javaparser.ast.expr.TextBlockLiteralExpr",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.expr.ThisExpr",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.expr.TypeExpr",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
@@ -355,6 +399,7 @@
     },
     {
       "type": "com.github.javaparser.ast.expr.UnaryExpr",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
@@ -364,34 +409,42 @@
     },
     {
       "type": "com.github.javaparser.ast.modules.ModuleDeclaration",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.modules.ModuleDirective",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.modules.ModuleExportsDirective",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.modules.ModuleOpensDirective",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.modules.ModuleProvidesDirective",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.modules.ModuleRequiresDirective",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.modules.ModuleUsesDirective",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.stmt.AssertStmt",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
@@ -401,22 +454,27 @@
     },
     {
       "type": "com.github.javaparser.ast.stmt.BreakStmt",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.stmt.CatchClause",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.stmt.ContinueStmt",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.stmt.DoStmt",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.stmt.EmptyStmt",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
@@ -426,10 +484,12 @@
     },
     {
       "type": "com.github.javaparser.ast.stmt.ExpressionStmt",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.stmt.ForEachStmt",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
@@ -439,26 +499,32 @@
     },
     {
       "type": "com.github.javaparser.ast.stmt.IfStmt",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.stmt.LabeledStmt",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.stmt.LocalClassDeclarationStmt",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.stmt.LocalRecordDeclarationStmt",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.stmt.ReturnStmt",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.stmt.Statement",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
@@ -473,10 +539,12 @@
     },
     {
       "type": "com.github.javaparser.ast.stmt.SynchronizedStmt",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.stmt.ThrowStmt",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
@@ -486,14 +554,17 @@
     },
     {
       "type": "com.github.javaparser.ast.stmt.UnparsableStmt",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.stmt.WhileStmt",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
       "type": "com.github.javaparser.ast.stmt.YieldStmt",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {
@@ -508,6 +579,7 @@
     },
     {
       "type": "com.github.javaparser.ast.type.IntersectionType",
+      "allDeclaredFields": true,
       "allPublicMethods": true
     },
     {

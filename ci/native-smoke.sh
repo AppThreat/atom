@@ -190,6 +190,64 @@ else
   failures=$((failures + 1))
 fi
 
+# JavaParser reflection metadata and fatal-error propagation (atom#436): compact record
+# constructors, module-info.java directives, annotated receiver parameters, record patterns,
+# intersection casts, and deeply nested expressions must not hang or crash the native binary.
+mkdir -p "$WORK/jp436/src/demo"
+cat > "$WORK/jp436/src/module-info.java" <<'EOF'
+module demo.mod {
+    requires java.base;
+    exports demo;
+}
+EOF
+cat > "$WORK/jp436/src/demo/CompactRec.java" <<'EOF'
+package demo;
+
+import java.io.Serializable;
+import java.security.MessageDigest;
+
+public record CompactRec(int a, long b) {
+    public CompactRec {
+        if (a < 0) {
+            throw new IllegalArgumentException("negative");
+        }
+    }
+
+    public byte[] digest(@Deprecated CompactRec this, Object o, String input) throws Exception {
+        Runnable r = (Runnable & Serializable) () -> {};
+        r.run();
+        if (o instanceof CompactRec(int x, long y)) {
+            return MessageDigest.getInstance("SHA-256").digest((input + x + y).getBytes());
+        }
+        return MessageDigest.getInstance("SHA-256").digest(input.getBytes());
+    }
+}
+EOF
+python3 - "$WORK/jp436/src/demo/Deep.java" <<'EOF' 2>/dev/null || \
+  awk 'BEGIN{printf "package demo;\npublic class Deep { int x = "; for(i=0;i<25000;i++) printf "("; printf "1"; for(i=0;i<25000;i++) printf ")"; printf "; }\n"}' > "$WORK/jp436/src/demo/Deep.java"
+import sys
+d = 25000
+with open(sys.argv[1], "w") as f:
+    f.write("package demo;\npublic class Deep { int x = " + "(" * d + "1" + ")" * d + "; }\n")
+EOF
+mkdir -p "$WORK/out/jp436"
+jp_rc=0
+"$ATOM_BIN" reachables --include-crypto -l java \
+  --parse-report "$WORK/out/jp436/parse.json" \
+  -o "$WORK/out/jp436/app.atom" -s "$WORK/out/jp436/reachables.json" \
+  "$WORK/jp436" > "$WORK/out/jp436/log.txt" 2>&1 || jp_rc=$?
+if [ "$jp_rc" -eq 0 ] && [ -s "$WORK/out/jp436/reachables.json" ] &&
+  grep -qF '"flows":[{"' "$WORK/out/jp436/reachables.json" &&
+  grep -q '"file":"src/demo/Deep.java"' "$WORK/out/jp436/parse.json" &&
+  ! grep -q '"file":"src/demo/CompactRec.java"' "$WORK/out/jp436/parse.json"; then
+  echo "ok   java-436-ast-nodes-and-deep-expr"
+else
+  echo "FAIL java-436-ast-nodes-and-deep-expr: exit $jp_rc"
+  grep -v '^WARNING' "$WORK/out/jp436/log.txt" | head -20
+  cat "$WORK/out/jp436/parse.json" 2>/dev/null | head -5 || true
+  failures=$((failures + 1))
+fi
+
 # Each astgen node type becomes its Babel object by name: a type alias, a namespace, a dotted
 # type reference and a non-null assertion before a member access each lost this file before.
 # The JavaScript frontend needs astgen (npm install -g @appthreat/atom-parsetools).

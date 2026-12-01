@@ -14,4 +14,6 @@
 ./atom.sh -J-XX:MinRAMPercentage=30 -J-XX:MaxRAMPercentage=90 -J-agentlib:native-image-agent=config-merge-dir=src/main/resources/META-INF/native-image usages -l $1 -o /tmp/app.atom -s /tmp/usages.slices.json $2
 rm /tmp/app.atom /tmp/reachables.slices.json /tmp/usages.slices.json
 
+# Verify that config-merge-dir preserved all programmatic JavaParser / BabelAst entries:
+# sbt "testOnly *NativeImageReflectionTests"
 # bash ci/native-image.sh
