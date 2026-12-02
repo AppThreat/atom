@@ -1,6 +1,7 @@
 package io.appthreat.atom
 
 import better.files.File
+import io.appthreat.atom.nativeimage.{ClassIndex, NativeImageMetadata}
 import io.circe.Json
 import io.circe.parser.parse
 import org.scalatest.funsuite.AnyFunSuite
@@ -23,14 +24,22 @@ class NativeImageReflectionTests extends AnyFunSuite with Matchers:
   private def jsonOf(file: File): Json =
       parse(file.contentAsString).fold(e => fail(s"$file is not valid JSON: $e"), identity)
 
-  /** The reflection entries of both metadata files, by type name. native-image reads the legacy
-    * `reflect-config.json` (`name`) next to `reachability-metadata.json` (`type`), and some lookups
-    * are registered only in the legacy file.
+  private def reflectionOf(file: File): List[Json] =
+      jsonOf(file).hcursor.downField("reflection").as[List[Json]].fold(
+        e => fail(e.toString),
+        identity
+      )
+
+  /** The reflection entries of the metadata files, by type name: the traced
+    * `reachability-metadata.json`, the generated file next to it (see
+    * `NativeImageMetadata.RegenerateCommand`) and the legacy `reflect-config.json` (`name`), which
+    * native-image reads as well. Some lookups are registered only in the legacy file.
     */
   private val entries: Map[String, List[Json]] =
-    val current = jsonOf(metadataDir / "reachability-metadata.json").hcursor
-        .downField("reflection").as[List[Json]].fold(e => fail(e.toString), identity)
-        .flatMap(e => e.hcursor.downField("type").as[String].toOption.map(_ -> e))
+    val current =
+        (reflectionOf(metadataDir / "reachability-metadata.json") ++
+            reflectionOf(File(NativeImageMetadata.GeneratedFile)))
+            .flatMap(e => e.hcursor.downField("type").as[String].toOption.map(_ -> e))
     val legacy = jsonOf(metadataDir / "reflect-config.json").as[List[Json]]
         .fold(e => fail(e.toString), identity)
         .flatMap(e => e.hcursor.downField("name").as[String].toOption.map(_ -> e))
@@ -89,6 +98,42 @@ class NativeImageReflectionTests extends AnyFunSuite with Matchers:
       if cur.getDeclaredFields.exists(_.getName == fieldName) then return Some(cur)
       cur = cur.getSuperclass
     None
+
+  private lazy val index: ClassIndex =
+      ClassIndex.build(NativeImageMetadata.classpathFromProperty())
+
+  test("the generated metadata is what the rules select from the runtime classpath"):
+    val expected = NativeImageMetadata.renderGenerated(index)
+    val actual   = File(NativeImageMetadata.GeneratedFile).contentAsString
+    withClue(
+      s"${NativeImageMetadata.GeneratedFile} is out of date with the runtime classpath. " +
+          s"Regenerate it with: ${NativeImageMetadata.RegenerateCommand}\n"
+    ):
+      actual shouldBe expected
+
+  test("the traced metadata holds nothing that the generated metadata already covers"):
+    val traced = File(NativeImageMetadata.TracedFile).contentAsString
+    val pruned =
+        NativeImageMetadata.renderPruned(traced, NativeImageMetadata.generatedEntries(index))
+    withClue(
+      s"${NativeImageMetadata.TracedFile} repeats generated entries, as a new trace does. " +
+          s"Prune it with: ${NativeImageMetadata.RegenerateCommand}\n"
+    ):
+      traced shouldBe pruned
+
+  test("the packages the generator treats as build-time initialized are the ones build.sbt names"):
+    val build = File("build.sbt").contentAsString
+    NativeImageMetadata.BuildTimeInitialized.foreach(p =>
+        build should include(s"--initialize-at-build-time=$p*")
+    )
+
+  test("every metadata rule still selects classes"):
+    // A library upgrade that renames a package or a root class would otherwise empty a rule
+    // silently, and the image would lose the registration without any test failing
+    val emptyRules = NativeImageMetadata.rules.filter(_.entries(index).isEmpty).map(r =>
+        s"${r.library}: ${r.evidence.take(60)}"
+    )
+    emptyRules shouldBe empty
 
   test("every Babel node of jssrc2cpg is registered with its MODULE$ field"):
     // BabelAst.fromString turns each astgen node type into its object with Class.forName and a

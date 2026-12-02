@@ -154,6 +154,19 @@ ThisBuild / Test / envVars ++=
     Seq("PHP_PARSER_BIN", "RBASTGEN_PATH", "RUBY_ASTGEN_BIN", "JSSRC2CPG_TEST_ASTGEN_CMD")
         .flatMap(name => sys.env.get(name).map(name -> _))
         .toMap
+// The runtime classpath of the atom executable, one path per line. The native image metadata
+// generator and its test read the jars from here rather than from the test classpath, which adds
+// scalatest and the chen test jars that the native binary never contains.
+lazy val runtimeClasspathFile = taskKey[File]("Write the runtime classpath, one path per line")
+runtimeClasspathFile := Def.uncached {
+    val converter = fileConverter.value
+    val target    = baseDirectory.value / "target" / "runtime-classpath.txt"
+    val paths = (Runtime / fullClasspath).value.map(a => converter.toPath(a.data).toString)
+    IO.write(target, paths.mkString("", "\n", "\n"))
+    target
+}
+Test / javaOptions += s"-Datom.runtime.classpath.file=${runtimeClasspathFile.value.getAbsolutePath}"
+
 Global / onChangedBuildSource          := ReloadOnSourceChanges
 Compile / doc / sources                := Seq.empty
 Compile / packageDoc / publishArtifact := false

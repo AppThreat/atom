@@ -6,7 +6,8 @@
 # Scala 3 one when scalac is on PATH), then checks, for each language, that atom exits 0 and writes
 # a usages slice that resolves JDK calls. It also checks JDK discovery through PATH alone and the
 # no-JDK fallback, and that the Python, Java (Lombok), JavaScript and TypeScript source
-# frontends keep files whose AST classes they look up by name.
+# frontends keep files whose AST classes they look up by name, and that every graph export format
+# writes its output.
 #
 # usage: bash ci/native-smoke.sh <atom binary>
 #   JAVA_HOME  the JDK for javac and for atom to read (required)
@@ -244,6 +245,23 @@ else
   cat "$WORK/out/jp436/parse.json" 2>/dev/null | head -5 || true
   failures=$((failures + 1))
 fi
+
+# The graph exporters name their format through overflowdb's Enumeration values, which Scala reads
+# by reflection when a value has no name of its own, and write the GraphSON documents through case
+# classes that circe reaches by name. Every format has to write at least one file.
+mkdir -p "$WORK/out/export"
+for fmt in dot graphml gexf graphson neo4jcsv gnn; do
+  export_rc=0
+  "$ATOM_BIN" export -l java --format "$fmt" --out "$WORK/out/export/$fmt" "$WORK/src" \
+    > "$WORK/out/export/$fmt.log" 2>&1 || export_rc=$?
+  if [ "$export_rc" -eq 0 ] && [ -n "$(find "$WORK/out/export/$fmt" -type f 2> /dev/null | head -1)" ]; then
+    echo "ok   export-$fmt"
+  else
+    echo "FAIL export-$fmt: exit $export_rc"
+    grep -v '^WARNING' "$WORK/out/export/$fmt.log" | head -20
+    failures=$((failures + 1))
+  fi
+done
 
 # Each astgen node type becomes its Babel object by name: a type alias, a namespace, a dotted
 # type reference and a non-null assertion before a member access each lost this file before.

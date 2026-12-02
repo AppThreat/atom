@@ -1,0 +1,7440 @@
+{
+  "reflection" : [
+    {
+      "condition" : {
+        "typeReached" : "better.files.package$"
+      },
+      "type" : "better.files.package$",
+      "fields" : [
+        {
+          "name" : "0bitmap$1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "cats.EvalInstances$$anon$10"
+      },
+      "type" : "cats.EvalInstances$$anon$10",
+      "fields" : [
+        {
+          "name" : "empty$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "cats.EvalInstances0$$anon$11"
+      },
+      "type" : "cats.EvalInstances0$$anon$11",
+      "fields" : [
+        {
+          "name" : "empty$lzy2"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "cats.Later"
+      },
+      "type" : "cats.Later",
+      "fields" : [
+        {
+          "name" : "value$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "cats.data.ContT$DeferCont"
+      },
+      "type" : "cats.data.ContT$DeferCont",
+      "fields" : [
+        {
+          "name" : "runAndThen$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "cats.data.IorInstances$$anon$6"
+      },
+      "type" : "cats.data.IorInstances$$anon$6",
+      "fields" : [
+        {
+          "name" : "monad$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "cats.data.IorTInstances$$anon$5"
+      },
+      "type" : "cats.data.IorTInstances$$anon$5",
+      "fields" : [
+        {
+          "name" : "monad$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "cats.data.IorTInstances$$anon$9"
+      },
+      "type" : "cats.data.IorTInstances$$anon$9",
+      "fields" : [
+        {
+          "name" : "monad$lzy2"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "cats.data.IorTInstances1$$anon$17"
+      },
+      "type" : "cats.data.IorTInstances1$$anon$17",
+      "fields" : [
+        {
+          "name" : "monad$lzy3"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "cats.data.RepresentableStore"
+      },
+      "type" : "cats.data.RepresentableStore",
+      "fields" : [
+        {
+          "name" : "coflatten$lzy1"
+        },
+        {
+          "name" : "extract$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "cats.instances.EqInstances$$anon$3$Deferred"
+      },
+      "type" : "cats.instances.EqInstances$$anon$3$Deferred",
+      "fields" : [
+        {
+          "name" : "resolved$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "cats.instances.EquivInstances$$anon$5$Deferred"
+      },
+      "type" : "cats.instances.EquivInstances$$anon$5$Deferred",
+      "fields" : [
+        {
+          "name" : "resolved$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "cats.instances.FunctionInstancesBinCompat0$$anon$1$Deferred"
+      },
+      "type" : "cats.instances.FunctionInstancesBinCompat0$$anon$1$Deferred",
+      "fields" : [
+        {
+          "name" : "resolved$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "cats.instances.FunctionInstancesBinCompat0$$anon$3$Deferred"
+      },
+      "type" : "cats.instances.FunctionInstancesBinCompat0$$anon$3$Deferred",
+      "fields" : [
+        {
+          "name" : "resolved$lzy2"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "cats.instances.HashInstances$$anon$2$Deferred"
+      },
+      "type" : "cats.instances.HashInstances$$anon$2$Deferred",
+      "fields" : [
+        {
+          "name" : "resolve$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "cats.instances.OrderInstances$$anon$3$Deferred"
+      },
+      "type" : "cats.instances.OrderInstances$$anon$3$Deferred",
+      "fields" : [
+        {
+          "name" : "resolved$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "cats.instances.OrderingInstances$$anon$3$Deferred"
+      },
+      "type" : "cats.instances.OrderingInstances$$anon$3$Deferred",
+      "fields" : [
+        {
+          "name" : "resolved$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "cats.instances.PartialOrderInstances$$anon$3$Deferred"
+      },
+      "type" : "cats.instances.PartialOrderInstances$$anon$3$Deferred",
+      "fields" : [
+        {
+          "name" : "resolved$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "cats.instances.PartialOrderingInstances$$anon$4$Deferred"
+      },
+      "type" : "cats.instances.PartialOrderingInstances$$anon$4$Deferred",
+      "fields" : [
+        {
+          "name" : "resolve$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "cats.instances.ShowInstances$$anon$1$Deferred"
+      },
+      "type" : "cats.instances.ShowInstances$$anon$1$Deferred",
+      "fields" : [
+        {
+          "name" : "resolved$lzy1"
+        }
+      ]
+    },
+    {
+      "type" : "com.github.javaparser.ast.ArrayCreationLevel",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.CompilationUnit",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.ImportDeclaration",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.Modifier",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.Node",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.PackageDeclaration",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.body.AnnotationDeclaration",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.body.AnnotationMemberDeclaration",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.body.BodyDeclaration",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.body.CallableDeclaration",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.body.ClassOrInterfaceDeclaration",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.body.CompactConstructorDeclaration",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.body.ConstructorDeclaration",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.body.EnumConstantDeclaration",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.body.EnumDeclaration",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.body.FieldDeclaration",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.body.InitializerDeclaration",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.body.MethodDeclaration",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.body.Parameter",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.body.ReceiverParameter",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.body.RecordDeclaration",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.body.TypeDeclaration",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.body.VariableDeclarator",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.comments.BlockComment",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.comments.Comment",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.comments.JavadocComment",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.comments.LineComment",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.comments.MarkdownComment",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.comments.TraditionalJavadocComment",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.AnnotationExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.ArrayAccessExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.ArrayCreationExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.ArrayInitializerExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.AssignExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.BinaryExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.BooleanLiteralExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.CastExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.CharLiteralExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.ClassExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.ComponentPatternExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.ConditionalExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.DoubleLiteralExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.EnclosedExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.Expression",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.FieldAccessExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.InstanceOfExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.IntegerLiteralExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.LambdaExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.LiteralExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.LiteralStringValueExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.LongLiteralExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.MarkerAnnotationExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.MatchAllPatternExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.MemberValuePair",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.MethodCallExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.MethodReferenceExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.Name",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.NameExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.NormalAnnotationExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.NullLiteralExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.ObjectCreationExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.PatternExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.RecordPatternExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.SimpleName",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.SingleMemberAnnotationExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.StringLiteralExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.SuperExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.SwitchExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.TextBlockLiteralExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.ThisExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.TypeExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.TypePatternExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.UnaryExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.expr.VariableDeclarationExpr",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.modules.ModuleDeclaration",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.modules.ModuleDirective",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.modules.ModuleExportsDirective",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.modules.ModuleOpensDirective",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.modules.ModuleProvidesDirective",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.modules.ModuleRequiresDirective",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.modules.ModuleUsesDirective",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.stmt.AssertStmt",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.stmt.BlockStmt",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.stmt.BreakStmt",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.stmt.CatchClause",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.stmt.ContinueStmt",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.stmt.DoStmt",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.stmt.EmptyStmt",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.stmt.ExplicitConstructorInvocationStmt",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.stmt.ExpressionStmt",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.stmt.ForEachStmt",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.stmt.ForStmt",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.stmt.IfStmt",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.stmt.LabeledStmt",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.stmt.LocalClassDeclarationStmt",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.stmt.LocalRecordDeclarationStmt",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.stmt.ReturnStmt",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.stmt.Statement",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.stmt.SwitchEntry",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.stmt.SwitchStmt",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.stmt.SynchronizedStmt",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.stmt.ThrowStmt",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.stmt.TryStmt",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.stmt.UnparsableStmt",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.stmt.WhileStmt",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.stmt.YieldStmt",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.type.ArrayType",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.type.ClassOrInterfaceType",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.type.IntersectionType",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.type.PrimitiveType",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.type.ReferenceType",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.type.Type",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.type.TypeParameter",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.type.UnionType",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.type.UnknownType",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.type.VarType",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.type.VoidType",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "com.github.javaparser.ast.type.WildcardType",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "com.google.protobuf.ManifestSchemaFactory"
+      },
+      "type" : "com.google.protobuf.DescriptorMessageInfoFactory"
+    },
+    {
+      "condition" : {
+        "typeReached" : "com.google.protobuf.ExtensionRegistryLite$ExtensionClassHolder"
+      },
+      "type" : "com.google.protobuf.Extension"
+    },
+    {
+      "condition" : {
+        "typeReached" : "com.google.protobuf.ExtensionRegistryFactory"
+      },
+      "type" : "com.google.protobuf.ExtensionRegistry"
+    },
+    {
+      "condition" : {
+        "typeReached" : "com.google.protobuf.ExtensionSchemas"
+      },
+      "type" : "com.google.protobuf.ExtensionSchemaFull"
+    },
+    {
+      "condition" : {
+        "typeReached" : "com.google.protobuf.SchemaUtil"
+      },
+      "type" : "com.google.protobuf.GeneratedMessageV3"
+    },
+    {
+      "condition" : {
+        "typeReached" : "com.google.protobuf.MapFieldSchemas"
+      },
+      "type" : "com.google.protobuf.MapFieldSchemaFull"
+    },
+    {
+      "condition" : {
+        "typeReached" : "com.google.protobuf.NewInstanceSchemas"
+      },
+      "type" : "com.google.protobuf.NewInstanceSchemaFull"
+    },
+    {
+      "condition" : {
+        "typeReached" : "com.google.protobuf.SchemaUtil"
+      },
+      "type" : "com.google.protobuf.UnknownFieldSetSchema"
+    },
+    {
+      "condition" : {
+        "typeReached" : "com.sun.jna.CallbackReference"
+      },
+      "type" : "com.sun.jna.win32.DLLCallback"
+    },
+    {
+      "condition" : {
+        "typeReached" : "geny.ByteData$Chunks"
+      },
+      "type" : "geny.ByteData$Chunks",
+      "fields" : [
+        {
+          "name" : "bytes$lzy1"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.c2cpg.parser.CdtBundleLocator",
+      "allDeclaredConstructors" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.appthreat.dataflowengineoss.queryengine.QueryEngineStatistics$"
+      },
+      "type" : "io.appthreat.dataflowengineoss.queryengine.QueryEngineStatistics$",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$AnyTypeAnnotation$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ArgumentPlaceholder$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ArrayExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ArrayPattern$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ArrayTypeAnnotation$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ArrowFunctionExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$AssignmentExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$AssignmentPattern$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$AwaitExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$BigIntLiteral$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$BinaryExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$BindExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$BlockStatement$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$BooleanLiteral$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$BooleanLiteralTypeAnnotation$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$BooleanTypeAnnotation$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$BreakStatement$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$CallExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$CatchClause$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ClassAccessorProperty$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ClassBody$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ClassDeclaration$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ClassExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ClassImplements$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ClassMethod$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ClassPrivateMethod$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ClassPrivateProperty$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ClassProperty$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ConditionalExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ContinueStatement$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$DebuggerStatement$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$DecimalLiteral$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$DeclareClass$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$DeclareExportAllDeclaration$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$DeclareExportDeclaration$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$DeclareFunction$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$DeclareInterface$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$DeclareModule$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$DeclareModuleExports$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$DeclareOpaqueType$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$DeclareTypeAlias$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$DeclareVariable$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$DeclaredPredicate$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$Decorator$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$Directive$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$DirectiveLiteral$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$DoExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$DoWhileStatement$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$EmptyStatement$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$EmptyTypeAnnotation$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$EnumBooleanBody$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$EnumBooleanMember$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$EnumDeclaration$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$EnumDefaultedMember$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$EnumNumberBody$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$EnumNumberMember$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$EnumStringBody$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$EnumStringMember$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$EnumSymbolBody$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ExistsTypeAnnotation$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ExportAllDeclaration$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ExportDefaultDeclaration$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ExportDefaultSpecifier$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ExportNamedDeclaration$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ExportNamespaceSpecifier$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ExportSpecifier$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ExpressionStatement$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$File$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ForInStatement$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ForOfStatement$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ForStatement$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$FunctionDeclaration$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$FunctionExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$FunctionTypeAnnotation$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$FunctionTypeParam$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$GenericTypeAnnotation$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$Identifier$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$IfStatement$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$Import$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ImportAttribute$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ImportDeclaration$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ImportDefaultSpecifier$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ImportExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ImportNamespaceSpecifier$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ImportSpecifier$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$IndexedAccessType$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$InferredPredicate$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$InterfaceDeclaration$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$InterfaceExtends$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$InterfaceTypeAnnotation$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$InterpreterDirective$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$IntersectionTypeAnnotation$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$JSXAttribute$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$JSXClosingElement$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$JSXClosingFragment$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$JSXElement$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$JSXEmptyExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$JSXExpressionContainer$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$JSXFragment$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$JSXIdentifier$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$JSXMemberExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$JSXNamespacedName$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$JSXOpeningElement$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$JSXOpeningFragment$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$JSXSpreadAttribute$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$JSXSpreadChild$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$JSXText$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$LabeledStatement$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$LogicalExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$MemberExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$MetaProperty$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$MixedTypeAnnotation$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ModuleExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$NewExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$Noop$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$NullLiteral$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$NullLiteralTypeAnnotation$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$NullableTypeAnnotation$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$NumberLiteral$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$NumberLiteralTypeAnnotation$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$NumberTypeAnnotation$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$NumericLiteral$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ObjectExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ObjectMethod$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ObjectPattern$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ObjectProperty$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ObjectTypeAnnotation$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ObjectTypeCallProperty$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ObjectTypeIndexer$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ObjectTypeInternalSlot$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ObjectTypeProperty$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ObjectTypeSpreadProperty$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$OpaqueType$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$OptionalCallExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$OptionalIndexedAccessType$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$OptionalMemberExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ParenthesizedExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$PipelineBareFunction$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$PipelinePrimaryTopicReference$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$PipelineTopicExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$Placeholder$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$PrivateName$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$Program$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$QualifiedTypeIdentifier$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$RecordExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$RegExpLiteral$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$RegexLiteral$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$RestElement$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$RestProperty$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ReturnStatement$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$SequenceExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$SpreadElement$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$SpreadProperty$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$StaticBlock$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$StringLiteral$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$StringLiteralTypeAnnotation$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$StringTypeAnnotation$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$Super$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$SwitchCase$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$SwitchStatement$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$SymbolTypeAnnotation$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSAnyKeyword$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSArrayType$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSAsExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSBigIntKeyword$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSBooleanKeyword$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSCallSignatureDeclaration$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSClassImplements$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSConditionalType$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSConstructSignatureDeclaration$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSConstructorType$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSDeclareFunction$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSDeclareMethod$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSEnumBody$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSEnumDeclaration$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSEnumMember$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSExportAssignment$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSExpressionWithTypeArguments$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSExternalModuleReference$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSFunctionType$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSImportEqualsDeclaration$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSImportType$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSIndexSignature$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSIndexedAccessType$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSInferType$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSInstantiationExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSInterfaceBody$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSInterfaceDeclaration$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSInterfaceHeritage$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSIntersectionType$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSIntrinsicKeyword$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSLiteralType$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSMappedType$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSMethodSignature$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSModuleBlock$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSModuleDeclaration$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSNamedTupleMember$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSNamespaceExportDeclaration$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSNeverKeyword$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSNonNullExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSNullKeyword$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSNumberKeyword$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSObjectKeyword$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSOptionalType$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSParameterProperty$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSParenthesizedType$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSPropertySignature$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSQualifiedName$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSRestType$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSSatisfiesExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSStringKeyword$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSSymbolKeyword$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSTemplateLiteralType$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSThisType$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSTupleType$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSTypeAliasDeclaration$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSTypeAnnotation$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSTypeAssertion$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSTypeCastExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSTypeExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSTypeLiteral$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSTypeOperator$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSTypeParameter$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSTypeParameterDeclaration$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSTypeParameterInstantiation$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSTypePredicate$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSTypeQuery$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSTypeReference$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSUndefinedKeyword$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSUnionType$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSUnknownKeyword$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TSVoidKeyword$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TaggedTemplateExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TemplateElement$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TemplateLiteral$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ThisExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ThisTypeAnnotation$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$ThrowStatement$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TopicReference$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TryStatement$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TupleExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TupleTypeAnnotation$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TypeAlias$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TypeAnnotation$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TypeCastExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TypeParameter$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TypeParameterDeclaration$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TypeParameterInstantiation$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$TypeofTypeAnnotation$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$UnaryExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$UnionTypeAnnotation$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$UpdateExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$V8IntrinsicIdentifier$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$VariableDeclaration$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$VariableDeclarator$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$Variance$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$VoidTypeAnnotation$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$WhileStatement$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$WithStatement$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "type" : "io.appthreat.jssrc2cpg.parser.BabelAst$YieldExpression$",
+      "fields" : [
+        {
+          "name" : "MODULE$"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.appthreat.x2cpg.utils.Environment$ArchitectureType$"
+      },
+      "type" : "io.appthreat.x2cpg.utils.Environment$ArchitectureType$",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.appthreat.x2cpg.utils.Environment$OperatingSystemType$"
+      },
+      "type" : "io.appthreat.x2cpg.utils.Environment$OperatingSystemType$",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.appthreat.x2cpg.utils.dependency.GradleConfigKeys$"
+      },
+      "type" : "io.appthreat.x2cpg.utils.dependency.GradleConfigKeys$",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.Decoder"
+      },
+      "type" : "io.circe.Decoder$",
+      "fields" : [
+        {
+          "name" : "currencyDecoder$lzy1"
+        },
+        {
+          "name" : "decodeDuration$lzy1"
+        },
+        {
+          "name" : "decodeInstant$lzy1"
+        },
+        {
+          "name" : "decodeJavaBigDecimal$lzy1"
+        },
+        {
+          "name" : "decodeJavaBigInteger$lzy1"
+        },
+        {
+          "name" : "decodeJavaBoolean$lzy1"
+        },
+        {
+          "name" : "decodeJavaByte$lzy1"
+        },
+        {
+          "name" : "decodeJavaCharacter$lzy1"
+        },
+        {
+          "name" : "decodeJavaDouble$lzy1"
+        },
+        {
+          "name" : "decodeJavaFloat$lzy1"
+        },
+        {
+          "name" : "decodeJavaInteger$lzy1"
+        },
+        {
+          "name" : "decodeJavaLong$lzy1"
+        },
+        {
+          "name" : "decodeJavaShort$lzy1"
+        },
+        {
+          "name" : "decodeLocalDate$lzy1"
+        },
+        {
+          "name" : "decodeLocalDateTime$lzy1"
+        },
+        {
+          "name" : "decodeLocalTime$lzy1"
+        },
+        {
+          "name" : "decodeMonthDay$lzy1"
+        },
+        {
+          "name" : "decodeOffsetDateTime$lzy1"
+        },
+        {
+          "name" : "decodeOffsetTime$lzy1"
+        },
+        {
+          "name" : "decodePeriod$lzy1"
+        },
+        {
+          "name" : "decodeURI$lzy1"
+        },
+        {
+          "name" : "decodeUUID$lzy1"
+        },
+        {
+          "name" : "decodeYear$lzy1"
+        },
+        {
+          "name" : "decodeYearMonth$lzy1"
+        },
+        {
+          "name" : "decodeZoneId$lzy1"
+        },
+        {
+          "name" : "decodeZoneOffset$lzy1"
+        },
+        {
+          "name" : "decodeZonedDateTime$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.Decoder$DeferredDecoder"
+      },
+      "type" : "io.circe.Decoder$DeferredDecoder",
+      "fields" : [
+        {
+          "name" : "resolved$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.Encoder"
+      },
+      "type" : "io.circe.Encoder$",
+      "fields" : [
+        {
+          "name" : "currencyEncoder$lzy1"
+        },
+        {
+          "name" : "encodeDuration$lzy1"
+        },
+        {
+          "name" : "encodeInstant$lzy1"
+        },
+        {
+          "name" : "encodeJavaBigDecimal$lzy1"
+        },
+        {
+          "name" : "encodeJavaBigInteger$lzy1"
+        },
+        {
+          "name" : "encodeJavaBoolean$lzy1"
+        },
+        {
+          "name" : "encodeJavaByte$lzy1"
+        },
+        {
+          "name" : "encodeJavaCharacter$lzy1"
+        },
+        {
+          "name" : "encodeJavaDouble$lzy1"
+        },
+        {
+          "name" : "encodeJavaFloat$lzy1"
+        },
+        {
+          "name" : "encodeJavaInteger$lzy1"
+        },
+        {
+          "name" : "encodeJavaLong$lzy1"
+        },
+        {
+          "name" : "encodeJavaShort$lzy1"
+        },
+        {
+          "name" : "encodeLocalDate$lzy1"
+        },
+        {
+          "name" : "encodeLocalDateTime$lzy1"
+        },
+        {
+          "name" : "encodeLocalTime$lzy1"
+        },
+        {
+          "name" : "encodeMonthDay$lzy1"
+        },
+        {
+          "name" : "encodeOffsetDateTime$lzy1"
+        },
+        {
+          "name" : "encodeOffsetTime$lzy1"
+        },
+        {
+          "name" : "encodePeriod$lzy1"
+        },
+        {
+          "name" : "encodeURI$lzy1"
+        },
+        {
+          "name" : "encodeUUID$lzy1"
+        },
+        {
+          "name" : "encodeYear$lzy1"
+        },
+        {
+          "name" : "encodeYearMonth$lzy1"
+        },
+        {
+          "name" : "encodeZoneId$lzy1"
+        },
+        {
+          "name" : "encodeZoneOffset$lzy1"
+        },
+        {
+          "name" : "encodeZonedDateTime$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.Encoder$DeferredEncoder"
+      },
+      "type" : "io.circe.Encoder$DeferredEncoder",
+      "fields" : [
+        {
+          "name" : "resolved$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.JsonDecimal"
+      },
+      "type" : "io.circe.JsonDecimal",
+      "fields" : [
+        {
+          "name" : "toBiggerDecimal$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedCodecs$$anon$1"
+      },
+      "type" : "io.circe.ProductTypedCodecs$$anon$1",
+      "fields" : [
+        {
+          "name" : "decodeA0$lzy1"
+        },
+        {
+          "name" : "encodeA0$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedCodecs$$anon$10"
+      },
+      "type" : "io.circe.ProductTypedCodecs$$anon$10",
+      "fields" : [
+        {
+          "name" : "decodeA0$lzy10"
+        },
+        {
+          "name" : "decodeA1$lzy9"
+        },
+        {
+          "name" : "decodeA2$lzy8"
+        },
+        {
+          "name" : "decodeA3$lzy7"
+        },
+        {
+          "name" : "decodeA4$lzy6"
+        },
+        {
+          "name" : "decodeA5$lzy5"
+        },
+        {
+          "name" : "decodeA6$lzy4"
+        },
+        {
+          "name" : "decodeA7$lzy3"
+        },
+        {
+          "name" : "decodeA8$lzy2"
+        },
+        {
+          "name" : "decodeA9$lzy1"
+        },
+        {
+          "name" : "encodeA0$lzy10"
+        },
+        {
+          "name" : "encodeA1$lzy9"
+        },
+        {
+          "name" : "encodeA2$lzy8"
+        },
+        {
+          "name" : "encodeA3$lzy7"
+        },
+        {
+          "name" : "encodeA4$lzy6"
+        },
+        {
+          "name" : "encodeA5$lzy5"
+        },
+        {
+          "name" : "encodeA6$lzy4"
+        },
+        {
+          "name" : "encodeA7$lzy3"
+        },
+        {
+          "name" : "encodeA8$lzy2"
+        },
+        {
+          "name" : "encodeA9$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedCodecs$$anon$11"
+      },
+      "type" : "io.circe.ProductTypedCodecs$$anon$11",
+      "fields" : [
+        {
+          "name" : "decodeA0$lzy11"
+        },
+        {
+          "name" : "decodeA1$lzy10"
+        },
+        {
+          "name" : "decodeA10$lzy1"
+        },
+        {
+          "name" : "decodeA2$lzy9"
+        },
+        {
+          "name" : "decodeA3$lzy8"
+        },
+        {
+          "name" : "decodeA4$lzy7"
+        },
+        {
+          "name" : "decodeA5$lzy6"
+        },
+        {
+          "name" : "decodeA6$lzy5"
+        },
+        {
+          "name" : "decodeA7$lzy4"
+        },
+        {
+          "name" : "decodeA8$lzy3"
+        },
+        {
+          "name" : "decodeA9$lzy2"
+        },
+        {
+          "name" : "encodeA0$lzy11"
+        },
+        {
+          "name" : "encodeA1$lzy10"
+        },
+        {
+          "name" : "encodeA10$lzy1"
+        },
+        {
+          "name" : "encodeA2$lzy9"
+        },
+        {
+          "name" : "encodeA3$lzy8"
+        },
+        {
+          "name" : "encodeA4$lzy7"
+        },
+        {
+          "name" : "encodeA5$lzy6"
+        },
+        {
+          "name" : "encodeA6$lzy5"
+        },
+        {
+          "name" : "encodeA7$lzy4"
+        },
+        {
+          "name" : "encodeA8$lzy3"
+        },
+        {
+          "name" : "encodeA9$lzy2"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedCodecs$$anon$12"
+      },
+      "type" : "io.circe.ProductTypedCodecs$$anon$12",
+      "fields" : [
+        {
+          "name" : "decodeA0$lzy12"
+        },
+        {
+          "name" : "decodeA1$lzy11"
+        },
+        {
+          "name" : "decodeA10$lzy2"
+        },
+        {
+          "name" : "decodeA11$lzy1"
+        },
+        {
+          "name" : "decodeA2$lzy10"
+        },
+        {
+          "name" : "decodeA3$lzy9"
+        },
+        {
+          "name" : "decodeA4$lzy8"
+        },
+        {
+          "name" : "decodeA5$lzy7"
+        },
+        {
+          "name" : "decodeA6$lzy6"
+        },
+        {
+          "name" : "decodeA7$lzy5"
+        },
+        {
+          "name" : "decodeA8$lzy4"
+        },
+        {
+          "name" : "decodeA9$lzy3"
+        },
+        {
+          "name" : "encodeA0$lzy12"
+        },
+        {
+          "name" : "encodeA1$lzy11"
+        },
+        {
+          "name" : "encodeA10$lzy2"
+        },
+        {
+          "name" : "encodeA11$lzy1"
+        },
+        {
+          "name" : "encodeA2$lzy10"
+        },
+        {
+          "name" : "encodeA3$lzy9"
+        },
+        {
+          "name" : "encodeA4$lzy8"
+        },
+        {
+          "name" : "encodeA5$lzy7"
+        },
+        {
+          "name" : "encodeA6$lzy6"
+        },
+        {
+          "name" : "encodeA7$lzy5"
+        },
+        {
+          "name" : "encodeA8$lzy4"
+        },
+        {
+          "name" : "encodeA9$lzy3"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedCodecs$$anon$13"
+      },
+      "type" : "io.circe.ProductTypedCodecs$$anon$13",
+      "fields" : [
+        {
+          "name" : "decodeA0$lzy13"
+        },
+        {
+          "name" : "decodeA1$lzy12"
+        },
+        {
+          "name" : "decodeA10$lzy3"
+        },
+        {
+          "name" : "decodeA11$lzy2"
+        },
+        {
+          "name" : "decodeA12$lzy1"
+        },
+        {
+          "name" : "decodeA2$lzy11"
+        },
+        {
+          "name" : "decodeA3$lzy10"
+        },
+        {
+          "name" : "decodeA4$lzy9"
+        },
+        {
+          "name" : "decodeA5$lzy8"
+        },
+        {
+          "name" : "decodeA6$lzy7"
+        },
+        {
+          "name" : "decodeA7$lzy6"
+        },
+        {
+          "name" : "decodeA8$lzy5"
+        },
+        {
+          "name" : "decodeA9$lzy4"
+        },
+        {
+          "name" : "encodeA0$lzy13"
+        },
+        {
+          "name" : "encodeA1$lzy12"
+        },
+        {
+          "name" : "encodeA10$lzy3"
+        },
+        {
+          "name" : "encodeA11$lzy2"
+        },
+        {
+          "name" : "encodeA12$lzy1"
+        },
+        {
+          "name" : "encodeA2$lzy11"
+        },
+        {
+          "name" : "encodeA3$lzy10"
+        },
+        {
+          "name" : "encodeA4$lzy9"
+        },
+        {
+          "name" : "encodeA5$lzy8"
+        },
+        {
+          "name" : "encodeA6$lzy7"
+        },
+        {
+          "name" : "encodeA7$lzy6"
+        },
+        {
+          "name" : "encodeA8$lzy5"
+        },
+        {
+          "name" : "encodeA9$lzy4"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedCodecs$$anon$14"
+      },
+      "type" : "io.circe.ProductTypedCodecs$$anon$14",
+      "fields" : [
+        {
+          "name" : "decodeA0$lzy14"
+        },
+        {
+          "name" : "decodeA1$lzy13"
+        },
+        {
+          "name" : "decodeA10$lzy4"
+        },
+        {
+          "name" : "decodeA11$lzy3"
+        },
+        {
+          "name" : "decodeA12$lzy2"
+        },
+        {
+          "name" : "decodeA13$lzy1"
+        },
+        {
+          "name" : "decodeA2$lzy12"
+        },
+        {
+          "name" : "decodeA3$lzy11"
+        },
+        {
+          "name" : "decodeA4$lzy10"
+        },
+        {
+          "name" : "decodeA5$lzy9"
+        },
+        {
+          "name" : "decodeA6$lzy8"
+        },
+        {
+          "name" : "decodeA7$lzy7"
+        },
+        {
+          "name" : "decodeA8$lzy6"
+        },
+        {
+          "name" : "decodeA9$lzy5"
+        },
+        {
+          "name" : "encodeA0$lzy14"
+        },
+        {
+          "name" : "encodeA1$lzy13"
+        },
+        {
+          "name" : "encodeA10$lzy4"
+        },
+        {
+          "name" : "encodeA11$lzy3"
+        },
+        {
+          "name" : "encodeA12$lzy2"
+        },
+        {
+          "name" : "encodeA13$lzy1"
+        },
+        {
+          "name" : "encodeA2$lzy12"
+        },
+        {
+          "name" : "encodeA3$lzy11"
+        },
+        {
+          "name" : "encodeA4$lzy10"
+        },
+        {
+          "name" : "encodeA5$lzy9"
+        },
+        {
+          "name" : "encodeA6$lzy8"
+        },
+        {
+          "name" : "encodeA7$lzy7"
+        },
+        {
+          "name" : "encodeA8$lzy6"
+        },
+        {
+          "name" : "encodeA9$lzy5"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedCodecs$$anon$15"
+      },
+      "type" : "io.circe.ProductTypedCodecs$$anon$15",
+      "fields" : [
+        {
+          "name" : "decodeA0$lzy15"
+        },
+        {
+          "name" : "decodeA1$lzy14"
+        },
+        {
+          "name" : "decodeA10$lzy5"
+        },
+        {
+          "name" : "decodeA11$lzy4"
+        },
+        {
+          "name" : "decodeA12$lzy3"
+        },
+        {
+          "name" : "decodeA13$lzy2"
+        },
+        {
+          "name" : "decodeA14$lzy1"
+        },
+        {
+          "name" : "decodeA2$lzy13"
+        },
+        {
+          "name" : "decodeA3$lzy12"
+        },
+        {
+          "name" : "decodeA4$lzy11"
+        },
+        {
+          "name" : "decodeA5$lzy10"
+        },
+        {
+          "name" : "decodeA6$lzy9"
+        },
+        {
+          "name" : "decodeA7$lzy8"
+        },
+        {
+          "name" : "decodeA8$lzy7"
+        },
+        {
+          "name" : "decodeA9$lzy6"
+        },
+        {
+          "name" : "encodeA0$lzy15"
+        },
+        {
+          "name" : "encodeA1$lzy14"
+        },
+        {
+          "name" : "encodeA10$lzy5"
+        },
+        {
+          "name" : "encodeA11$lzy4"
+        },
+        {
+          "name" : "encodeA12$lzy3"
+        },
+        {
+          "name" : "encodeA13$lzy2"
+        },
+        {
+          "name" : "encodeA14$lzy1"
+        },
+        {
+          "name" : "encodeA2$lzy13"
+        },
+        {
+          "name" : "encodeA3$lzy12"
+        },
+        {
+          "name" : "encodeA4$lzy11"
+        },
+        {
+          "name" : "encodeA5$lzy10"
+        },
+        {
+          "name" : "encodeA6$lzy9"
+        },
+        {
+          "name" : "encodeA7$lzy8"
+        },
+        {
+          "name" : "encodeA8$lzy7"
+        },
+        {
+          "name" : "encodeA9$lzy6"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedCodecs$$anon$16"
+      },
+      "type" : "io.circe.ProductTypedCodecs$$anon$16",
+      "fields" : [
+        {
+          "name" : "decodeA0$lzy16"
+        },
+        {
+          "name" : "decodeA1$lzy15"
+        },
+        {
+          "name" : "decodeA10$lzy6"
+        },
+        {
+          "name" : "decodeA11$lzy5"
+        },
+        {
+          "name" : "decodeA12$lzy4"
+        },
+        {
+          "name" : "decodeA13$lzy3"
+        },
+        {
+          "name" : "decodeA14$lzy2"
+        },
+        {
+          "name" : "decodeA15$lzy1"
+        },
+        {
+          "name" : "decodeA2$lzy14"
+        },
+        {
+          "name" : "decodeA3$lzy13"
+        },
+        {
+          "name" : "decodeA4$lzy12"
+        },
+        {
+          "name" : "decodeA5$lzy11"
+        },
+        {
+          "name" : "decodeA6$lzy10"
+        },
+        {
+          "name" : "decodeA7$lzy9"
+        },
+        {
+          "name" : "decodeA8$lzy8"
+        },
+        {
+          "name" : "decodeA9$lzy7"
+        },
+        {
+          "name" : "encodeA0$lzy16"
+        },
+        {
+          "name" : "encodeA1$lzy15"
+        },
+        {
+          "name" : "encodeA10$lzy6"
+        },
+        {
+          "name" : "encodeA11$lzy5"
+        },
+        {
+          "name" : "encodeA12$lzy4"
+        },
+        {
+          "name" : "encodeA13$lzy3"
+        },
+        {
+          "name" : "encodeA14$lzy2"
+        },
+        {
+          "name" : "encodeA15$lzy1"
+        },
+        {
+          "name" : "encodeA2$lzy14"
+        },
+        {
+          "name" : "encodeA3$lzy13"
+        },
+        {
+          "name" : "encodeA4$lzy12"
+        },
+        {
+          "name" : "encodeA5$lzy11"
+        },
+        {
+          "name" : "encodeA6$lzy10"
+        },
+        {
+          "name" : "encodeA7$lzy9"
+        },
+        {
+          "name" : "encodeA8$lzy8"
+        },
+        {
+          "name" : "encodeA9$lzy7"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedCodecs$$anon$17"
+      },
+      "type" : "io.circe.ProductTypedCodecs$$anon$17",
+      "fields" : [
+        {
+          "name" : "decodeA0$lzy17"
+        },
+        {
+          "name" : "decodeA1$lzy16"
+        },
+        {
+          "name" : "decodeA10$lzy7"
+        },
+        {
+          "name" : "decodeA11$lzy6"
+        },
+        {
+          "name" : "decodeA12$lzy5"
+        },
+        {
+          "name" : "decodeA13$lzy4"
+        },
+        {
+          "name" : "decodeA14$lzy3"
+        },
+        {
+          "name" : "decodeA15$lzy2"
+        },
+        {
+          "name" : "decodeA16$lzy1"
+        },
+        {
+          "name" : "decodeA2$lzy15"
+        },
+        {
+          "name" : "decodeA3$lzy14"
+        },
+        {
+          "name" : "decodeA4$lzy13"
+        },
+        {
+          "name" : "decodeA5$lzy12"
+        },
+        {
+          "name" : "decodeA6$lzy11"
+        },
+        {
+          "name" : "decodeA7$lzy10"
+        },
+        {
+          "name" : "decodeA8$lzy9"
+        },
+        {
+          "name" : "decodeA9$lzy8"
+        },
+        {
+          "name" : "encodeA0$lzy17"
+        },
+        {
+          "name" : "encodeA1$lzy16"
+        },
+        {
+          "name" : "encodeA10$lzy7"
+        },
+        {
+          "name" : "encodeA11$lzy6"
+        },
+        {
+          "name" : "encodeA12$lzy5"
+        },
+        {
+          "name" : "encodeA13$lzy4"
+        },
+        {
+          "name" : "encodeA14$lzy3"
+        },
+        {
+          "name" : "encodeA15$lzy2"
+        },
+        {
+          "name" : "encodeA16$lzy1"
+        },
+        {
+          "name" : "encodeA2$lzy15"
+        },
+        {
+          "name" : "encodeA3$lzy14"
+        },
+        {
+          "name" : "encodeA4$lzy13"
+        },
+        {
+          "name" : "encodeA5$lzy12"
+        },
+        {
+          "name" : "encodeA6$lzy11"
+        },
+        {
+          "name" : "encodeA7$lzy10"
+        },
+        {
+          "name" : "encodeA8$lzy9"
+        },
+        {
+          "name" : "encodeA9$lzy8"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedCodecs$$anon$18"
+      },
+      "type" : "io.circe.ProductTypedCodecs$$anon$18",
+      "fields" : [
+        {
+          "name" : "decodeA0$lzy18"
+        },
+        {
+          "name" : "decodeA1$lzy17"
+        },
+        {
+          "name" : "decodeA10$lzy8"
+        },
+        {
+          "name" : "decodeA11$lzy7"
+        },
+        {
+          "name" : "decodeA12$lzy6"
+        },
+        {
+          "name" : "decodeA13$lzy5"
+        },
+        {
+          "name" : "decodeA14$lzy4"
+        },
+        {
+          "name" : "decodeA15$lzy3"
+        },
+        {
+          "name" : "decodeA16$lzy2"
+        },
+        {
+          "name" : "decodeA17$lzy1"
+        },
+        {
+          "name" : "decodeA2$lzy16"
+        },
+        {
+          "name" : "decodeA3$lzy15"
+        },
+        {
+          "name" : "decodeA4$lzy14"
+        },
+        {
+          "name" : "decodeA5$lzy13"
+        },
+        {
+          "name" : "decodeA6$lzy12"
+        },
+        {
+          "name" : "decodeA7$lzy11"
+        },
+        {
+          "name" : "decodeA8$lzy10"
+        },
+        {
+          "name" : "decodeA9$lzy9"
+        },
+        {
+          "name" : "encodeA0$lzy18"
+        },
+        {
+          "name" : "encodeA1$lzy17"
+        },
+        {
+          "name" : "encodeA10$lzy8"
+        },
+        {
+          "name" : "encodeA11$lzy7"
+        },
+        {
+          "name" : "encodeA12$lzy6"
+        },
+        {
+          "name" : "encodeA13$lzy5"
+        },
+        {
+          "name" : "encodeA14$lzy4"
+        },
+        {
+          "name" : "encodeA15$lzy3"
+        },
+        {
+          "name" : "encodeA16$lzy2"
+        },
+        {
+          "name" : "encodeA17$lzy1"
+        },
+        {
+          "name" : "encodeA2$lzy16"
+        },
+        {
+          "name" : "encodeA3$lzy15"
+        },
+        {
+          "name" : "encodeA4$lzy14"
+        },
+        {
+          "name" : "encodeA5$lzy13"
+        },
+        {
+          "name" : "encodeA6$lzy12"
+        },
+        {
+          "name" : "encodeA7$lzy11"
+        },
+        {
+          "name" : "encodeA8$lzy10"
+        },
+        {
+          "name" : "encodeA9$lzy9"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedCodecs$$anon$19"
+      },
+      "type" : "io.circe.ProductTypedCodecs$$anon$19",
+      "fields" : [
+        {
+          "name" : "decodeA0$lzy19"
+        },
+        {
+          "name" : "decodeA1$lzy18"
+        },
+        {
+          "name" : "decodeA10$lzy9"
+        },
+        {
+          "name" : "decodeA11$lzy8"
+        },
+        {
+          "name" : "decodeA12$lzy7"
+        },
+        {
+          "name" : "decodeA13$lzy6"
+        },
+        {
+          "name" : "decodeA14$lzy5"
+        },
+        {
+          "name" : "decodeA15$lzy4"
+        },
+        {
+          "name" : "decodeA16$lzy3"
+        },
+        {
+          "name" : "decodeA17$lzy2"
+        },
+        {
+          "name" : "decodeA18$lzy1"
+        },
+        {
+          "name" : "decodeA2$lzy17"
+        },
+        {
+          "name" : "decodeA3$lzy16"
+        },
+        {
+          "name" : "decodeA4$lzy15"
+        },
+        {
+          "name" : "decodeA5$lzy14"
+        },
+        {
+          "name" : "decodeA6$lzy13"
+        },
+        {
+          "name" : "decodeA7$lzy12"
+        },
+        {
+          "name" : "decodeA8$lzy11"
+        },
+        {
+          "name" : "decodeA9$lzy10"
+        },
+        {
+          "name" : "encodeA0$lzy19"
+        },
+        {
+          "name" : "encodeA1$lzy18"
+        },
+        {
+          "name" : "encodeA10$lzy9"
+        },
+        {
+          "name" : "encodeA11$lzy8"
+        },
+        {
+          "name" : "encodeA12$lzy7"
+        },
+        {
+          "name" : "encodeA13$lzy6"
+        },
+        {
+          "name" : "encodeA14$lzy5"
+        },
+        {
+          "name" : "encodeA15$lzy4"
+        },
+        {
+          "name" : "encodeA16$lzy3"
+        },
+        {
+          "name" : "encodeA17$lzy2"
+        },
+        {
+          "name" : "encodeA18$lzy1"
+        },
+        {
+          "name" : "encodeA2$lzy17"
+        },
+        {
+          "name" : "encodeA3$lzy16"
+        },
+        {
+          "name" : "encodeA4$lzy15"
+        },
+        {
+          "name" : "encodeA5$lzy14"
+        },
+        {
+          "name" : "encodeA6$lzy13"
+        },
+        {
+          "name" : "encodeA7$lzy12"
+        },
+        {
+          "name" : "encodeA8$lzy11"
+        },
+        {
+          "name" : "encodeA9$lzy10"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedCodecs$$anon$2"
+      },
+      "type" : "io.circe.ProductTypedCodecs$$anon$2",
+      "fields" : [
+        {
+          "name" : "decodeA0$lzy2"
+        },
+        {
+          "name" : "decodeA1$lzy1"
+        },
+        {
+          "name" : "encodeA0$lzy2"
+        },
+        {
+          "name" : "encodeA1$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedCodecs$$anon$20"
+      },
+      "type" : "io.circe.ProductTypedCodecs$$anon$20",
+      "fields" : [
+        {
+          "name" : "decodeA0$lzy20"
+        },
+        {
+          "name" : "decodeA1$lzy19"
+        },
+        {
+          "name" : "decodeA10$lzy10"
+        },
+        {
+          "name" : "decodeA11$lzy9"
+        },
+        {
+          "name" : "decodeA12$lzy8"
+        },
+        {
+          "name" : "decodeA13$lzy7"
+        },
+        {
+          "name" : "decodeA14$lzy6"
+        },
+        {
+          "name" : "decodeA15$lzy5"
+        },
+        {
+          "name" : "decodeA16$lzy4"
+        },
+        {
+          "name" : "decodeA17$lzy3"
+        },
+        {
+          "name" : "decodeA18$lzy2"
+        },
+        {
+          "name" : "decodeA19$lzy1"
+        },
+        {
+          "name" : "decodeA2$lzy18"
+        },
+        {
+          "name" : "decodeA3$lzy17"
+        },
+        {
+          "name" : "decodeA4$lzy16"
+        },
+        {
+          "name" : "decodeA5$lzy15"
+        },
+        {
+          "name" : "decodeA6$lzy14"
+        },
+        {
+          "name" : "decodeA7$lzy13"
+        },
+        {
+          "name" : "decodeA8$lzy12"
+        },
+        {
+          "name" : "decodeA9$lzy11"
+        },
+        {
+          "name" : "encodeA0$lzy20"
+        },
+        {
+          "name" : "encodeA1$lzy19"
+        },
+        {
+          "name" : "encodeA10$lzy10"
+        },
+        {
+          "name" : "encodeA11$lzy9"
+        },
+        {
+          "name" : "encodeA12$lzy8"
+        },
+        {
+          "name" : "encodeA13$lzy7"
+        },
+        {
+          "name" : "encodeA14$lzy6"
+        },
+        {
+          "name" : "encodeA15$lzy5"
+        },
+        {
+          "name" : "encodeA16$lzy4"
+        },
+        {
+          "name" : "encodeA17$lzy3"
+        },
+        {
+          "name" : "encodeA18$lzy2"
+        },
+        {
+          "name" : "encodeA19$lzy1"
+        },
+        {
+          "name" : "encodeA2$lzy18"
+        },
+        {
+          "name" : "encodeA3$lzy17"
+        },
+        {
+          "name" : "encodeA4$lzy16"
+        },
+        {
+          "name" : "encodeA5$lzy15"
+        },
+        {
+          "name" : "encodeA6$lzy14"
+        },
+        {
+          "name" : "encodeA7$lzy13"
+        },
+        {
+          "name" : "encodeA8$lzy12"
+        },
+        {
+          "name" : "encodeA9$lzy11"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedCodecs$$anon$21"
+      },
+      "type" : "io.circe.ProductTypedCodecs$$anon$21",
+      "fields" : [
+        {
+          "name" : "decodeA0$lzy21"
+        },
+        {
+          "name" : "decodeA1$lzy20"
+        },
+        {
+          "name" : "decodeA10$lzy11"
+        },
+        {
+          "name" : "decodeA11$lzy10"
+        },
+        {
+          "name" : "decodeA12$lzy9"
+        },
+        {
+          "name" : "decodeA13$lzy8"
+        },
+        {
+          "name" : "decodeA14$lzy7"
+        },
+        {
+          "name" : "decodeA15$lzy6"
+        },
+        {
+          "name" : "decodeA16$lzy5"
+        },
+        {
+          "name" : "decodeA17$lzy4"
+        },
+        {
+          "name" : "decodeA18$lzy3"
+        },
+        {
+          "name" : "decodeA19$lzy2"
+        },
+        {
+          "name" : "decodeA2$lzy19"
+        },
+        {
+          "name" : "decodeA20$lzy1"
+        },
+        {
+          "name" : "decodeA3$lzy18"
+        },
+        {
+          "name" : "decodeA4$lzy17"
+        },
+        {
+          "name" : "decodeA5$lzy16"
+        },
+        {
+          "name" : "decodeA6$lzy15"
+        },
+        {
+          "name" : "decodeA7$lzy14"
+        },
+        {
+          "name" : "decodeA8$lzy13"
+        },
+        {
+          "name" : "decodeA9$lzy12"
+        },
+        {
+          "name" : "encodeA0$lzy21"
+        },
+        {
+          "name" : "encodeA1$lzy20"
+        },
+        {
+          "name" : "encodeA10$lzy11"
+        },
+        {
+          "name" : "encodeA11$lzy10"
+        },
+        {
+          "name" : "encodeA12$lzy9"
+        },
+        {
+          "name" : "encodeA13$lzy8"
+        },
+        {
+          "name" : "encodeA14$lzy7"
+        },
+        {
+          "name" : "encodeA15$lzy6"
+        },
+        {
+          "name" : "encodeA16$lzy5"
+        },
+        {
+          "name" : "encodeA17$lzy4"
+        },
+        {
+          "name" : "encodeA18$lzy3"
+        },
+        {
+          "name" : "encodeA19$lzy2"
+        },
+        {
+          "name" : "encodeA2$lzy19"
+        },
+        {
+          "name" : "encodeA20$lzy1"
+        },
+        {
+          "name" : "encodeA3$lzy18"
+        },
+        {
+          "name" : "encodeA4$lzy17"
+        },
+        {
+          "name" : "encodeA5$lzy16"
+        },
+        {
+          "name" : "encodeA6$lzy15"
+        },
+        {
+          "name" : "encodeA7$lzy14"
+        },
+        {
+          "name" : "encodeA8$lzy13"
+        },
+        {
+          "name" : "encodeA9$lzy12"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedCodecs$$anon$22"
+      },
+      "type" : "io.circe.ProductTypedCodecs$$anon$22",
+      "fields" : [
+        {
+          "name" : "decodeA0$lzy22"
+        },
+        {
+          "name" : "decodeA1$lzy21"
+        },
+        {
+          "name" : "decodeA10$lzy12"
+        },
+        {
+          "name" : "decodeA11$lzy11"
+        },
+        {
+          "name" : "decodeA12$lzy10"
+        },
+        {
+          "name" : "decodeA13$lzy9"
+        },
+        {
+          "name" : "decodeA14$lzy8"
+        },
+        {
+          "name" : "decodeA15$lzy7"
+        },
+        {
+          "name" : "decodeA16$lzy6"
+        },
+        {
+          "name" : "decodeA17$lzy5"
+        },
+        {
+          "name" : "decodeA18$lzy4"
+        },
+        {
+          "name" : "decodeA19$lzy3"
+        },
+        {
+          "name" : "decodeA2$lzy20"
+        },
+        {
+          "name" : "decodeA20$lzy2"
+        },
+        {
+          "name" : "decodeA21$lzy1"
+        },
+        {
+          "name" : "decodeA3$lzy19"
+        },
+        {
+          "name" : "decodeA4$lzy18"
+        },
+        {
+          "name" : "decodeA5$lzy17"
+        },
+        {
+          "name" : "decodeA6$lzy16"
+        },
+        {
+          "name" : "decodeA7$lzy15"
+        },
+        {
+          "name" : "decodeA8$lzy14"
+        },
+        {
+          "name" : "decodeA9$lzy13"
+        },
+        {
+          "name" : "encodeA0$lzy22"
+        },
+        {
+          "name" : "encodeA1$lzy21"
+        },
+        {
+          "name" : "encodeA10$lzy12"
+        },
+        {
+          "name" : "encodeA11$lzy11"
+        },
+        {
+          "name" : "encodeA12$lzy10"
+        },
+        {
+          "name" : "encodeA13$lzy9"
+        },
+        {
+          "name" : "encodeA14$lzy8"
+        },
+        {
+          "name" : "encodeA15$lzy7"
+        },
+        {
+          "name" : "encodeA16$lzy6"
+        },
+        {
+          "name" : "encodeA17$lzy5"
+        },
+        {
+          "name" : "encodeA18$lzy4"
+        },
+        {
+          "name" : "encodeA19$lzy3"
+        },
+        {
+          "name" : "encodeA2$lzy20"
+        },
+        {
+          "name" : "encodeA20$lzy2"
+        },
+        {
+          "name" : "encodeA21$lzy1"
+        },
+        {
+          "name" : "encodeA3$lzy19"
+        },
+        {
+          "name" : "encodeA4$lzy18"
+        },
+        {
+          "name" : "encodeA5$lzy17"
+        },
+        {
+          "name" : "encodeA6$lzy16"
+        },
+        {
+          "name" : "encodeA7$lzy15"
+        },
+        {
+          "name" : "encodeA8$lzy14"
+        },
+        {
+          "name" : "encodeA9$lzy13"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedCodecs$$anon$3"
+      },
+      "type" : "io.circe.ProductTypedCodecs$$anon$3",
+      "fields" : [
+        {
+          "name" : "decodeA0$lzy3"
+        },
+        {
+          "name" : "decodeA1$lzy2"
+        },
+        {
+          "name" : "decodeA2$lzy1"
+        },
+        {
+          "name" : "encodeA0$lzy3"
+        },
+        {
+          "name" : "encodeA1$lzy2"
+        },
+        {
+          "name" : "encodeA2$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedCodecs$$anon$4"
+      },
+      "type" : "io.circe.ProductTypedCodecs$$anon$4",
+      "fields" : [
+        {
+          "name" : "decodeA0$lzy4"
+        },
+        {
+          "name" : "decodeA1$lzy3"
+        },
+        {
+          "name" : "decodeA2$lzy2"
+        },
+        {
+          "name" : "decodeA3$lzy1"
+        },
+        {
+          "name" : "encodeA0$lzy4"
+        },
+        {
+          "name" : "encodeA1$lzy3"
+        },
+        {
+          "name" : "encodeA2$lzy2"
+        },
+        {
+          "name" : "encodeA3$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedCodecs$$anon$5"
+      },
+      "type" : "io.circe.ProductTypedCodecs$$anon$5",
+      "fields" : [
+        {
+          "name" : "decodeA0$lzy5"
+        },
+        {
+          "name" : "decodeA1$lzy4"
+        },
+        {
+          "name" : "decodeA2$lzy3"
+        },
+        {
+          "name" : "decodeA3$lzy2"
+        },
+        {
+          "name" : "decodeA4$lzy1"
+        },
+        {
+          "name" : "encodeA0$lzy5"
+        },
+        {
+          "name" : "encodeA1$lzy4"
+        },
+        {
+          "name" : "encodeA2$lzy3"
+        },
+        {
+          "name" : "encodeA3$lzy2"
+        },
+        {
+          "name" : "encodeA4$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedCodecs$$anon$6"
+      },
+      "type" : "io.circe.ProductTypedCodecs$$anon$6",
+      "fields" : [
+        {
+          "name" : "decodeA0$lzy6"
+        },
+        {
+          "name" : "decodeA1$lzy5"
+        },
+        {
+          "name" : "decodeA2$lzy4"
+        },
+        {
+          "name" : "decodeA3$lzy3"
+        },
+        {
+          "name" : "decodeA4$lzy2"
+        },
+        {
+          "name" : "decodeA5$lzy1"
+        },
+        {
+          "name" : "encodeA0$lzy6"
+        },
+        {
+          "name" : "encodeA1$lzy5"
+        },
+        {
+          "name" : "encodeA2$lzy4"
+        },
+        {
+          "name" : "encodeA3$lzy3"
+        },
+        {
+          "name" : "encodeA4$lzy2"
+        },
+        {
+          "name" : "encodeA5$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedCodecs$$anon$7"
+      },
+      "type" : "io.circe.ProductTypedCodecs$$anon$7",
+      "fields" : [
+        {
+          "name" : "decodeA0$lzy7"
+        },
+        {
+          "name" : "decodeA1$lzy6"
+        },
+        {
+          "name" : "decodeA2$lzy5"
+        },
+        {
+          "name" : "decodeA3$lzy4"
+        },
+        {
+          "name" : "decodeA4$lzy3"
+        },
+        {
+          "name" : "decodeA5$lzy2"
+        },
+        {
+          "name" : "decodeA6$lzy1"
+        },
+        {
+          "name" : "encodeA0$lzy7"
+        },
+        {
+          "name" : "encodeA1$lzy6"
+        },
+        {
+          "name" : "encodeA2$lzy5"
+        },
+        {
+          "name" : "encodeA3$lzy4"
+        },
+        {
+          "name" : "encodeA4$lzy3"
+        },
+        {
+          "name" : "encodeA5$lzy2"
+        },
+        {
+          "name" : "encodeA6$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedCodecs$$anon$8"
+      },
+      "type" : "io.circe.ProductTypedCodecs$$anon$8",
+      "fields" : [
+        {
+          "name" : "decodeA0$lzy8"
+        },
+        {
+          "name" : "decodeA1$lzy7"
+        },
+        {
+          "name" : "decodeA2$lzy6"
+        },
+        {
+          "name" : "decodeA3$lzy5"
+        },
+        {
+          "name" : "decodeA4$lzy4"
+        },
+        {
+          "name" : "decodeA5$lzy3"
+        },
+        {
+          "name" : "decodeA6$lzy2"
+        },
+        {
+          "name" : "decodeA7$lzy1"
+        },
+        {
+          "name" : "encodeA0$lzy8"
+        },
+        {
+          "name" : "encodeA1$lzy7"
+        },
+        {
+          "name" : "encodeA2$lzy6"
+        },
+        {
+          "name" : "encodeA3$lzy5"
+        },
+        {
+          "name" : "encodeA4$lzy4"
+        },
+        {
+          "name" : "encodeA5$lzy3"
+        },
+        {
+          "name" : "encodeA6$lzy2"
+        },
+        {
+          "name" : "encodeA7$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedCodecs$$anon$9"
+      },
+      "type" : "io.circe.ProductTypedCodecs$$anon$9",
+      "fields" : [
+        {
+          "name" : "decodeA0$lzy9"
+        },
+        {
+          "name" : "decodeA1$lzy8"
+        },
+        {
+          "name" : "decodeA2$lzy7"
+        },
+        {
+          "name" : "decodeA3$lzy6"
+        },
+        {
+          "name" : "decodeA4$lzy5"
+        },
+        {
+          "name" : "decodeA5$lzy4"
+        },
+        {
+          "name" : "decodeA6$lzy3"
+        },
+        {
+          "name" : "decodeA7$lzy2"
+        },
+        {
+          "name" : "decodeA8$lzy1"
+        },
+        {
+          "name" : "encodeA0$lzy9"
+        },
+        {
+          "name" : "encodeA1$lzy8"
+        },
+        {
+          "name" : "encodeA2$lzy7"
+        },
+        {
+          "name" : "encodeA3$lzy6"
+        },
+        {
+          "name" : "encodeA4$lzy5"
+        },
+        {
+          "name" : "encodeA5$lzy4"
+        },
+        {
+          "name" : "encodeA6$lzy3"
+        },
+        {
+          "name" : "encodeA7$lzy2"
+        },
+        {
+          "name" : "encodeA8$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedEncoders$$anon$1"
+      },
+      "type" : "io.circe.ProductTypedEncoders$$anon$1",
+      "fields" : [
+        {
+          "name" : "encodeA0$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedEncoders$$anon$10"
+      },
+      "type" : "io.circe.ProductTypedEncoders$$anon$10",
+      "fields" : [
+        {
+          "name" : "encodeA0$lzy10"
+        },
+        {
+          "name" : "encodeA1$lzy9"
+        },
+        {
+          "name" : "encodeA2$lzy8"
+        },
+        {
+          "name" : "encodeA3$lzy7"
+        },
+        {
+          "name" : "encodeA4$lzy6"
+        },
+        {
+          "name" : "encodeA5$lzy5"
+        },
+        {
+          "name" : "encodeA6$lzy4"
+        },
+        {
+          "name" : "encodeA7$lzy3"
+        },
+        {
+          "name" : "encodeA8$lzy2"
+        },
+        {
+          "name" : "encodeA9$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedEncoders$$anon$11"
+      },
+      "type" : "io.circe.ProductTypedEncoders$$anon$11",
+      "fields" : [
+        {
+          "name" : "encodeA0$lzy11"
+        },
+        {
+          "name" : "encodeA1$lzy10"
+        },
+        {
+          "name" : "encodeA10$lzy1"
+        },
+        {
+          "name" : "encodeA2$lzy9"
+        },
+        {
+          "name" : "encodeA3$lzy8"
+        },
+        {
+          "name" : "encodeA4$lzy7"
+        },
+        {
+          "name" : "encodeA5$lzy6"
+        },
+        {
+          "name" : "encodeA6$lzy5"
+        },
+        {
+          "name" : "encodeA7$lzy4"
+        },
+        {
+          "name" : "encodeA8$lzy3"
+        },
+        {
+          "name" : "encodeA9$lzy2"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedEncoders$$anon$12"
+      },
+      "type" : "io.circe.ProductTypedEncoders$$anon$12",
+      "fields" : [
+        {
+          "name" : "encodeA0$lzy12"
+        },
+        {
+          "name" : "encodeA1$lzy11"
+        },
+        {
+          "name" : "encodeA10$lzy2"
+        },
+        {
+          "name" : "encodeA11$lzy1"
+        },
+        {
+          "name" : "encodeA2$lzy10"
+        },
+        {
+          "name" : "encodeA3$lzy9"
+        },
+        {
+          "name" : "encodeA4$lzy8"
+        },
+        {
+          "name" : "encodeA5$lzy7"
+        },
+        {
+          "name" : "encodeA6$lzy6"
+        },
+        {
+          "name" : "encodeA7$lzy5"
+        },
+        {
+          "name" : "encodeA8$lzy4"
+        },
+        {
+          "name" : "encodeA9$lzy3"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedEncoders$$anon$13"
+      },
+      "type" : "io.circe.ProductTypedEncoders$$anon$13",
+      "fields" : [
+        {
+          "name" : "encodeA0$lzy13"
+        },
+        {
+          "name" : "encodeA1$lzy12"
+        },
+        {
+          "name" : "encodeA10$lzy3"
+        },
+        {
+          "name" : "encodeA11$lzy2"
+        },
+        {
+          "name" : "encodeA12$lzy1"
+        },
+        {
+          "name" : "encodeA2$lzy11"
+        },
+        {
+          "name" : "encodeA3$lzy10"
+        },
+        {
+          "name" : "encodeA4$lzy9"
+        },
+        {
+          "name" : "encodeA5$lzy8"
+        },
+        {
+          "name" : "encodeA6$lzy7"
+        },
+        {
+          "name" : "encodeA7$lzy6"
+        },
+        {
+          "name" : "encodeA8$lzy5"
+        },
+        {
+          "name" : "encodeA9$lzy4"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedEncoders$$anon$14"
+      },
+      "type" : "io.circe.ProductTypedEncoders$$anon$14",
+      "fields" : [
+        {
+          "name" : "encodeA0$lzy14"
+        },
+        {
+          "name" : "encodeA1$lzy13"
+        },
+        {
+          "name" : "encodeA10$lzy4"
+        },
+        {
+          "name" : "encodeA11$lzy3"
+        },
+        {
+          "name" : "encodeA12$lzy2"
+        },
+        {
+          "name" : "encodeA13$lzy1"
+        },
+        {
+          "name" : "encodeA2$lzy12"
+        },
+        {
+          "name" : "encodeA3$lzy11"
+        },
+        {
+          "name" : "encodeA4$lzy10"
+        },
+        {
+          "name" : "encodeA5$lzy9"
+        },
+        {
+          "name" : "encodeA6$lzy8"
+        },
+        {
+          "name" : "encodeA7$lzy7"
+        },
+        {
+          "name" : "encodeA8$lzy6"
+        },
+        {
+          "name" : "encodeA9$lzy5"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedEncoders$$anon$15"
+      },
+      "type" : "io.circe.ProductTypedEncoders$$anon$15",
+      "fields" : [
+        {
+          "name" : "encodeA0$lzy15"
+        },
+        {
+          "name" : "encodeA1$lzy14"
+        },
+        {
+          "name" : "encodeA10$lzy5"
+        },
+        {
+          "name" : "encodeA11$lzy4"
+        },
+        {
+          "name" : "encodeA12$lzy3"
+        },
+        {
+          "name" : "encodeA13$lzy2"
+        },
+        {
+          "name" : "encodeA14$lzy1"
+        },
+        {
+          "name" : "encodeA2$lzy13"
+        },
+        {
+          "name" : "encodeA3$lzy12"
+        },
+        {
+          "name" : "encodeA4$lzy11"
+        },
+        {
+          "name" : "encodeA5$lzy10"
+        },
+        {
+          "name" : "encodeA6$lzy9"
+        },
+        {
+          "name" : "encodeA7$lzy8"
+        },
+        {
+          "name" : "encodeA8$lzy7"
+        },
+        {
+          "name" : "encodeA9$lzy6"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedEncoders$$anon$16"
+      },
+      "type" : "io.circe.ProductTypedEncoders$$anon$16",
+      "fields" : [
+        {
+          "name" : "encodeA0$lzy16"
+        },
+        {
+          "name" : "encodeA1$lzy15"
+        },
+        {
+          "name" : "encodeA10$lzy6"
+        },
+        {
+          "name" : "encodeA11$lzy5"
+        },
+        {
+          "name" : "encodeA12$lzy4"
+        },
+        {
+          "name" : "encodeA13$lzy3"
+        },
+        {
+          "name" : "encodeA14$lzy2"
+        },
+        {
+          "name" : "encodeA15$lzy1"
+        },
+        {
+          "name" : "encodeA2$lzy14"
+        },
+        {
+          "name" : "encodeA3$lzy13"
+        },
+        {
+          "name" : "encodeA4$lzy12"
+        },
+        {
+          "name" : "encodeA5$lzy11"
+        },
+        {
+          "name" : "encodeA6$lzy10"
+        },
+        {
+          "name" : "encodeA7$lzy9"
+        },
+        {
+          "name" : "encodeA8$lzy8"
+        },
+        {
+          "name" : "encodeA9$lzy7"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedEncoders$$anon$17"
+      },
+      "type" : "io.circe.ProductTypedEncoders$$anon$17",
+      "fields" : [
+        {
+          "name" : "encodeA0$lzy17"
+        },
+        {
+          "name" : "encodeA1$lzy16"
+        },
+        {
+          "name" : "encodeA10$lzy7"
+        },
+        {
+          "name" : "encodeA11$lzy6"
+        },
+        {
+          "name" : "encodeA12$lzy5"
+        },
+        {
+          "name" : "encodeA13$lzy4"
+        },
+        {
+          "name" : "encodeA14$lzy3"
+        },
+        {
+          "name" : "encodeA15$lzy2"
+        },
+        {
+          "name" : "encodeA16$lzy1"
+        },
+        {
+          "name" : "encodeA2$lzy15"
+        },
+        {
+          "name" : "encodeA3$lzy14"
+        },
+        {
+          "name" : "encodeA4$lzy13"
+        },
+        {
+          "name" : "encodeA5$lzy12"
+        },
+        {
+          "name" : "encodeA6$lzy11"
+        },
+        {
+          "name" : "encodeA7$lzy10"
+        },
+        {
+          "name" : "encodeA8$lzy9"
+        },
+        {
+          "name" : "encodeA9$lzy8"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedEncoders$$anon$18"
+      },
+      "type" : "io.circe.ProductTypedEncoders$$anon$18",
+      "fields" : [
+        {
+          "name" : "encodeA0$lzy18"
+        },
+        {
+          "name" : "encodeA1$lzy17"
+        },
+        {
+          "name" : "encodeA10$lzy8"
+        },
+        {
+          "name" : "encodeA11$lzy7"
+        },
+        {
+          "name" : "encodeA12$lzy6"
+        },
+        {
+          "name" : "encodeA13$lzy5"
+        },
+        {
+          "name" : "encodeA14$lzy4"
+        },
+        {
+          "name" : "encodeA15$lzy3"
+        },
+        {
+          "name" : "encodeA16$lzy2"
+        },
+        {
+          "name" : "encodeA17$lzy1"
+        },
+        {
+          "name" : "encodeA2$lzy16"
+        },
+        {
+          "name" : "encodeA3$lzy15"
+        },
+        {
+          "name" : "encodeA4$lzy14"
+        },
+        {
+          "name" : "encodeA5$lzy13"
+        },
+        {
+          "name" : "encodeA6$lzy12"
+        },
+        {
+          "name" : "encodeA7$lzy11"
+        },
+        {
+          "name" : "encodeA8$lzy10"
+        },
+        {
+          "name" : "encodeA9$lzy9"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedEncoders$$anon$19"
+      },
+      "type" : "io.circe.ProductTypedEncoders$$anon$19",
+      "fields" : [
+        {
+          "name" : "encodeA0$lzy19"
+        },
+        {
+          "name" : "encodeA1$lzy18"
+        },
+        {
+          "name" : "encodeA10$lzy9"
+        },
+        {
+          "name" : "encodeA11$lzy8"
+        },
+        {
+          "name" : "encodeA12$lzy7"
+        },
+        {
+          "name" : "encodeA13$lzy6"
+        },
+        {
+          "name" : "encodeA14$lzy5"
+        },
+        {
+          "name" : "encodeA15$lzy4"
+        },
+        {
+          "name" : "encodeA16$lzy3"
+        },
+        {
+          "name" : "encodeA17$lzy2"
+        },
+        {
+          "name" : "encodeA18$lzy1"
+        },
+        {
+          "name" : "encodeA2$lzy17"
+        },
+        {
+          "name" : "encodeA3$lzy16"
+        },
+        {
+          "name" : "encodeA4$lzy15"
+        },
+        {
+          "name" : "encodeA5$lzy14"
+        },
+        {
+          "name" : "encodeA6$lzy13"
+        },
+        {
+          "name" : "encodeA7$lzy12"
+        },
+        {
+          "name" : "encodeA8$lzy11"
+        },
+        {
+          "name" : "encodeA9$lzy10"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedEncoders$$anon$2"
+      },
+      "type" : "io.circe.ProductTypedEncoders$$anon$2",
+      "fields" : [
+        {
+          "name" : "encodeA0$lzy2"
+        },
+        {
+          "name" : "encodeA1$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedEncoders$$anon$20"
+      },
+      "type" : "io.circe.ProductTypedEncoders$$anon$20",
+      "fields" : [
+        {
+          "name" : "encodeA0$lzy20"
+        },
+        {
+          "name" : "encodeA1$lzy19"
+        },
+        {
+          "name" : "encodeA10$lzy10"
+        },
+        {
+          "name" : "encodeA11$lzy9"
+        },
+        {
+          "name" : "encodeA12$lzy8"
+        },
+        {
+          "name" : "encodeA13$lzy7"
+        },
+        {
+          "name" : "encodeA14$lzy6"
+        },
+        {
+          "name" : "encodeA15$lzy5"
+        },
+        {
+          "name" : "encodeA16$lzy4"
+        },
+        {
+          "name" : "encodeA17$lzy3"
+        },
+        {
+          "name" : "encodeA18$lzy2"
+        },
+        {
+          "name" : "encodeA19$lzy1"
+        },
+        {
+          "name" : "encodeA2$lzy18"
+        },
+        {
+          "name" : "encodeA3$lzy17"
+        },
+        {
+          "name" : "encodeA4$lzy16"
+        },
+        {
+          "name" : "encodeA5$lzy15"
+        },
+        {
+          "name" : "encodeA6$lzy14"
+        },
+        {
+          "name" : "encodeA7$lzy13"
+        },
+        {
+          "name" : "encodeA8$lzy12"
+        },
+        {
+          "name" : "encodeA9$lzy11"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedEncoders$$anon$21"
+      },
+      "type" : "io.circe.ProductTypedEncoders$$anon$21",
+      "fields" : [
+        {
+          "name" : "encodeA0$lzy21"
+        },
+        {
+          "name" : "encodeA1$lzy20"
+        },
+        {
+          "name" : "encodeA10$lzy11"
+        },
+        {
+          "name" : "encodeA11$lzy10"
+        },
+        {
+          "name" : "encodeA12$lzy9"
+        },
+        {
+          "name" : "encodeA13$lzy8"
+        },
+        {
+          "name" : "encodeA14$lzy7"
+        },
+        {
+          "name" : "encodeA15$lzy6"
+        },
+        {
+          "name" : "encodeA16$lzy5"
+        },
+        {
+          "name" : "encodeA17$lzy4"
+        },
+        {
+          "name" : "encodeA18$lzy3"
+        },
+        {
+          "name" : "encodeA19$lzy2"
+        },
+        {
+          "name" : "encodeA2$lzy19"
+        },
+        {
+          "name" : "encodeA20$lzy1"
+        },
+        {
+          "name" : "encodeA3$lzy18"
+        },
+        {
+          "name" : "encodeA4$lzy17"
+        },
+        {
+          "name" : "encodeA5$lzy16"
+        },
+        {
+          "name" : "encodeA6$lzy15"
+        },
+        {
+          "name" : "encodeA7$lzy14"
+        },
+        {
+          "name" : "encodeA8$lzy13"
+        },
+        {
+          "name" : "encodeA9$lzy12"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedEncoders$$anon$22"
+      },
+      "type" : "io.circe.ProductTypedEncoders$$anon$22",
+      "fields" : [
+        {
+          "name" : "encodeA0$lzy22"
+        },
+        {
+          "name" : "encodeA1$lzy21"
+        },
+        {
+          "name" : "encodeA10$lzy12"
+        },
+        {
+          "name" : "encodeA11$lzy11"
+        },
+        {
+          "name" : "encodeA12$lzy10"
+        },
+        {
+          "name" : "encodeA13$lzy9"
+        },
+        {
+          "name" : "encodeA14$lzy8"
+        },
+        {
+          "name" : "encodeA15$lzy7"
+        },
+        {
+          "name" : "encodeA16$lzy6"
+        },
+        {
+          "name" : "encodeA17$lzy5"
+        },
+        {
+          "name" : "encodeA18$lzy4"
+        },
+        {
+          "name" : "encodeA19$lzy3"
+        },
+        {
+          "name" : "encodeA2$lzy20"
+        },
+        {
+          "name" : "encodeA20$lzy2"
+        },
+        {
+          "name" : "encodeA21$lzy1"
+        },
+        {
+          "name" : "encodeA3$lzy19"
+        },
+        {
+          "name" : "encodeA4$lzy18"
+        },
+        {
+          "name" : "encodeA5$lzy17"
+        },
+        {
+          "name" : "encodeA6$lzy16"
+        },
+        {
+          "name" : "encodeA7$lzy15"
+        },
+        {
+          "name" : "encodeA8$lzy14"
+        },
+        {
+          "name" : "encodeA9$lzy13"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedEncoders$$anon$3"
+      },
+      "type" : "io.circe.ProductTypedEncoders$$anon$3",
+      "fields" : [
+        {
+          "name" : "encodeA0$lzy3"
+        },
+        {
+          "name" : "encodeA1$lzy2"
+        },
+        {
+          "name" : "encodeA2$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedEncoders$$anon$4"
+      },
+      "type" : "io.circe.ProductTypedEncoders$$anon$4",
+      "fields" : [
+        {
+          "name" : "encodeA0$lzy4"
+        },
+        {
+          "name" : "encodeA1$lzy3"
+        },
+        {
+          "name" : "encodeA2$lzy2"
+        },
+        {
+          "name" : "encodeA3$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedEncoders$$anon$5"
+      },
+      "type" : "io.circe.ProductTypedEncoders$$anon$5",
+      "fields" : [
+        {
+          "name" : "encodeA0$lzy5"
+        },
+        {
+          "name" : "encodeA1$lzy4"
+        },
+        {
+          "name" : "encodeA2$lzy3"
+        },
+        {
+          "name" : "encodeA3$lzy2"
+        },
+        {
+          "name" : "encodeA4$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedEncoders$$anon$6"
+      },
+      "type" : "io.circe.ProductTypedEncoders$$anon$6",
+      "fields" : [
+        {
+          "name" : "encodeA0$lzy6"
+        },
+        {
+          "name" : "encodeA1$lzy5"
+        },
+        {
+          "name" : "encodeA2$lzy4"
+        },
+        {
+          "name" : "encodeA3$lzy3"
+        },
+        {
+          "name" : "encodeA4$lzy2"
+        },
+        {
+          "name" : "encodeA5$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedEncoders$$anon$7"
+      },
+      "type" : "io.circe.ProductTypedEncoders$$anon$7",
+      "fields" : [
+        {
+          "name" : "encodeA0$lzy7"
+        },
+        {
+          "name" : "encodeA1$lzy6"
+        },
+        {
+          "name" : "encodeA2$lzy5"
+        },
+        {
+          "name" : "encodeA3$lzy4"
+        },
+        {
+          "name" : "encodeA4$lzy3"
+        },
+        {
+          "name" : "encodeA5$lzy2"
+        },
+        {
+          "name" : "encodeA6$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedEncoders$$anon$8"
+      },
+      "type" : "io.circe.ProductTypedEncoders$$anon$8",
+      "fields" : [
+        {
+          "name" : "encodeA0$lzy8"
+        },
+        {
+          "name" : "encodeA1$lzy7"
+        },
+        {
+          "name" : "encodeA2$lzy6"
+        },
+        {
+          "name" : "encodeA3$lzy5"
+        },
+        {
+          "name" : "encodeA4$lzy4"
+        },
+        {
+          "name" : "encodeA5$lzy3"
+        },
+        {
+          "name" : "encodeA6$lzy2"
+        },
+        {
+          "name" : "encodeA7$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.ProductTypedEncoders$$anon$9"
+      },
+      "type" : "io.circe.ProductTypedEncoders$$anon$9",
+      "fields" : [
+        {
+          "name" : "encodeA0$lzy9"
+        },
+        {
+          "name" : "encodeA1$lzy8"
+        },
+        {
+          "name" : "encodeA2$lzy7"
+        },
+        {
+          "name" : "encodeA3$lzy6"
+        },
+        {
+          "name" : "encodeA4$lzy5"
+        },
+        {
+          "name" : "encodeA5$lzy4"
+        },
+        {
+          "name" : "encodeA6$lzy3"
+        },
+        {
+          "name" : "encodeA7$lzy2"
+        },
+        {
+          "name" : "encodeA8$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.derivation.ConfiguredCodec$$anon$1"
+      },
+      "type" : "io.circe.derivation.ConfiguredCodec$$anon$1",
+      "fields" : [
+        {
+          "name" : "constructorNames$lzy1"
+        },
+        {
+          "name" : "elemDecoders$lzy1"
+        },
+        {
+          "name" : "elemDefaults$lzy1"
+        },
+        {
+          "name" : "elemEncoders$lzy1"
+        },
+        {
+          "name" : "elemLabels$lzy1"
+        },
+        {
+          "name" : "io$circe$derivation$ConfiguredDecoder$$decodersDict$lzy1"
+        },
+        {
+          "name" : "io$circe$derivation$ConfiguredDecoder$$memberNames$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.derivation.ConfiguredCodec$$anon$2"
+      },
+      "type" : "io.circe.derivation.ConfiguredCodec$$anon$2",
+      "fields" : [
+        {
+          "name" : "constructorNames$lzy2"
+        },
+        {
+          "name" : "elemDecoders$lzy2"
+        },
+        {
+          "name" : "elemDefaults$lzy2"
+        },
+        {
+          "name" : "elemEncoders$lzy2"
+        },
+        {
+          "name" : "elemLabels$lzy2"
+        },
+        {
+          "name" : "io$circe$derivation$ConfiguredDecoder$$decodersDict$lzy2"
+        },
+        {
+          "name" : "io$circe$derivation$ConfiguredDecoder$$memberNames$lzy2"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.derivation.ConfiguredCodec$$anon$3"
+      },
+      "type" : "io.circe.derivation.ConfiguredCodec$$anon$3",
+      "fields" : [
+        {
+          "name" : "constructorNames$lzy3"
+        },
+        {
+          "name" : "elemDecoders$lzy3"
+        },
+        {
+          "name" : "elemDefaults$lzy3"
+        },
+        {
+          "name" : "elemEncoders$lzy3"
+        },
+        {
+          "name" : "elemLabels$lzy3"
+        },
+        {
+          "name" : "fp$lzy1"
+        },
+        {
+          "name" : "io$circe$derivation$ConfiguredDecoder$$decodersDict$lzy3"
+        },
+        {
+          "name" : "io$circe$derivation$ConfiguredDecoder$$memberNames$lzy3"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.derivation.ConfiguredCodec$$anon$4"
+      },
+      "type" : "io.circe.derivation.ConfiguredCodec$$anon$4",
+      "fields" : [
+        {
+          "name" : "constructorNames$lzy4"
+        },
+        {
+          "name" : "elemDecoders$lzy4"
+        },
+        {
+          "name" : "elemDefaults$lzy4"
+        },
+        {
+          "name" : "elemEncoders$lzy4"
+        },
+        {
+          "name" : "elemLabels$lzy4"
+        },
+        {
+          "name" : "io$circe$derivation$ConfiguredDecoder$$decodersDict$lzy4"
+        },
+        {
+          "name" : "io$circe$derivation$ConfiguredDecoder$$memberNames$lzy4"
+        },
+        {
+          "name" : "o$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.derivation.ConfiguredDecoder$$anon$1"
+      },
+      "type" : "io.circe.derivation.ConfiguredDecoder$$anon$1",
+      "fields" : [
+        {
+          "name" : "constructorNames$lzy1"
+        },
+        {
+          "name" : "elemDecoders$lzy1"
+        },
+        {
+          "name" : "elemDefaults$lzy1"
+        },
+        {
+          "name" : "elemLabels$lzy1"
+        },
+        {
+          "name" : "io$circe$derivation$ConfiguredDecoder$$decodersDict$lzy1"
+        },
+        {
+          "name" : "io$circe$derivation$ConfiguredDecoder$$memberNames$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.derivation.ConfiguredDecoder$$anon$2"
+      },
+      "type" : "io.circe.derivation.ConfiguredDecoder$$anon$2",
+      "fields" : [
+        {
+          "name" : "constructorNames$lzy2"
+        },
+        {
+          "name" : "elemDecoders$lzy2"
+        },
+        {
+          "name" : "elemDefaults$lzy2"
+        },
+        {
+          "name" : "elemLabels$lzy2"
+        },
+        {
+          "name" : "io$circe$derivation$ConfiguredDecoder$$decodersDict$lzy2"
+        },
+        {
+          "name" : "io$circe$derivation$ConfiguredDecoder$$memberNames$lzy2"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.derivation.ConfiguredDecoder$$anon$3"
+      },
+      "type" : "io.circe.derivation.ConfiguredDecoder$$anon$3",
+      "fields" : [
+        {
+          "name" : "constructorNames$lzy3"
+        },
+        {
+          "name" : "elemDecoders$lzy3"
+        },
+        {
+          "name" : "elemDefaults$lzy3"
+        },
+        {
+          "name" : "elemLabels$lzy3"
+        },
+        {
+          "name" : "fp$lzy1"
+        },
+        {
+          "name" : "io$circe$derivation$ConfiguredDecoder$$decodersDict$lzy3"
+        },
+        {
+          "name" : "io$circe$derivation$ConfiguredDecoder$$memberNames$lzy3"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.derivation.ConfiguredDecoder$$anon$4"
+      },
+      "type" : "io.circe.derivation.ConfiguredDecoder$$anon$4",
+      "fields" : [
+        {
+          "name" : "constructorNames$lzy4"
+        },
+        {
+          "name" : "elemDecoders$lzy4"
+        },
+        {
+          "name" : "elemDefaults$lzy4"
+        },
+        {
+          "name" : "elemLabels$lzy4"
+        },
+        {
+          "name" : "io$circe$derivation$ConfiguredDecoder$$decodersDict$lzy4"
+        },
+        {
+          "name" : "io$circe$derivation$ConfiguredDecoder$$memberNames$lzy4"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.derivation.ConfiguredEncoder$$anon$1"
+      },
+      "type" : "io.circe.derivation.ConfiguredEncoder$$anon$1",
+      "fields" : [
+        {
+          "name" : "elemEncoders$lzy1"
+        },
+        {
+          "name" : "elemLabels$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.derivation.ConfiguredEncoder$$anon$2"
+      },
+      "type" : "io.circe.derivation.ConfiguredEncoder$$anon$2",
+      "fields" : [
+        {
+          "name" : "elemEncoders$lzy2"
+        },
+        {
+          "name" : "elemLabels$lzy2"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.derivation.ConfiguredEncoder$$anon$3"
+      },
+      "type" : "io.circe.derivation.ConfiguredEncoder$$anon$3",
+      "fields" : [
+        {
+          "name" : "elemEncoders$lzy3"
+        },
+        {
+          "name" : "elemLabels$lzy3"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.derivation.ConfiguredEncoder$$anon$4"
+      },
+      "type" : "io.circe.derivation.ConfiguredEncoder$$anon$4",
+      "fields" : [
+        {
+          "name" : "elemEncoders$lzy4"
+        },
+        {
+          "name" : "elemLabels$lzy4"
+        },
+        {
+          "name" : "o$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.circe.derivation.Default$$anon$1"
+      },
+      "type" : "io.circe.derivation.Default$$anon$1",
+      "fields" : [
+        {
+          "name" : "defaults$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.shiftleft.semanticcpg.accesspath.MatchResult$"
+      },
+      "type" : "io.shiftleft.semanticcpg.accesspath.MatchResult$",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "io.appthreat.javasrc2cpg.util.Delombok$"
+      },
+      "type" : "lombok.launch.Main"
+    },
+    {
+      "condition" : {
+        "typeReached" : "lombok.delombok.ant.Tasks$Delombok"
+      },
+      "type" : "lombok.launch.Main"
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.core.internal.runtime.LocalizationUtils"
+      },
+      "type" : "org.eclipse.core.internal.runtime.CommonMessages"
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.MVStoreTool$GenericDataType"
+      },
+      "type" : "org.h2.mvstore.MVStoreTool$GenericDataType",
+      "allDeclaredConstructors" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.cache.FilePathCache"
+      },
+      "type" : "org.h2.mvstore.cache.FilePathCache",
+      "allDeclaredConstructors" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.rtree.SpatialDataType"
+      },
+      "type" : "org.h2.mvstore.rtree.SpatialDataType",
+      "allDeclaredConstructors" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.tx.Record$Type"
+      },
+      "type" : "org.h2.mvstore.tx.Record$Type",
+      "allDeclaredConstructors" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.tx.VersionedValueType"
+      },
+      "type" : "org.h2.mvstore.tx.VersionedValueType",
+      "allDeclaredConstructors" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.type.BasicDataType"
+      },
+      "type" : "org.h2.mvstore.type.BasicDataType",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.type.ByteArrayDataType"
+      },
+      "type" : "org.h2.mvstore.type.ByteArrayDataType",
+      "allDeclaredConstructors" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.type.DataType"
+      },
+      "type" : "org.h2.mvstore.type.DataType",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.type.IntegerDataType"
+      },
+      "type" : "org.h2.mvstore.type.IntegerDataType",
+      "allDeclaredConstructors" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.type.LongDataType"
+      },
+      "type" : "org.h2.mvstore.type.LongDataType",
+      "allDeclaredConstructors" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.type.MetaType"
+      },
+      "type" : "org.h2.mvstore.type.MetaType",
+      "allDeclaredConstructors" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.type.ObjectDataType"
+      },
+      "type" : "org.h2.mvstore.type.ObjectDataType",
+      "allDeclaredConstructors" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.type.ObjectDataType$AutoDetectDataType"
+      },
+      "type" : "org.h2.mvstore.type.ObjectDataType$AutoDetectDataType",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.type.ObjectDataType$BigDecimalType"
+      },
+      "type" : "org.h2.mvstore.type.ObjectDataType$BigDecimalType",
+      "allDeclaredConstructors" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.type.ObjectDataType$BigIntegerType"
+      },
+      "type" : "org.h2.mvstore.type.ObjectDataType$BigIntegerType",
+      "allDeclaredConstructors" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.type.ObjectDataType$BooleanType"
+      },
+      "type" : "org.h2.mvstore.type.ObjectDataType$BooleanType",
+      "allDeclaredConstructors" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.type.ObjectDataType$ByteType"
+      },
+      "type" : "org.h2.mvstore.type.ObjectDataType$ByteType",
+      "allDeclaredConstructors" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.type.ObjectDataType$CharacterType"
+      },
+      "type" : "org.h2.mvstore.type.ObjectDataType$CharacterType",
+      "allDeclaredConstructors" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.type.ObjectDataType$DateType"
+      },
+      "type" : "org.h2.mvstore.type.ObjectDataType$DateType",
+      "allDeclaredConstructors" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.type.ObjectDataType$DoubleType"
+      },
+      "type" : "org.h2.mvstore.type.ObjectDataType$DoubleType",
+      "allDeclaredConstructors" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.type.ObjectDataType$FloatType"
+      },
+      "type" : "org.h2.mvstore.type.ObjectDataType$FloatType",
+      "allDeclaredConstructors" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.type.ObjectDataType$IntegerType"
+      },
+      "type" : "org.h2.mvstore.type.ObjectDataType$IntegerType",
+      "allDeclaredConstructors" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.type.ObjectDataType$LongType"
+      },
+      "type" : "org.h2.mvstore.type.ObjectDataType$LongType",
+      "allDeclaredConstructors" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.type.ObjectDataType$NullType"
+      },
+      "type" : "org.h2.mvstore.type.ObjectDataType$NullType",
+      "allDeclaredConstructors" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.type.ObjectDataType$ObjectArrayType"
+      },
+      "type" : "org.h2.mvstore.type.ObjectDataType$ObjectArrayType",
+      "allDeclaredConstructors" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.type.ObjectDataType$SerializedObjectType"
+      },
+      "type" : "org.h2.mvstore.type.ObjectDataType$SerializedObjectType",
+      "allDeclaredConstructors" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.type.ObjectDataType$ShortType"
+      },
+      "type" : "org.h2.mvstore.type.ObjectDataType$ShortType",
+      "allDeclaredConstructors" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.type.ObjectDataType$StringType"
+      },
+      "type" : "org.h2.mvstore.type.ObjectDataType$StringType",
+      "allDeclaredConstructors" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.type.ObjectDataType$UUIDType"
+      },
+      "type" : "org.h2.mvstore.type.ObjectDataType$UUIDType",
+      "allDeclaredConstructors" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.mvstore.type.StringDataType"
+      },
+      "type" : "org.h2.mvstore.type.StringDataType",
+      "allDeclaredConstructors" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.store.fs.FilePath"
+      },
+      "type" : "org.h2.store.fs.FilePath"
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.store.fs.FilePathWrapper"
+      },
+      "type" : "org.h2.store.fs.FilePathWrapper"
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.store.fs.disk.FilePathDisk"
+      },
+      "type" : "org.h2.store.fs.disk.FilePathDisk",
+      "allDeclaredConstructors" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.h2.store.fs.encrypt.FilePathEncrypt"
+      },
+      "type" : "org.h2.store.fs.encrypt.FilePathEncrypt",
+      "allDeclaredConstructors" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.json4s.Extraction$"
+      },
+      "type" : "org.json4s.Extraction$",
+      "fields" : [
+        {
+          "name" : "0bitmap$1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.json4s.Extraction$ClassInstanceBuilder"
+      },
+      "type" : "org.json4s.Extraction$ClassInstanceBuilder",
+      "fields" : [
+        {
+          "name" : "0bitmap$2"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.json4s.native.JsonParser$Parser"
+      },
+      "type" : "org.json4s.native.JsonParser$Parser",
+      "fields" : [
+        {
+          "name" : "0bitmap$1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.json4s.reflect.ConstructorParamDescriptor"
+      },
+      "type" : "org.json4s.reflect.ConstructorParamDescriptor",
+      "fields" : [
+        {
+          "name" : "0bitmap$1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.json4s.reflect.ScalaType"
+      },
+      "type" : "org.json4s.reflect.ScalaType",
+      "fields" : [
+        {
+          "name" : "0bitmap$1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.json4s.scalap.Choice$$anon$2"
+      },
+      "type" : "org.json4s.scalap.Choice$$anon$2",
+      "fields" : [
+        {
+          "name" : "0bitmap$2"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.json4s.scalap.Rule$$anon$1"
+      },
+      "type" : "org.json4s.scalap.Rule$$anon$1",
+      "fields" : [
+        {
+          "name" : "0bitmap$1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.json4s.scalap.scalasig.ClassSymbol"
+      },
+      "type" : "org.json4s.scalap.scalasig.ClassSymbol",
+      "fields" : [
+        {
+          "name" : "0bitmap$3"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.json4s.scalap.scalasig.ScalaSig"
+      },
+      "type" : "org.json4s.scalap.scalasig.ScalaSig",
+      "fields" : [
+        {
+          "name" : "0bitmap$1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.json4s.scalap.scalasig.ScalaSigEntryParsers$"
+      },
+      "type" : "org.json4s.scalap.scalasig.ScalaSigEntryParsers$",
+      "fields" : [
+        {
+          "name" : "0bitmap$3"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.json4s.scalap.scalasig.ScalaSigParsers$"
+      },
+      "type" : "org.json4s.scalap.scalasig.ScalaSigParsers$",
+      "fields" : [
+        {
+          "name" : "0bitmap$2"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.json4s.scalap.scalasig.ScalaSigSymbol"
+      },
+      "type" : "org.json4s.scalap.scalasig.ScalaSigSymbol",
+      "fields" : [
+        {
+          "name" : "0bitmap$1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.json4s.scalap.scalasig.SymbolInfoSymbol"
+      },
+      "type" : "org.json4s.scalap.scalasig.SymbolInfoSymbol",
+      "fields" : [
+        {
+          "name" : "0bitmap$2"
+        }
+      ]
+    },
+    {
+      "type" : "org.slf4j.nop.NOPServiceProvider",
+      "allDeclaredConstructors" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "overflowdb.formats.gexf.package$Type$"
+      },
+      "type" : "overflowdb.formats.gexf.package$Type$",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "overflowdb.formats.graphml.package$Type$"
+      },
+      "type" : "overflowdb.formats.graphml.package$Type$",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "overflowdb.formats.graphson.package$Type$"
+      },
+      "type" : "overflowdb.formats.graphson.package$Type$",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "overflowdb.formats.neo4jcsv.package$ColumnType$"
+      },
+      "type" : "overflowdb.formats.neo4jcsv.package$ColumnType$",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "overflowdb.formats.neo4jcsv.package$FileType$"
+      },
+      "type" : "overflowdb.formats.neo4jcsv.package$FileType$",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "overflowdb.formats.package$Format$"
+      },
+      "type" : "overflowdb.formats.package$Format$",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "overflowdb.traversal.RepeatBehaviour$SearchAlgorithm$"
+      },
+      "type" : "overflowdb.traversal.RepeatBehaviour$SearchAlgorithm$",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.Enumeration"
+      },
+      "type" : "scala.Enumeration",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.runtime.SymbolLiteral"
+      },
+      "type" : "scala.Symbol"
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.collection.parallel.ForkJoinTasks"
+      },
+      "type" : "scala.collection.parallel.ForkJoinTasks$",
+      "fields" : [
+        {
+          "name" : "defaultForkJoinPool$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.collection.parallel.ParMap$WithDefault"
+      },
+      "type" : "scala.collection.parallel.ParMap$WithDefault",
+      "fields" : [
+        {
+          "name" : "ScanLeaf$lzy1"
+        },
+        {
+          "name" : "ScanNode$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.collection.parallel.ParMapLike$$anon$3"
+      },
+      "type" : "scala.collection.parallel.ParMapLike$$anon$3",
+      "fields" : [
+        {
+          "name" : "ScanLeaf$lzy3"
+        },
+        {
+          "name" : "ScanNode$lzy3"
+        },
+        {
+          "name" : "filtered$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.collection.parallel.ParMapLike$$anon$4"
+      },
+      "type" : "scala.collection.parallel.ParMapLike$$anon$4",
+      "fields" : [
+        {
+          "name" : "ScanLeaf$lzy4"
+        },
+        {
+          "name" : "ScanNode$lzy4"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.collection.parallel.ParMapLike$DefaultKeySet"
+      },
+      "type" : "scala.collection.parallel.ParMapLike$DefaultKeySet",
+      "fields" : [
+        {
+          "name" : "ScanLeaf$lzy1"
+        },
+        {
+          "name" : "ScanNode$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.collection.parallel.ParMapLike$DefaultValuesIterable"
+      },
+      "type" : "scala.collection.parallel.ParMapLike$DefaultValuesIterable",
+      "fields" : [
+        {
+          "name" : "ScanLeaf$lzy2"
+        },
+        {
+          "name" : "ScanNode$lzy2"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.collection.parallel.immutable.ParHashMap"
+      },
+      "type" : "scala.collection.parallel.immutable.ParHashMap",
+      "fields" : [
+        {
+          "name" : "ScanLeaf$lzy1"
+        },
+        {
+          "name" : "ScanNode$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.collection.parallel.immutable.ParHashSet"
+      },
+      "type" : "scala.collection.parallel.immutable.ParHashSet",
+      "fields" : [
+        {
+          "name" : "ScanLeaf$lzy1"
+        },
+        {
+          "name" : "ScanNode$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.collection.parallel.immutable.ParRange"
+      },
+      "type" : "scala.collection.parallel.immutable.ParRange",
+      "fields" : [
+        {
+          "name" : "ScanLeaf$lzy1"
+        },
+        {
+          "name" : "ScanNode$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.collection.parallel.immutable.ParVector"
+      },
+      "type" : "scala.collection.parallel.immutable.ParVector",
+      "fields" : [
+        {
+          "name" : "ScanLeaf$lzy1"
+        },
+        {
+          "name" : "ScanNode$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.collection.parallel.immutable.Repetition"
+      },
+      "type" : "scala.collection.parallel.immutable.Repetition",
+      "fields" : [
+        {
+          "name" : "ScanLeaf$lzy1"
+        },
+        {
+          "name" : "ScanNode$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.collection.parallel.mutable.ParArray"
+      },
+      "type" : "scala.collection.parallel.mutable.ParArray",
+      "fields" : [
+        {
+          "name" : "ScanLeaf$lzy1"
+        },
+        {
+          "name" : "ScanNode$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.collection.parallel.mutable.ParHashMap"
+      },
+      "type" : "scala.collection.parallel.mutable.ParHashMap",
+      "fields" : [
+        {
+          "name" : "ScanLeaf$lzy1"
+        },
+        {
+          "name" : "ScanNode$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.collection.parallel.mutable.ParHashSet"
+      },
+      "type" : "scala.collection.parallel.mutable.ParHashSet",
+      "fields" : [
+        {
+          "name" : "ScanLeaf$lzy1"
+        },
+        {
+          "name" : "ScanNode$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.collection.parallel.mutable.ParTrieMap"
+      },
+      "type" : "scala.collection.parallel.mutable.ParTrieMap",
+      "fields" : [
+        {
+          "name" : "ScanLeaf$lzy1"
+        },
+        {
+          "name" : "ScanNode$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.collection.parallel.mutable.ParTrieMapSplitter"
+      },
+      "type" : "scala.collection.parallel.mutable.ParTrieMapSplitter",
+      "fields" : [
+        {
+          "name" : "totalsize$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.math.BigDecimal$RoundingMode$"
+      },
+      "type" : "scala.math.BigDecimal$RoundingMode$",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.runtime.MethodHandleConstants"
+      },
+      "type" : "scala.runtime.LambdaDeserialize"
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.util.parsing.combinator.Parsers$$anon$4"
+      },
+      "type" : "scala.util.parsing.combinator.Parsers$$anon$4",
+      "fields" : [
+        {
+          "name" : "q$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.util.parsing.combinator.Parsers$$anon$5"
+      },
+      "type" : "scala.util.parsing.combinator.Parsers$$anon$5",
+      "fields" : [
+        {
+          "name" : "v0$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.util.parsing.combinator.Parsers$NoSuccess"
+      },
+      "type" : "scala.util.parsing.combinator.Parsers$NoSuccess$",
+      "fields" : [
+        {
+          "name" : "I$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.util.parsing.combinator.lexical.Lexical"
+      },
+      "type" : "scala.util.parsing.combinator.lexical.Lexical",
+      "fields" : [
+        {
+          "name" : "$tilde$lzy1"
+        },
+        {
+          "name" : "EOF$lzy1"
+        },
+        {
+          "name" : "Error$lzy1"
+        },
+        {
+          "name" : "ErrorToken$lzy1"
+        },
+        {
+          "name" : "Failure$lzy1"
+        },
+        {
+          "name" : "NoSuccess$lzy1"
+        },
+        {
+          "name" : "Success$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.util.parsing.combinator.lexical.StdLexical"
+      },
+      "type" : "scala.util.parsing.combinator.lexical.StdLexical",
+      "fields" : [
+        {
+          "name" : "Identifier$lzy1"
+        },
+        {
+          "name" : "Keyword$lzy1"
+        },
+        {
+          "name" : "NumericLit$lzy1"
+        },
+        {
+          "name" : "StringLit$lzy1"
+        },
+        {
+          "name" : "_delim$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.util.parsing.combinator.syntactical.StandardTokenParsers"
+      },
+      "type" : "scala.util.parsing.combinator.syntactical.StandardTokenParsers",
+      "fields" : [
+        {
+          "name" : "$tilde$lzy1"
+        },
+        {
+          "name" : "Error$lzy1"
+        },
+        {
+          "name" : "Failure$lzy1"
+        },
+        {
+          "name" : "NoSuccess$lzy1"
+        },
+        {
+          "name" : "Success$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.util.parsing.input.OffsetPosition"
+      },
+      "type" : "scala.util.parsing.input.OffsetPosition",
+      "fields" : [
+        {
+          "name" : "index$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.util.parsing.input.OffsetPosition"
+      },
+      "type" : "scala.util.parsing.input.OffsetPosition$",
+      "fields" : [
+        {
+          "name" : "scala$util$parsing$input$PositionCache$$indexCacheTL$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.xml.MinimizeMode$"
+      },
+      "type" : "scala.xml.MinimizeMode$",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.xml.PrettyPrinter"
+      },
+      "type" : "scala.xml.PrettyPrinter",
+      "fields" : [
+        {
+          "name" : "Break$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.xml.XML$"
+      },
+      "type" : "scala.xml.XML$",
+      "fields" : [
+        {
+          "name" : "scala$xml$factory$XMLLoader$$parserInstance$lzy3"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.xml.XML$$anon$1"
+      },
+      "type" : "scala.xml.XML$$anon$1",
+      "fields" : [
+        {
+          "name" : "scala$xml$factory$XMLLoader$$parserInstance$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.xml.XML$$anon$2"
+      },
+      "type" : "scala.xml.XML$$anon$2",
+      "fields" : [
+        {
+          "name" : "scala$xml$factory$XMLLoader$$parserInstance$lzy2"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.xml.dtd.DFAContentModel"
+      },
+      "type" : "scala.xml.dtd.DFAContentModel",
+      "fields" : [
+        {
+          "name" : "dfa$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.xml.dtd.impl.Base"
+      },
+      "type" : "scala.xml.dtd.impl.Base",
+      "fields" : [
+        {
+          "name" : "Alt$lzy1"
+        },
+        {
+          "name" : "Eps$lzy1"
+        },
+        {
+          "name" : "Sequ$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.xml.dtd.impl.Base$Eps$"
+      },
+      "type" : "scala.xml.dtd.impl.Base$Eps$",
+      "fields" : [
+        {
+          "name" : "isNullable$lzy2"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.xml.dtd.impl.Base$Star"
+      },
+      "type" : "scala.xml.dtd.impl.Base$Star",
+      "fields" : [
+        {
+          "name" : "isNullable$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.xml.dtd.impl.WordExp$Letter"
+      },
+      "type" : "scala.xml.dtd.impl.WordExp$Letter",
+      "fields" : [
+        {
+          "name" : "isNullable$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.xml.dtd.impl.WordExp$Wildcard"
+      },
+      "type" : "scala.xml.dtd.impl.WordExp$Wildcard",
+      "fields" : [
+        {
+          "name" : "isNullable$lzy2"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scala.xml.parsing.FactoryAdapter"
+      },
+      "type" : "scala.xml.parsing.FactoryAdapter",
+      "fields" : [
+        {
+          "name" : "scala$xml$factory$XMLLoader$$parserInstance$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scopt.OParser"
+      },
+      "type" : "scopt.OParser$",
+      "fields" : [
+        {
+          "name" : "0bitmap$1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "scopt.OptionParser"
+      },
+      "type" : "scopt.OptionParser",
+      "fields" : [
+        {
+          "name" : "0bitmap$1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "soot.rtlib.tamiflex.UnexpectedReflectiveCall"
+      },
+      "type" : "soot.rtlib.tamiflex.DefaultHandler"
+    },
+    {
+      "condition" : {
+        "typeReached" : "spray.json.AdditionalFormats$$anon$4"
+      },
+      "type" : "spray.json.AdditionalFormats$$anon$4",
+      "fields" : [
+        {
+          "name" : "0bitmap$1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "spray.json.DefaultJsonProtocol"
+      },
+      "type" : "spray.json.DefaultJsonProtocol$",
+      "fields" : [
+        {
+          "name" : "0bitmap$1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "upickle.LegacyApi$TaggedReaderState"
+      },
+      "type" : "upickle.LegacyApi$TaggedReaderState$",
+      "fields" : [
+        {
+          "name" : "Initializing$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "upickle.default$"
+      },
+      "type" : "upickle.default$",
+      "fields" : [
+        {
+          "name" : "ReadWriter$lzy1"
+        },
+        {
+          "name" : "Reader$lzy1"
+        },
+        {
+          "name" : "TaggedReadWriter$lzy1"
+        },
+        {
+          "name" : "TaggedReader$lzy1"
+        },
+        {
+          "name" : "TaggedWriter$lzy1"
+        },
+        {
+          "name" : "Writer$lzy1"
+        },
+        {
+          "name" : "transform$lzy1"
+        },
+        {
+          "name" : "upickle$implicits$Readers$$JavaReader$lzy1"
+        },
+        {
+          "name" : "upickle$implicits$Writers$$JavaWriter$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "upickle.implicits.ReadersVersionSpecific$CaseClassReader3"
+      },
+      "type" : "upickle.implicits.ReadersVersionSpecific$CaseClassReader3",
+      "fields" : [
+        {
+          "name" : "visitors$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "upickle.implicits.ReadersVersionSpecific$CaseClassReader3V2"
+      },
+      "type" : "upickle.implicits.ReadersVersionSpecific$CaseClassReader3V2",
+      "fields" : [
+        {
+          "name" : "$2$$lzy1"
+        },
+        {
+          "name" : "hasFlattenOnMap$lzy2"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "upickle.implicits.ReadersVersionSpecific$CaseClassReader3V3"
+      },
+      "type" : "upickle.implicits.ReadersVersionSpecific$CaseClassReader3V3",
+      "fields" : [
+        {
+          "name" : "$1$$lzy1"
+        },
+        {
+          "name" : "hasFlattenOnMap$lzy1"
+        }
+      ]
+    },
+    {
+      "condition" : {
+        "typeReached" : "upickle.legacy$"
+      },
+      "type" : "upickle.legacy$",
+      "fields" : [
+        {
+          "name" : "ReadWriter$lzy2"
+        },
+        {
+          "name" : "Reader$lzy2"
+        },
+        {
+          "name" : "TaggedReadWriter$lzy2"
+        },
+        {
+          "name" : "TaggedReader$lzy2"
+        },
+        {
+          "name" : "TaggedReaderState$lzy1"
+        },
+        {
+          "name" : "TaggedWriter$lzy2"
+        },
+        {
+          "name" : "Writer$lzy2"
+        },
+        {
+          "name" : "transform$lzy2"
+        },
+        {
+          "name" : "upickle$implicits$Readers$$JavaReader$lzy2"
+        },
+        {
+          "name" : "upickle$implicits$Writers$$JavaWriter$lzy2"
+        }
+      ]
+    }
+  ],
+  "resources" : [
+    {
+      "glob" : "android-services.json"
+    },
+    {
+      "glob" : "application.conf"
+    },
+    {
+      "glob" : "builtin-functions.txt"
+    },
+    {
+      "glob" : "builtin_functions.txt"
+    },
+    {
+      "glob" : "callsites/android-platform-packages.txt"
+    },
+    {
+      "glob" : "callsites/c-libc-headers.txt"
+    },
+    {
+      "glob" : "callsites/jdk-packages.txt"
+    },
+    {
+      "glob" : "callsites/jdk-runtime-packages.txt"
+    },
+    {
+      "glob" : "callsites/php-builtins.txt"
+    },
+    {
+      "glob" : "callsites/python-stdlib.json"
+    },
+    {
+      "glob" : "callsites/ruby-builtins.txt"
+    },
+    {
+      "glob" : "component-tags.json"
+    },
+    {
+      "glob" : "java-lang-types.txt"
+    },
+    {
+      "glob" : "known_function_signatures.txt"
+    },
+    {
+      "glob" : "memory-apis.json"
+    },
+    {
+      "glob" : "php.ini"
+    },
+    {
+      "glob" : "predefined-macros/armclang-arm-none-eabi.txt"
+    },
+    {
+      "glob" : "predefined-macros/clang-linux-aarch64.txt"
+    },
+    {
+      "glob" : "predefined-macros/clang-linux-x86_64.txt"
+    },
+    {
+      "glob" : "predefined-macros/clang-macos-arm64.txt"
+    },
+    {
+      "glob" : "predefined-macros/clang-macos-x86_64.txt"
+    },
+    {
+      "glob" : "predefined-macros/clangcl-windows-arm64.txt"
+    },
+    {
+      "glob" : "predefined-macros/clangcl-windows-x64.txt"
+    },
+    {
+      "glob" : "predefined-macros/emscripten-wasm32.txt"
+    },
+    {
+      "glob" : "predefined-macros/gcc-arm-none-eabi.txt"
+    },
+    {
+      "glob" : "predefined-macros/gcc-linux-aarch64.txt"
+    },
+    {
+      "glob" : "predefined-macros/gcc-linux-x86_64.txt"
+    },
+    {
+      "glob" : "predefined-macros/iccarm-arm.txt"
+    },
+    {
+      "glob" : "predefined-macros/intel-llvm-linux-aarch64.txt"
+    },
+    {
+      "glob" : "predefined-macros/intel-llvm-linux-x86_64.txt"
+    },
+    {
+      "glob" : "predefined-macros/msvc-windows-arm64.txt"
+    },
+    {
+      "glob" : "predefined-macros/msvc-windows-x64.txt"
+    },
+    {
+      "glob" : "predefined-macros/nvcc-own.txt"
+    },
+    {
+      "glob" : "predefined-macros/ti-arm.txt"
+    },
+    {
+      "glob" : "predefined-macros/ti-msp430.txt"
+    },
+    {
+      "glob" : "predefined-macros/tinycc-linux-aarch64.txt"
+    },
+    {
+      "glob" : "predefined-macros/tinycc-linux-x86_64.txt"
+    },
+    {
+      "glob" : "toolchains.json"
+    },
+    {
+      "glob" : "trackers.json"
+    },
+    {
+      "glob" : "unicode/LICENSE-UNICODE.txt"
+    },
+    {
+      "glob" : "unicode/confusables.txt"
+    }
+  ]
+}
