@@ -114,7 +114,7 @@ class NativeImageReflectionTests extends AnyFunSuite with Matchers:
   test("the traced metadata holds nothing that the generated metadata already covers"):
     val traced = File(NativeImageMetadata.TracedFile).contentAsString
     val pruned =
-        NativeImageMetadata.renderPruned(traced, NativeImageMetadata.generatedEntries(index))
+        NativeImageMetadata.renderPruned(traced, NativeImageMetadata.generatedEntries(index), index)
     withClue(
       s"${NativeImageMetadata.TracedFile} repeats generated entries, as a new trace does. " +
           s"Prune it with: ${NativeImageMetadata.RegenerateCommand}\n"
@@ -184,4 +184,33 @@ class NativeImageReflectionTests extends AnyFunSuite with Matchers:
         Class.forName("java.text.Normalizer").getMethod("normalize", classOf[CharSequence], form)
     noException should be thrownBy
         classOf[org.eclipse.core.runtime.Plugin].getDeclaredField("bundle")
+
+  test("pruning keeps a traced entry unless a generated entry applies under the same condition"):
+    import io.appthreat.atom.nativeimage.Entry
+    val traced = Entry("a.B", fields = Set("x"))
+    NativeImageMetadata.covers(
+      List(Entry("a.B", Some("a.B"), Set("allDeclaredFields"))),
+      traced
+    ) shouldBe
+        false
+    NativeImageMetadata.covers(List(Entry("a.B", None, Set("allDeclaredFields"))), traced) shouldBe
+        true
+    val conditioned = traced.copy(condition = Some("a.C"))
+    NativeImageMetadata.covers(
+      List(Entry("a.B", Some("a.C"), fields = Set("x"))),
+      conditioned
+    ) shouldBe true
+    NativeImageMetadata.covers(List(Entry("a.B", None, fields = Set("y"))), traced) shouldBe false
+
+  test("a traced class that the classpath no longer holds is pruned, a JDK or array type is not"):
+    NativeImageMetadata.isGone("org.h2.store.fs.FilePathDisk", index) shouldBe true
+    NativeImageMetadata.isGone("org.h2.store.fs.FilePath", index) shouldBe false
+    NativeImageMetadata.isGone("java.lang.String", index) shouldBe false
+    NativeImageMetadata.isGone("org.h2.store.fs.FilePath[]", index) shouldBe false
+    NativeImageMetadata.isGone("com.example.NotOnTheClasspath", index) shouldBe false
+
+  test("classes found by Class.forName depend on the class that looks them up"):
+    val generated = NativeImageMetadata.generatedEntries(index)
+    val disk      = generated.filter(_.typeName == "org.h2.store.fs.disk.FilePathDisk")
+    disk.map(_.condition) shouldBe List(Some("org.h2.store.fs.FilePath"))
 end NativeImageReflectionTests

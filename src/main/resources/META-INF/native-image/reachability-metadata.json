@@ -7,7 +7,23 @@
       "type" : "better.files.File[]"
     },
     {
+      "type" : "better.files.package$",
+      "fields" : [
+        {
+          "name" : "0bitmap$1"
+        }
+      ]
+    },
+    {
       "type" : "byte[]"
+    },
+    {
+      "type" : "cats.Later",
+      "fields" : [
+        {
+          "name" : "value$lzy1"
+        }
+      ]
     },
     {
       "type" : "com.fasterxml.jackson.databind.ext.Java7SupportImpl",
@@ -50,227 +66,6 @@
       "fields" : [
         {
           "name" : "androidJarPath$lzy1"
-        }
-      ]
-    },
-    {
-      "type" : "io.appthreat.atom.passes.RecoverForJavaScriptFile",
-      "fields" : [
-        {
-          "name" : "exportedIdentifiers$lzy1"
-        }
-      ]
-    },
-    {
-      "type" : "io.appthreat.atom.slicing.package$$anon$1",
-      "fields" : [
-        {
-          "name" : "constructorNames$lzy1"
-        },
-        {
-          "name" : "elemDecoders$lzy1"
-        },
-        {
-          "name" : "elemDefaults$lzy1"
-        },
-        {
-          "name" : "elemLabels$lzy5"
-        },
-        {
-          "name" : "io$circe$derivation$ConfiguredDecoder$$decodersDict$lzy1"
-        },
-        {
-          "name" : "isSum$lzy5"
-        }
-      ]
-    },
-    {
-      "type" : "io.appthreat.atom.slicing.package$$anon$10",
-      "fields" : [
-        {
-          "name" : "constructorNames$lzy4"
-        },
-        {
-          "name" : "elemDecoders$lzy4"
-        },
-        {
-          "name" : "elemDefaults$lzy4"
-        },
-        {
-          "name" : "elemLabels$lzy11"
-        },
-        {
-          "name" : "io$circe$derivation$ConfiguredDecoder$$decodersDict$lzy4"
-        },
-        {
-          "name" : "isSum$lzy11"
-        }
-      ]
-    },
-    {
-      "type" : "io.appthreat.atom.slicing.package$$anon$12",
-      "fields" : [
-        {
-          "name" : "elemEncoders$lzy8"
-        },
-        {
-          "name" : "elemLabels$lzy12"
-        },
-        {
-          "name" : "isSum$lzy12"
-        }
-      ]
-    },
-    {
-      "type" : "io.appthreat.atom.slicing.package$$anon$13",
-      "fields" : [
-        {
-          "name" : "constructorNames$lzy5"
-        },
-        {
-          "name" : "elemDecoders$lzy5"
-        },
-        {
-          "name" : "elemDefaults$lzy5"
-        },
-        {
-          "name" : "elemLabels$lzy13"
-        },
-        {
-          "name" : "io$circe$derivation$ConfiguredDecoder$$decodersDict$lzy5"
-        },
-        {
-          "name" : "isSum$lzy13"
-        }
-      ]
-    },
-    {
-      "type" : "io.appthreat.atom.slicing.package$$anon$15",
-      "fields" : [
-        {
-          "name" : "elemEncoders$lzy9"
-        },
-        {
-          "name" : "elemLabels$lzy14"
-        },
-        {
-          "name" : "isSum$lzy14"
-        }
-      ]
-    },
-    {
-      "type" : "io.appthreat.atom.slicing.package$$anon$19",
-      "fields" : [
-        {
-          "name" : "elemEncoders$lzy3"
-        },
-        {
-          "name" : "elemLabels$lzy4"
-        },
-        {
-          "name" : "isSum$lzy3"
-        }
-      ]
-    },
-    {
-      "type" : "io.appthreat.atom.slicing.package$$anon$3",
-      "fields" : [
-        {
-          "name" : "elemEncoders$lzy5"
-        },
-        {
-          "name" : "elemLabels$lzy6"
-        },
-        {
-          "name" : "isSum$lzy6"
-        }
-      ]
-    },
-    {
-      "type" : "io.appthreat.atom.slicing.package$$anon$4",
-      "fields" : [
-        {
-          "name" : "constructorNames$lzy2"
-        },
-        {
-          "name" : "elemDecoders$lzy2"
-        },
-        {
-          "name" : "elemDefaults$lzy2"
-        },
-        {
-          "name" : "elemLabels$lzy7"
-        },
-        {
-          "name" : "io$circe$derivation$ConfiguredDecoder$$decodersDict$lzy2"
-        },
-        {
-          "name" : "isSum$lzy7"
-        }
-      ]
-    },
-    {
-      "type" : "io.appthreat.atom.slicing.package$$anon$6",
-      "fields" : [
-        {
-          "name" : "elemEncoders$lzy6"
-        },
-        {
-          "name" : "elemLabels$lzy8"
-        },
-        {
-          "name" : "isSum$lzy8"
-        }
-      ]
-    },
-    {
-      "type" : "io.appthreat.atom.slicing.package$$anon$7",
-      "fields" : [
-        {
-          "name" : "constructorNames$lzy3"
-        },
-        {
-          "name" : "elemDecoders$lzy3"
-        },
-        {
-          "name" : "elemDefaults$lzy3"
-        },
-        {
-          "name" : "elemLabels$lzy9"
-        },
-        {
-          "name" : "io$circe$derivation$ConfiguredDecoder$$decodersDict$lzy3"
-        },
-        {
-          "name" : "isSum$lzy9"
-        }
-      ]
-    },
-    {
-      "type" : "io.appthreat.atom.slicing.package$$anon$9",
-      "fields" : [
-        {
-          "name" : "elemEncoders$lzy7"
-        },
-        {
-          "name" : "elemLabels$lzy10"
-        },
-        {
-          "name" : "isSum$lzy10"
-        }
-      ]
-    },
-    {
-      "type" : "io.appthreat.atom.slicing.package$ReachableSlice$$anon$18",
-      "fields" : [
-        {
-          "name" : "elemEncoders$lzy4"
-        },
-        {
-          "name" : "elemLabels$lzy3"
-        },
-        {
-          "name" : "isSum$lzy4"
         }
       ]
     },
@@ -672,6 +467,48 @@
         },
         {
           "name" : "toBiggerDecimal$lzy1"
+        }
+      ]
+    },
+    {
+      "type" : "io.circe.derivation.ConfiguredDecoder$$anon$3",
+      "fields" : [
+        {
+          "name" : "constructorNames$lzy3"
+        },
+        {
+          "name" : "elemDecoders$lzy3"
+        },
+        {
+          "name" : "elemDefaults$lzy3"
+        },
+        {
+          "name" : "elemLabels$lzy3"
+        },
+        {
+          "name" : "fp$lzy1"
+        },
+        {
+          "name" : "io$circe$derivation$ConfiguredDecoder$$decodersDict$lzy3"
+        }
+      ]
+    },
+    {
+      "type" : "io.circe.derivation.ConfiguredEncoder$$anon$3",
+      "fields" : [
+        {
+          "name" : "elemEncoders$lzy3"
+        },
+        {
+          "name" : "elemLabels$lzy3"
+        }
+      ]
+    },
+    {
+      "type" : "io.circe.derivation.Default$$anon$1",
+      "fields" : [
+        {
+          "name" : "defaults$lzy1"
         }
       ]
     },
@@ -2256,53 +2093,6 @@
       ]
     },
     {
-      "type" : "org.h2.store.fs.FilePathAsync"
-    },
-    {
-      "type" : "org.h2.store.fs.FilePathDisk",
-      "methods" : [
-        {
-          "name" : "<init>",
-          "parameterTypes" : [
-          ]
-        }
-      ]
-    },
-    {
-      "type" : "org.h2.store.fs.FilePathMem"
-    },
-    {
-      "type" : "org.h2.store.fs.FilePathMemLZF"
-    },
-    {
-      "type" : "org.h2.store.fs.FilePathNio",
-      "methods" : [
-        {
-          "name" : "<init>",
-          "parameterTypes" : [
-          ]
-        }
-      ]
-    },
-    {
-      "type" : "org.h2.store.fs.FilePathNioMapped"
-    },
-    {
-      "type" : "org.h2.store.fs.FilePathNioMem"
-    },
-    {
-      "type" : "org.h2.store.fs.FilePathNioMemLZF"
-    },
-    {
-      "type" : "org.h2.store.fs.FilePathRetryOnInterrupt"
-    },
-    {
-      "type" : "org.h2.store.fs.FilePathSplit"
-    },
-    {
-      "type" : "org.h2.store.fs.FilePathZip"
-    },
-    {
       "type" : "org.h2.store.fs.async.FilePathAsync"
     },
     {
@@ -2353,6 +2143,17 @@
       "type" : "overflowdb.formats.graphson.package$Vertex",
       "allDeclaredFields" : true,
       "allPublicMethods" : true
+    },
+    {
+      "type" : "scala.Enumeration",
+      "fields" : [
+        {
+          "name" : "ValueOrdering$lzy1"
+        },
+        {
+          "name" : "ValueSet$lzy1"
+        }
+      ]
     },
     {
       "type" : "scala.Enumeration$ValueSet",
@@ -2519,6 +2320,14 @@
         },
         {
           "name" : "scalaProps$lzy1"
+        }
+      ]
+    },
+    {
+      "type" : "scopt.OptionParser",
+      "fields" : [
+        {
+          "name" : "0bitmap$1"
         }
       ]
     },
@@ -2768,6 +2577,38 @@
     },
     {
       "type" : "sun.text.resources.cldr.FormatData_en"
+    },
+    {
+      "type" : "upickle.default$",
+      "fields" : [
+        {
+          "name" : "ReadWriter$lzy1"
+        },
+        {
+          "name" : "Reader$lzy1"
+        },
+        {
+          "name" : "TaggedReadWriter$lzy1"
+        },
+        {
+          "name" : "TaggedReader$lzy1"
+        },
+        {
+          "name" : "TaggedWriter$lzy1"
+        },
+        {
+          "name" : "Writer$lzy1"
+        },
+        {
+          "name" : "transform$lzy1"
+        },
+        {
+          "name" : "upickle$implicits$Readers$$JavaReader$lzy1"
+        },
+        {
+          "name" : "upickle$implicits$Writers$$JavaWriter$lzy1"
+        }
+      ]
     },
     {
       "type" : "upickle.implicits.ReadersVersionSpecific$CaseClassReader3V2",

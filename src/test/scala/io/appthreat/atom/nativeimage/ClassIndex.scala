@@ -38,6 +38,10 @@ final case class ClassIndex(
   resources: Map[String, List[String]]
 ):
 
+  /** The packages that the classes of the classpath belong to. */
+  lazy val packages: Set[String] =
+      classes.keySet.flatMap(n => Option.when(n.contains('.'))(n.substring(0, n.lastIndexOf('.'))))
+
   private lazy val subtypesByParent: Map[String, List[String]] =
       classes.values.toList.flatMap(c =>
           (c.superName.toList ++ c.interfaces).map(_ -> c.name)

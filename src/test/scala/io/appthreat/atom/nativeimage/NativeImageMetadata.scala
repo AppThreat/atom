@@ -85,7 +85,10 @@ sealed trait Rule:
 
 /** Every class below `root`, found from the class hierarchy. `concreteFlags` apply only to classes
   * that can be instantiated. With `conditional` the entry applies once the class itself has been
-  * initialized.
+  * initialized, which suits a lookup on an instance or inside the class's own initializer.
+  * `reachedBy` names the class that looks the selected classes up by name instead: a class that
+  * `Class.forName` finds has not been reached at the moment of the lookup, so the registration has
+  * to depend on the class that does the looking.
   */
 final case class SubtypeRule(
   library: String,
@@ -95,14 +98,15 @@ final case class SubtypeRule(
   concreteFlags: Set[String] = Set.empty,
   fields: Set[String] = Set.empty,
   packagePrefix: String = "",
-  conditional: Boolean = false
+  conditional: Boolean = false,
+  reachedBy: Option[String] = None
 ) extends Rule:
   def entries(index: ClassIndex): List[Entry] =
       index.subtypesOf(root).filter(_.name.startsWith(packagePrefix)).map { c =>
         val concrete = !c.isInterface && !c.isAbstract
         Entry(
           c.name,
-          Option.when(conditional)(c.name),
+          reachedBy.orElse(Option.when(conditional)(c.name)),
           flags ++ (if concrete then concreteFlags else Set.empty),
           fields.filter(c.fields)
         )
@@ -210,7 +214,7 @@ object NativeImageMetadata:
       "org.h2.store.fs.FilePath",
       flags = Set.empty,
       concreteFlags = Set("allDeclaredConstructors"),
-      conditional = true
+      reachedBy = Some("org.h2.store.fs.FilePath")
     ),
     SubtypeRule(
       "h2-mvstore (overflowdb on-disk storage)",
@@ -219,7 +223,7 @@ object NativeImageMetadata:
       "org.h2.mvstore.type.DataType",
       flags = Set("allDeclaredFields"),
       concreteFlags = Set("allDeclaredConstructors"),
-      conditional = true
+      reachedBy = Some("org.h2.mvstore.type.MetaType")
     ),
     ServiceRule(
       "slf4j-api",
@@ -260,19 +264,30 @@ object NativeImageMetadata:
     printer.print(doc) + "\n"
 
   /** The traced file without the entries that the generated ones cover, so a trace that records
-    * them again cannot make the two files disagree.
+    * them again cannot make the two files disagree, and without the entries for classes that no
+    * longer exist.
     */
-  def renderPruned(traced: String, generated: List[Entry]): String =
+  def renderPruned(traced: String, generated: List[Entry], index: ClassIndex): String =
     val byType = generated.groupBy(_.typeName)
     val doc    = parse(traced).fold(e => throw IllegalStateException(e.toString), identity)
     val kept = doc.hcursor.downField("reflection").as[List[Json]].getOrElse(Nil).filterNot { e =>
-        Entry.fromJson(e).exists(t => covers(byType.getOrElse(t.typeName, Nil), t))
+        Entry.fromJson(e).exists(t =>
+            covers(byType.getOrElse(t.typeName, Nil), t) || isGone(t.typeName, index)
+        )
     }
     val out = doc.asObject.get.add("reflection", Json.fromValues(kept))
     printer.print(Json.fromJsonObject(out)) + "\n"
 
-  /** Whether the generated entries of one type already grant everything the traced one does. */
+  /** Whether the generated entries of one type already grant everything the traced one does. Only
+    * generated entries that apply whenever the traced one applies count: an unconditional entry, or
+    * one with the same condition. A traced entry without a condition is not covered by a generated
+    * entry that waits for its own type to be reached, since a lookup by name happens before that.
+    */
   def covers(generated: List[Entry], traced: Entry): Boolean =
+    val applicable = generated.filter(g => g.condition.isEmpty || g.condition == traced.condition)
+    coversMembers(applicable, traced)
+
+  private def coversMembers(generated: List[Entry], traced: Entry): Boolean =
     val flags  = generated.flatMap(_.flags).toSet
     val fields = generated.flatMap(_.fields).toSet
     val meths  = generated.flatMap(_.methods).toSet
@@ -284,6 +299,19 @@ object NativeImageMetadata:
     generated.nonEmpty && traced.flags.forall(flags) &&
     traced.fields.forall(f => fields(f) || flags("allDeclaredFields")) &&
     traced.methods.forall(methodOk)
+
+  /** A traced class that is neither on the runtime classpath nor in the JDK, in a package that the
+    * classpath defines, so a renamed or removed class of a library atom ships, such as an anonymous
+    * class that a refactoring dropped. Array types, JDK classes and classes of packages the
+    * classpath does not hold are left alone.
+    */
+  def isGone(typeName: String, index: ClassIndex): Boolean =
+    val pkg = typeName.lastIndexOf('.') match
+      case -1 => ""
+      case i  => typeName.substring(0, i)
+    !typeName.contains('[') && pkg.nonEmpty && index.packages(pkg) &&
+    !index.classes.contains(typeName) &&
+    ClassLoader.getPlatformClassLoader.getResource(typeName.replace('.', '/') + ".class") == null
 
   /** The runtime classpath that `runtimeClasspathFile` wrote, which excludes the test jars. */
   def runtimeClasspath(file: Path): List[Path] =
@@ -314,6 +342,10 @@ object GenerateNativeMetadata:
     Files.writeString(NativeImageMetadata.GeneratedFile, NativeImageMetadata.renderGenerated(index))
     Files.writeString(
       NativeImageMetadata.TracedFile,
-      NativeImageMetadata.renderPruned(Files.readString(NativeImageMetadata.TracedFile), generated)
+      NativeImageMetadata.renderPruned(
+        Files.readString(NativeImageMetadata.TracedFile),
+        generated,
+        index
+      )
     )
     println(s"wrote ${generated.size} reflection entries to ${NativeImageMetadata.GeneratedFile}")

@@ -6161,7 +6161,7 @@
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.mvstore.MVStoreTool$GenericDataType"
+        "typeReached" : "org.h2.mvstore.type.MetaType"
       },
       "type" : "org.h2.mvstore.MVStoreTool$GenericDataType",
       "allDeclaredConstructors" : true,
@@ -6169,14 +6169,14 @@
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.mvstore.cache.FilePathCache"
+        "typeReached" : "org.h2.store.fs.FilePath"
       },
       "type" : "org.h2.mvstore.cache.FilePathCache",
       "allDeclaredConstructors" : true
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.mvstore.rtree.SpatialDataType"
+        "typeReached" : "org.h2.mvstore.type.MetaType"
       },
       "type" : "org.h2.mvstore.rtree.SpatialDataType",
       "allDeclaredConstructors" : true,
@@ -6184,7 +6184,7 @@
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.mvstore.tx.Record$Type"
+        "typeReached" : "org.h2.mvstore.type.MetaType"
       },
       "type" : "org.h2.mvstore.tx.Record$Type",
       "allDeclaredConstructors" : true,
@@ -6192,7 +6192,7 @@
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.mvstore.tx.VersionedValueType"
+        "typeReached" : "org.h2.mvstore.type.MetaType"
       },
       "type" : "org.h2.mvstore.tx.VersionedValueType",
       "allDeclaredConstructors" : true,
@@ -6200,14 +6200,14 @@
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.mvstore.type.BasicDataType"
+        "typeReached" : "org.h2.mvstore.type.MetaType"
       },
       "type" : "org.h2.mvstore.type.BasicDataType",
       "allDeclaredFields" : true
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.mvstore.type.ByteArrayDataType"
+        "typeReached" : "org.h2.mvstore.type.MetaType"
       },
       "type" : "org.h2.mvstore.type.ByteArrayDataType",
       "allDeclaredConstructors" : true,
@@ -6215,14 +6215,14 @@
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.mvstore.type.DataType"
+        "typeReached" : "org.h2.mvstore.type.MetaType"
       },
       "type" : "org.h2.mvstore.type.DataType",
       "allDeclaredFields" : true
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.mvstore.type.IntegerDataType"
+        "typeReached" : "org.h2.mvstore.type.MetaType"
       },
       "type" : "org.h2.mvstore.type.IntegerDataType",
       "allDeclaredConstructors" : true,
@@ -6230,7 +6230,7 @@
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.mvstore.type.LongDataType"
+        "typeReached" : "org.h2.mvstore.type.MetaType"
       },
       "type" : "org.h2.mvstore.type.LongDataType",
       "allDeclaredConstructors" : true,
@@ -6246,7 +6246,7 @@
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.mvstore.type.ObjectDataType"
+        "typeReached" : "org.h2.mvstore.type.MetaType"
       },
       "type" : "org.h2.mvstore.type.ObjectDataType",
       "allDeclaredConstructors" : true,
@@ -6254,14 +6254,14 @@
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.mvstore.type.ObjectDataType$AutoDetectDataType"
+        "typeReached" : "org.h2.mvstore.type.MetaType"
       },
       "type" : "org.h2.mvstore.type.ObjectDataType$AutoDetectDataType",
       "allDeclaredFields" : true
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.mvstore.type.ObjectDataType$BigDecimalType"
+        "typeReached" : "org.h2.mvstore.type.MetaType"
       },
       "type" : "org.h2.mvstore.type.ObjectDataType$BigDecimalType",
       "allDeclaredConstructors" : true,
@@ -6269,7 +6269,7 @@
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.mvstore.type.ObjectDataType$BigIntegerType"
+        "typeReached" : "org.h2.mvstore.type.MetaType"
       },
       "type" : "org.h2.mvstore.type.ObjectDataType$BigIntegerType",
       "allDeclaredConstructors" : true,
@@ -6277,7 +6277,7 @@
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.mvstore.type.ObjectDataType$BooleanType"
+        "typeReached" : "org.h2.mvstore.type.MetaType"
       },
       "type" : "org.h2.mvstore.type.ObjectDataType$BooleanType",
       "allDeclaredConstructors" : true,
@@ -6285,7 +6285,7 @@
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.mvstore.type.ObjectDataType$ByteType"
+        "typeReached" : "org.h2.mvstore.type.MetaType"
       },
       "type" : "org.h2.mvstore.type.ObjectDataType$ByteType",
       "allDeclaredConstructors" : true,
@@ -6293,7 +6293,7 @@
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.mvstore.type.ObjectDataType$CharacterType"
+        "typeReached" : "org.h2.mvstore.type.MetaType"
       },
       "type" : "org.h2.mvstore.type.ObjectDataType$CharacterType",
       "allDeclaredConstructors" : true,
@@ -6301,7 +6301,7 @@
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.mvstore.type.ObjectDataType$DateType"
+        "typeReached" : "org.h2.mvstore.type.MetaType"
       },
       "type" : "org.h2.mvstore.type.ObjectDataType$DateType",
       "allDeclaredConstructors" : true,
@@ -6309,7 +6309,7 @@
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.mvstore.type.ObjectDataType$DoubleType"
+        "typeReached" : "org.h2.mvstore.type.MetaType"
       },
       "type" : "org.h2.mvstore.type.ObjectDataType$DoubleType",
       "allDeclaredConstructors" : true,
@@ -6317,7 +6317,7 @@
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.mvstore.type.ObjectDataType$FloatType"
+        "typeReached" : "org.h2.mvstore.type.MetaType"
       },
       "type" : "org.h2.mvstore.type.ObjectDataType$FloatType",
       "allDeclaredConstructors" : true,
@@ -6325,7 +6325,7 @@
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.mvstore.type.ObjectDataType$IntegerType"
+        "typeReached" : "org.h2.mvstore.type.MetaType"
       },
       "type" : "org.h2.mvstore.type.ObjectDataType$IntegerType",
       "allDeclaredConstructors" : true,
@@ -6333,7 +6333,7 @@
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.mvstore.type.ObjectDataType$LongType"
+        "typeReached" : "org.h2.mvstore.type.MetaType"
       },
       "type" : "org.h2.mvstore.type.ObjectDataType$LongType",
       "allDeclaredConstructors" : true,
@@ -6341,7 +6341,7 @@
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.mvstore.type.ObjectDataType$NullType"
+        "typeReached" : "org.h2.mvstore.type.MetaType"
       },
       "type" : "org.h2.mvstore.type.ObjectDataType$NullType",
       "allDeclaredConstructors" : true,
@@ -6349,7 +6349,7 @@
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.mvstore.type.ObjectDataType$ObjectArrayType"
+        "typeReached" : "org.h2.mvstore.type.MetaType"
       },
       "type" : "org.h2.mvstore.type.ObjectDataType$ObjectArrayType",
       "allDeclaredConstructors" : true,
@@ -6357,7 +6357,7 @@
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.mvstore.type.ObjectDataType$SerializedObjectType"
+        "typeReached" : "org.h2.mvstore.type.MetaType"
       },
       "type" : "org.h2.mvstore.type.ObjectDataType$SerializedObjectType",
       "allDeclaredConstructors" : true,
@@ -6365,7 +6365,7 @@
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.mvstore.type.ObjectDataType$ShortType"
+        "typeReached" : "org.h2.mvstore.type.MetaType"
       },
       "type" : "org.h2.mvstore.type.ObjectDataType$ShortType",
       "allDeclaredConstructors" : true,
@@ -6373,7 +6373,7 @@
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.mvstore.type.ObjectDataType$StringType"
+        "typeReached" : "org.h2.mvstore.type.MetaType"
       },
       "type" : "org.h2.mvstore.type.ObjectDataType$StringType",
       "allDeclaredConstructors" : true,
@@ -6381,7 +6381,7 @@
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.mvstore.type.ObjectDataType$UUIDType"
+        "typeReached" : "org.h2.mvstore.type.MetaType"
       },
       "type" : "org.h2.mvstore.type.ObjectDataType$UUIDType",
       "allDeclaredConstructors" : true,
@@ -6389,7 +6389,7 @@
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.mvstore.type.StringDataType"
+        "typeReached" : "org.h2.mvstore.type.MetaType"
       },
       "type" : "org.h2.mvstore.type.StringDataType",
       "allDeclaredConstructors" : true,
@@ -6403,20 +6403,20 @@
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.store.fs.FilePathWrapper"
+        "typeReached" : "org.h2.store.fs.FilePath"
       },
       "type" : "org.h2.store.fs.FilePathWrapper"
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.store.fs.disk.FilePathDisk"
+        "typeReached" : "org.h2.store.fs.FilePath"
       },
       "type" : "org.h2.store.fs.disk.FilePathDisk",
       "allDeclaredConstructors" : true
     },
     {
       "condition" : {
-        "typeReached" : "org.h2.store.fs.encrypt.FilePathEncrypt"
+        "typeReached" : "org.h2.store.fs.FilePath"
       },
       "type" : "org.h2.store.fs.encrypt.FilePathEncrypt",
       "allDeclaredConstructors" : true
