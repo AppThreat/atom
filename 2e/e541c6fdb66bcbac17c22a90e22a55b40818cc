@@ -1,0 +1,30 @@
+src/test/scala/io/appthreat/atom/NativeImageReflectionTests.scala
+  s_2fdd2512d1bc82::t_8ba1f257150ec9 187-190,195-215
+  s_2fdd2512d1bc82::t_676ae744acaff9 191-194
+  s_2fdd2512d1bc82::t_f39a2113841e57 117
+src/main/resources/META-INF/native-image/io.appthreat/atom-generated/reachability-metadata.json
+  s_2fdd2512d1bc82::t_fba82d2b9db3e3 6164,6172,6179,6187,6195,6203,6210,6218,6225,6233,6249,6257,6264,6272,6280,6288,6296,6304,6312,6320,6328,6336,6344,6352,6360,6368,6376,6384,6392,6406,6412,6419
+src/test/scala/io/appthreat/atom/nativeimage/ClassIndex.scala
+  s_2fdd2512d1bc82::t_f39a2113841e57 41-44
+src/test/scala/io/appthreat/atom/nativeimage/NativeImageMetadata.scala
+  s_2fdd2512d1bc82::t_676ae744acaff9 304-306
+  s_2fdd2512d1bc82::t_f39a2113841e57 88-91,101-102,109,217,226,267-268,270,274-276,281-285,287-290,303,307-315,345-349
+src/main/resources/META-INF/native-image/reachability-metadata.json
+  s_2fdd2512d1bc82::t_fba82d2b9db3e3 9-16,20-27,473-514,2147-2157,2326-2333,2581-2612
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2ee541c6fdb66bcbac17c22a90e22a55b40818cc",
+  "prompts": {},
+  "sessions": {
+    "s_2fdd2512d1bc82": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b41c0d91-7a86-450a-ac6c-00ec71c4b765",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
