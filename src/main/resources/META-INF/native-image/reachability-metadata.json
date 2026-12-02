@@ -1,3826 +1,1002 @@
 {
-  "reflection": [
+  "reflection" : [
     {
-      "type": "android.os.Build$VERSION"
+      "type" : "android.os.Build$VERSION"
     },
     {
-      "type": "better.files.File[]"
+      "type" : "better.files.File[]"
     },
     {
-      "type": "better.files.package$",
-      "fields": [
+      "type" : "better.files.package$",
+      "fields" : [
         {
-          "name": "0bitmap$1"
+          "name" : "0bitmap$1"
         }
       ]
     },
     {
-      "type": "byte[]"
+      "type" : "byte[]"
     },
     {
-      "type": "cats.Later",
-      "fields": [
+      "type" : "cats.Later",
+      "fields" : [
         {
-          "name": "value$lzy1"
+          "name" : "value$lzy1"
         }
       ]
     },
     {
-      "type": "com.fasterxml.jackson.databind.ext.Java7SupportImpl",
-      "methods": [
+      "type" : "com.fasterxml.jackson.databind.ext.Java7SupportImpl",
+      "methods" : [
         {
-          "name": "<init>",
-          "parameterTypes": []
+          "name" : "<init>",
+          "parameterTypes" : [
+          ]
         }
       ]
     },
     {
-      "type": "com.github.javaparser.ast.ArrayCreationLevel",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
+      "type" : "com.github.javaparser.ast.CompilationUnit[]"
     },
     {
-      "type": "com.github.javaparser.ast.CompilationUnit",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.CompilationUnit[]"
-    },
-    {
-      "type": "com.github.javaparser.ast.ImportDeclaration",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.Modifier",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.Node",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.PackageDeclaration",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.body.AnnotationDeclaration",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.body.AnnotationMemberDeclaration",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.body.BodyDeclaration",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.body.CallableDeclaration",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.body.ClassOrInterfaceDeclaration",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.body.CompactConstructorDeclaration",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.body.ConstructorDeclaration",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.body.EnumConstantDeclaration",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.body.EnumDeclaration",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.body.FieldDeclaration",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.body.InitializerDeclaration",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.body.MethodDeclaration",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.body.Parameter",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.body.ReceiverParameter",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.body.RecordDeclaration",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.body.TypeDeclaration",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.body.VariableDeclarator",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.comments.BlockComment",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.comments.Comment",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.comments.JavadocComment",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.comments.LineComment",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.comments.MarkdownComment",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.comments.TraditionalJavadocComment",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.AnnotationExpr",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.ArrayAccessExpr",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.ArrayCreationExpr",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.ArrayInitializerExpr",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.AssignExpr",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.BinaryExpr",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.BooleanLiteralExpr",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.CastExpr",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.CharLiteralExpr",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.ClassExpr",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.ComponentPatternExpr",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.ConditionalExpr",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.DoubleLiteralExpr",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.EnclosedExpr",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.Expression",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.FieldAccessExpr",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.InstanceOfExpr",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.IntegerLiteralExpr",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.LambdaExpr",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.LiteralExpr",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.LiteralStringValueExpr",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.LongLiteralExpr",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.MarkerAnnotationExpr",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.MatchAllPatternExpr",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.MemberValuePair",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.MethodCallExpr",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.MethodReferenceExpr",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.Name",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.NameExpr",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.NormalAnnotationExpr",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.NullLiteralExpr",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.ObjectCreationExpr",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.PatternExpr",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.RecordPatternExpr",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.SimpleName",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.SingleMemberAnnotationExpr",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.StringLiteralExpr",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.SuperExpr",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.SwitchExpr",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.TextBlockLiteralExpr",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.ThisExpr",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.TypeExpr",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.TypePatternExpr",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.UnaryExpr",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.expr.VariableDeclarationExpr",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.modules.ModuleDeclaration",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.modules.ModuleDirective",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.modules.ModuleExportsDirective",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.modules.ModuleOpensDirective",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.modules.ModuleProvidesDirective",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.modules.ModuleRequiresDirective",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.modules.ModuleUsesDirective",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.stmt.AssertStmt",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.stmt.BlockStmt",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.stmt.BreakStmt",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.stmt.CatchClause",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.stmt.ContinueStmt",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.stmt.DoStmt",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.stmt.EmptyStmt",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.stmt.ExplicitConstructorInvocationStmt",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.stmt.ExpressionStmt",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.stmt.ForEachStmt",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.stmt.ForStmt",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.stmt.IfStmt",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.stmt.LabeledStmt",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.stmt.LocalClassDeclarationStmt",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.stmt.LocalRecordDeclarationStmt",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.stmt.ReturnStmt",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.stmt.Statement",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.stmt.SwitchEntry",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.stmt.SwitchStmt",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.stmt.SynchronizedStmt",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.stmt.ThrowStmt",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.stmt.TryStmt",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.stmt.UnparsableStmt",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.stmt.WhileStmt",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.stmt.YieldStmt",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.type.ArrayType",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.type.ClassOrInterfaceType",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.type.IntersectionType",
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.type.PrimitiveType",
-      "allDeclaredFields": true,
-      "allPublicMethods": true,
-      "methods": [
+      "type" : "com.sun.management.GcInfo",
+      "fields" : [
         {
-          "name": "getType",
-          "parameterTypes": []
-        }
-      ]
-    },
-    {
-      "type": "com.github.javaparser.ast.type.ReferenceType",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.type.Type",
-      "allDeclaredFields": true,
-      "allPublicMethods": true,
-      "methods": [
-        {
-          "name": "getAnnotations",
-          "parameterTypes": []
-        }
-      ]
-    },
-    {
-      "type": "com.github.javaparser.ast.type.TypeParameter",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.type.UnionType",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.type.UnknownType",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.type.VarType",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.type.VoidType",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.github.javaparser.ast.type.WildcardType",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "com.sun.management.GcInfo",
-      "fields": [
-        {
-          "name": "builder"
+          "name" : "builder"
         },
         {
-          "name": "extAttributes"
+          "name" : "extAttributes"
         }
       ]
     },
     {
-      "type": "io.appthreat.atom.Atom",
-      "jniAccessible": true,
-      "methods": [
+      "type" : "io.appthreat.atom.Atom",
+      "jniAccessible" : true,
+      "methods" : [
         {
-          "name": "main",
-          "parameterTypes": [
+          "name" : "main",
+          "parameterTypes" : [
             "java.lang.String[]"
           ]
         }
       ]
     },
     {
-      "type": "io.appthreat.atom.Atom$",
-      "fields": [
+      "type" : "io.appthreat.atom.Atom$",
+      "fields" : [
         {
-          "name": "androidJarPath$lzy1"
+          "name" : "androidJarPath$lzy1"
         }
       ]
     },
     {
-      "type": "io.appthreat.atom.passes.RecoverForJavaScriptFile",
-      "fields": [
+      "type" : "io.appthreat.c2cpg.astcreation.AstCreator",
+      "fields" : [
         {
-          "name": "exportedIdentifiers$lzy1"
+          "name" : "io$appthreat$x2cpg$AstNodeBuilder$$MaxCodeLength$lzy1"
         }
       ]
     },
     {
-      "type": "io.appthreat.atom.slicing.package$$anon$1",
-      "fields": [
+      "type" : "io.appthreat.dataflowengineoss.language.Path$",
+      "fields" : [
         {
-          "name": "constructorNames$lzy1"
-        },
-        {
-          "name": "elemDecoders$lzy1"
-        },
-        {
-          "name": "elemDefaults$lzy1"
-        },
-        {
-          "name": "elemLabels$lzy5"
-        },
-        {
-          "name": "io$circe$derivation$ConfiguredDecoder$$decodersDict$lzy1"
-        },
-        {
-          "name": "isSum$lzy5"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.atom.slicing.package$$anon$10",
-      "fields": [
-        {
-          "name": "constructorNames$lzy4"
-        },
-        {
-          "name": "elemDecoders$lzy4"
-        },
-        {
-          "name": "elemDefaults$lzy4"
-        },
-        {
-          "name": "elemLabels$lzy11"
-        },
-        {
-          "name": "io$circe$derivation$ConfiguredDecoder$$decodersDict$lzy4"
-        },
-        {
-          "name": "isSum$lzy11"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.atom.slicing.package$$anon$12",
-      "fields": [
-        {
-          "name": "elemEncoders$lzy8"
-        },
-        {
-          "name": "elemLabels$lzy12"
-        },
-        {
-          "name": "isSum$lzy12"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.atom.slicing.package$$anon$13",
-      "fields": [
-        {
-          "name": "constructorNames$lzy5"
-        },
-        {
-          "name": "elemDecoders$lzy5"
-        },
-        {
-          "name": "elemDefaults$lzy5"
-        },
-        {
-          "name": "elemLabels$lzy13"
-        },
-        {
-          "name": "io$circe$derivation$ConfiguredDecoder$$decodersDict$lzy5"
-        },
-        {
-          "name": "isSum$lzy13"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.atom.slicing.package$$anon$15",
-      "fields": [
-        {
-          "name": "elemEncoders$lzy9"
-        },
-        {
-          "name": "elemLabels$lzy14"
-        },
-        {
-          "name": "isSum$lzy14"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.atom.slicing.package$$anon$19",
-      "fields": [
-        {
-          "name": "elemEncoders$lzy3"
-        },
-        {
-          "name": "elemLabels$lzy4"
-        },
-        {
-          "name": "isSum$lzy3"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.atom.slicing.package$$anon$3",
-      "fields": [
-        {
-          "name": "elemEncoders$lzy5"
-        },
-        {
-          "name": "elemLabels$lzy6"
-        },
-        {
-          "name": "isSum$lzy6"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.atom.slicing.package$$anon$4",
-      "fields": [
-        {
-          "name": "constructorNames$lzy2"
-        },
-        {
-          "name": "elemDecoders$lzy2"
-        },
-        {
-          "name": "elemDefaults$lzy2"
-        },
-        {
-          "name": "elemLabels$lzy7"
-        },
-        {
-          "name": "io$circe$derivation$ConfiguredDecoder$$decodersDict$lzy2"
-        },
-        {
-          "name": "isSum$lzy7"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.atom.slicing.package$$anon$6",
-      "fields": [
-        {
-          "name": "elemEncoders$lzy6"
-        },
-        {
-          "name": "elemLabels$lzy8"
-        },
-        {
-          "name": "isSum$lzy8"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.atom.slicing.package$$anon$7",
-      "fields": [
-        {
-          "name": "constructorNames$lzy3"
-        },
-        {
-          "name": "elemDecoders$lzy3"
-        },
-        {
-          "name": "elemDefaults$lzy3"
-        },
-        {
-          "name": "elemLabels$lzy9"
-        },
-        {
-          "name": "io$circe$derivation$ConfiguredDecoder$$decodersDict$lzy3"
-        },
-        {
-          "name": "isSum$lzy9"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.atom.slicing.package$$anon$9",
-      "fields": [
-        {
-          "name": "elemEncoders$lzy7"
-        },
-        {
-          "name": "elemLabels$lzy10"
-        },
-        {
-          "name": "isSum$lzy10"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.atom.slicing.package$ReachableSlice$$anon$18",
-      "fields": [
-        {
-          "name": "elemEncoders$lzy4"
-        },
-        {
-          "name": "elemLabels$lzy3"
-        },
-        {
-          "name": "isSum$lzy4"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.c2cpg.astcreation.AstCreator",
-      "fields": [
-        {
-          "name": "io$appthreat$x2cpg$AstNodeBuilder$$MaxCodeLength$lzy1"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.dataflowengineoss.language.Path$",
-      "fields": [
-        {
-          "name": "maxTrackedWidth$lzy1"
+          "name" : "maxTrackedWidth$lzy1"
         }
       ]
     },
     {
-      "type": "io.appthreat.dataflowengineoss.passes.reachingdef.OptimizedReachingDefTransferFunction",
-      "fields": [
+      "type" : "io.appthreat.dataflowengineoss.passes.reachingdef.OptimizedReachingDefTransferFunction",
+      "fields" : [
         {
-          "name": "loneIdentifiers$lzy1"
+          "name" : "loneIdentifiers$lzy1"
         }
       ]
     },
     {
-      "type": "io.appthreat.javasrc2cpg.passes.AstCreator",
-      "fields": [
+      "type" : "io.appthreat.javasrc2cpg.passes.AstCreator",
+      "fields" : [
         {
-          "name": "io$appthreat$x2cpg$AstNodeBuilder$$MaxCodeLength$lzy1"
+          "name" : "io$appthreat$x2cpg$AstNodeBuilder$$MaxCodeLength$lzy1"
         },
         {
-          "name": "typeDeclsInUnitByName$lzy1"
+          "name" : "typeDeclsInUnitByName$lzy1"
         }
       ]
     },
     {
-      "type": "io.appthreat.jssrc2cpg.astcreation.AstCreator",
-      "fields": [
+      "type" : "io.appthreat.jssrc2cpg.astcreation.AstCreator",
+      "fields" : [
         {
-          "name": "MethodAst$lzy1"
+          "name" : "MethodAst$lzy1"
         },
-        {
-          "name": "io$appthreat$x2cpg$AstNodeBuilder$$MaxCodeLength$lzy1"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$AnyTypeAnnotation$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ArgumentPlaceholder$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ArrayExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ArrayPattern$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ArrayTypeAnnotation$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ArrowFunctionExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$AssignmentExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$AssignmentPattern$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$AwaitExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$BigIntLiteral$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$BinaryExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$BindExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$BlockStatement$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$BooleanLiteral$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$BooleanLiteralTypeAnnotation$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$BooleanTypeAnnotation$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$BreakStatement$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$CallExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$CatchClause$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ClassAccessorProperty$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ClassBody$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ClassDeclaration$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ClassExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ClassImplements$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ClassMethod$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ClassPrivateMethod$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ClassPrivateProperty$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ClassProperty$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ConditionalExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ContinueStatement$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$DebuggerStatement$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$DecimalLiteral$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$DeclareClass$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$DeclareExportAllDeclaration$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$DeclareExportDeclaration$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$DeclareFunction$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$DeclareInterface$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$DeclareModule$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$DeclareModuleExports$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$DeclareOpaqueType$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$DeclareTypeAlias$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$DeclareVariable$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$DeclaredPredicate$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$Decorator$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$Directive$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$DirectiveLiteral$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$DoExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$DoWhileStatement$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$EmptyStatement$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$EmptyTypeAnnotation$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$EnumBooleanBody$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$EnumBooleanMember$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$EnumDeclaration$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$EnumDefaultedMember$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$EnumNumberBody$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$EnumNumberMember$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$EnumStringBody$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$EnumStringMember$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$EnumSymbolBody$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ExistsTypeAnnotation$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ExportAllDeclaration$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ExportDefaultDeclaration$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ExportDefaultSpecifier$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ExportNamedDeclaration$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ExportNamespaceSpecifier$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ExportSpecifier$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ExpressionStatement$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$File$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ForInStatement$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ForOfStatement$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ForStatement$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$FunctionDeclaration$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$FunctionExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$FunctionTypeAnnotation$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$FunctionTypeParam$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$GenericTypeAnnotation$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$Identifier$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$IfStatement$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$Import$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ImportAttribute$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ImportDeclaration$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ImportDefaultSpecifier$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ImportExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ImportNamespaceSpecifier$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ImportSpecifier$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$IndexedAccessType$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$InferredPredicate$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$InterfaceDeclaration$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$InterfaceExtends$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$InterfaceTypeAnnotation$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$InterpreterDirective$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$IntersectionTypeAnnotation$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$JSXAttribute$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$JSXClosingElement$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$JSXClosingFragment$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$JSXElement$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$JSXEmptyExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$JSXExpressionContainer$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$JSXFragment$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$JSXIdentifier$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$JSXMemberExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$JSXNamespacedName$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$JSXOpeningElement$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$JSXOpeningFragment$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$JSXSpreadAttribute$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$JSXSpreadChild$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$JSXText$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$LabeledStatement$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$LogicalExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$MemberExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$MetaProperty$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$MixedTypeAnnotation$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ModuleExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$NewExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$Noop$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$NullLiteral$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$NullLiteralTypeAnnotation$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$NullableTypeAnnotation$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$NumberLiteral$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$NumberLiteralTypeAnnotation$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$NumberTypeAnnotation$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$NumericLiteral$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ObjectExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ObjectMethod$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ObjectPattern$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ObjectProperty$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ObjectTypeAnnotation$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ObjectTypeCallProperty$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ObjectTypeIndexer$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ObjectTypeInternalSlot$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ObjectTypeProperty$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ObjectTypeSpreadProperty$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$OpaqueType$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$OptionalCallExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$OptionalIndexedAccessType$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$OptionalMemberExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ParenthesizedExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$PipelineBareFunction$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$PipelinePrimaryTopicReference$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$PipelineTopicExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$Placeholder$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$PrivateName$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$Program$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$QualifiedTypeIdentifier$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$RecordExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$RegExpLiteral$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$RegexLiteral$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$RestElement$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$RestProperty$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ReturnStatement$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$SequenceExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$SpreadElement$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$SpreadProperty$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$StaticBlock$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$StringLiteral$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$StringLiteralTypeAnnotation$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$StringTypeAnnotation$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$Super$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$SwitchCase$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$SwitchStatement$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$SymbolTypeAnnotation$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSAnyKeyword$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSArrayType$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSAsExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSBigIntKeyword$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSBooleanKeyword$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSCallSignatureDeclaration$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSClassImplements$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSConditionalType$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSConstructSignatureDeclaration$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSConstructorType$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSDeclareFunction$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSDeclareMethod$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSEnumBody$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSEnumDeclaration$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSEnumMember$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSExportAssignment$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSExpressionWithTypeArguments$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSExternalModuleReference$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSFunctionType$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSImportEqualsDeclaration$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSImportType$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSIndexSignature$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSIndexedAccessType$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSInferType$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSInstantiationExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSInterfaceBody$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSInterfaceDeclaration$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSInterfaceHeritage$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSIntersectionType$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSIntrinsicKeyword$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSLiteralType$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSMappedType$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSMethodSignature$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSModuleBlock$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSModuleDeclaration$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSNamedTupleMember$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSNamespaceExportDeclaration$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSNeverKeyword$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSNonNullExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSNullKeyword$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSNumberKeyword$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSObjectKeyword$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSOptionalType$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSParameterProperty$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSParenthesizedType$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSPropertySignature$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSQualifiedName$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSRestType$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSSatisfiesExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSStringKeyword$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSSymbolKeyword$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSTemplateLiteralType$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSThisType$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSTupleType$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSTypeAliasDeclaration$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSTypeAnnotation$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSTypeAssertion$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSTypeCastExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSTypeExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSTypeLiteral$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSTypeOperator$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSTypeParameter$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSTypeParameterDeclaration$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSTypeParameterInstantiation$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSTypePredicate$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSTypeQuery$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSTypeReference$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSUndefinedKeyword$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSUnionType$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSUnknownKeyword$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TSVoidKeyword$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TaggedTemplateExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TemplateElement$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TemplateLiteral$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ThisExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ThisTypeAnnotation$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$ThrowStatement$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TopicReference$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TryStatement$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TupleExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TupleTypeAnnotation$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TypeAlias$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TypeAnnotation$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TypeCastExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TypeParameter$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TypeParameterDeclaration$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TypeParameterInstantiation$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$TypeofTypeAnnotation$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$UnaryExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$UnionTypeAnnotation$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$UpdateExpression$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$V8IntrinsicIdentifier$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$VariableDeclaration$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$VariableDeclarator$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$Variance$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$VoidTypeAnnotation$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$WhileStatement$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$WithStatement$",
-      "fields": [
-        {
-          "name": "MODULE$"
-        }
-      ]
-    },
-    {
-      "type": "io.appthreat.jssrc2cpg.parser.BabelAst$YieldExpression$",
-      "fields": [
         {
-          "name": "MODULE$"
+          "name" : "io$appthreat$x2cpg$AstNodeBuilder$$MaxCodeLength$lzy1"
         }
       ]
     },
     {
-      "type": "io.appthreat.jssrc2cpg.passes.ConstClosurePass",
-      "fields": [
+      "type" : "io.appthreat.jssrc2cpg.passes.ConstClosurePass",
+      "fields" : [
         {
-          "name": "identifiersAssignedCount$lzy1"
+          "name" : "identifiersAssignedCount$lzy1"
         }
       ]
     },
     {
-      "type": "io.appthreat.jssrc2cpg.passes.RecoverForJavaScriptFile",
-      "fields": [
+      "type" : "io.appthreat.jssrc2cpg.passes.RecoverForJavaScriptFile",
+      "fields" : [
         {
-          "name": "exportedIdentifiers$lzy1"
+          "name" : "exportedIdentifiers$lzy1"
         }
       ]
     },
     {
-      "type": "io.appthreat.jssrc2cpg.utils.AstGenRunner$",
-      "fields": [
+      "type" : "io.appthreat.jssrc2cpg.utils.AstGenRunner$",
+      "fields" : [
         {
-          "name": "astGenCommand$lzy1"
+          "name" : "astGenCommand$lzy1"
         },
         {
-          "name": "executableDir$lzy1"
+          "name" : "executableDir$lzy1"
         },
         {
-          "name": "executableName$lzy1"
+          "name" : "executableName$lzy1"
         }
       ]
     },
     {
-      "type": "io.appthreat.php2atom.astcreation.AstCreator",
-      "fields": [
+      "type" : "io.appthreat.php2atom.astcreation.AstCreator",
+      "fields" : [
         {
-          "name": "io$appthreat$x2cpg$AstNodeBuilder$$MaxCodeLength$lzy1"
+          "name" : "io$appthreat$x2cpg$AstNodeBuilder$$MaxCodeLength$lzy1"
         }
       ]
     },
     {
-      "type": "io.appthreat.php2atom.astcreation.PhpBuiltins$",
-      "fields": [
+      "type" : "io.appthreat.php2atom.astcreation.PhpBuiltins$",
+      "fields" : [
         {
-          "name": "FuncNames$lzy1"
+          "name" : "FuncNames$lzy1"
         }
       ]
     },
     {
-      "type": "io.appthreat.php2atom.passes.KnownFunction[]"
+      "type" : "io.appthreat.php2atom.passes.KnownFunction[]"
     },
     {
-      "type": "io.appthreat.php2atom.passes.LocalCreationPass",
-      "fields": [
+      "type" : "io.appthreat.php2atom.passes.LocalCreationPass",
+      "fields" : [
         {
-          "name": "io$appthreat$x2cpg$AstNodeBuilder$$MaxCodeLength$lzy1"
+          "name" : "io$appthreat$x2cpg$AstNodeBuilder$$MaxCodeLength$lzy1"
         }
       ]
     },
     {
-      "type": "io.appthreat.pysrc2cpg.ImportResolverPass",
-      "fields": [
+      "type" : "io.appthreat.pysrc2cpg.ImportResolverPass",
+      "fields" : [
         {
-          "name": "root$lzy1"
+          "name" : "root$lzy1"
         }
       ]
     },
     {
-      "type": "io.appthreat.pysrc2cpg.PythonAstVisitor$",
-      "fields": [
+      "type" : "io.appthreat.pysrc2cpg.PythonAstVisitor$",
+      "fields" : [
         {
-          "name": "allBuiltinClasses$lzy1"
+          "name" : "allBuiltinClasses$lzy1"
         },
         {
-          "name": "typingClassesV3$lzy1"
+          "name" : "typingClassesV3$lzy1"
         }
       ]
     },
     {
-      "type": "io.appthreat.ruby2atom.astcreation.AstCreator",
-      "fields": [
+      "type" : "io.appthreat.ruby2atom.astcreation.AstCreator",
+      "fields" : [
         {
-          "name": "io$appthreat$x2cpg$AstNodeBuilder$$MaxCodeLength$lzy1"
+          "name" : "io$appthreat$x2cpg$AstNodeBuilder$$MaxCodeLength$lzy1"
         }
       ]
     },
     {
-      "type": "io.appthreat.ruby2atom.astcreation.AstCreator[]"
+      "type" : "io.appthreat.ruby2atom.astcreation.AstCreator[]"
     },
     {
-      "type": "io.appthreat.ruby2atom.parser.RubyJsonHelpers$MetaData$",
-      "fields": [
+      "type" : "io.appthreat.ruby2atom.parser.RubyJsonHelpers$MetaData$",
+      "fields" : [
         {
-          "name": "derived$ReadWriter$lzy1"
+          "name" : "derived$ReadWriter$lzy1"
         }
       ]
     },
     {
-      "type": "io.appthreat.x2cpg.Ast[]"
+      "type" : "io.appthreat.x2cpg.Ast[]"
     },
     {
-      "type": "io.appthreat.x2cpg.passes.callgraph.DynamicCallLinker",
-      "fields": [
+      "type" : "io.appthreat.x2cpg.passes.callgraph.DynamicCallLinker",
+      "fields" : [
         {
-          "name": "methodMap$lzy1"
+          "name" : "methodMap$lzy1"
         },
         {
-          "name": "typeMap$lzy1"
+          "name" : "typeMap$lzy1"
         }
       ]
     },
     {
-      "type": "io.appthreat.x2cpg.passes.frontend.XTypeRecovery$",
-      "fields": [
+      "type" : "io.appthreat.x2cpg.passes.frontend.XTypeRecovery$",
+      "fields" : [
         {
-          "name": "DummyTokens$lzy1"
+          "name" : "DummyTokens$lzy1"
         }
       ]
     },
     {
-      "type": "io.appthreat.x2cpg.passes.frontend.XTypeRecoveryState",
-      "fields": [
+      "type" : "io.appthreat.x2cpg.passes.frontend.XTypeRecoveryState",
+      "fields" : [
         {
-          "name": "isFinalIteration$lzy1"
+          "name" : "isFinalIteration$lzy1"
         },
         {
-          "name": "isFirstIteration$lzy1"
+          "name" : "isFirstIteration$lzy1"
         }
       ]
     },
     {
-      "type": "io.appthreat.x2cpg.passes.taggers.AndroidServicesTagsPass$",
-      "fields": [
+      "type" : "io.appthreat.x2cpg.passes.taggers.AndroidServicesTagsPass$",
+      "fields" : [
         {
-          "name": "Services$lzy1"
+          "name" : "Services$lzy1"
         }
       ]
     },
     {
-      "type": "io.appthreat.x2cpg.passes.taggers.AndroidServicesTagsPass$Matcher[]"
+      "type" : "io.appthreat.x2cpg.passes.taggers.AndroidServicesTagsPass$Matcher[]"
     },
     {
-      "type": "io.appthreat.x2cpg.passes.taggers.TrackersTagsPass",
-      "fields": [
+      "type" : "io.appthreat.x2cpg.passes.taggers.TrackersTagsPass",
+      "fields" : [
         {
-          "name": "activeGroups$lzy1"
+          "name" : "activeGroups$lzy1"
         }
       ]
     },
     {
-      "type": "io.appthreat.x2cpg.passes.taggers.TrackersTagsPass$",
-      "fields": [
+      "type" : "io.appthreat.x2cpg.passes.taggers.TrackersTagsPass$",
+      "fields" : [
         {
-          "name": "Trackers$lzy1"
+          "name" : "Trackers$lzy1"
         }
       ]
     },
     {
-      "type": "io.appthreat.x2cpg.passes.taggers.TrackersTagsPass$Tracker",
-      "fields": [
+      "type" : "io.appthreat.x2cpg.passes.taggers.TrackersTagsPass$Tracker",
+      "fields" : [
         {
-          "name": "matchRegex$lzy1"
+          "name" : "matchRegex$lzy1"
         }
       ]
     },
     {
-      "type": "io.circe.Decoder$",
-      "fields": [
+      "type" : "io.circe.Decoder$",
+      "fields" : [
         {
-          "name": "0bitmap$1"
+          "name" : "0bitmap$1"
         },
         {
-          "name": "currencyDecoder$lzy1"
+          "name" : "currencyDecoder$lzy1"
         },
         {
-          "name": "decodeDuration$lzy1"
+          "name" : "decodeDuration$lzy1"
         },
         {
-          "name": "decodeInstant$lzy1"
+          "name" : "decodeInstant$lzy1"
         },
         {
-          "name": "decodeJavaBigDecimal$lzy1"
+          "name" : "decodeJavaBigDecimal$lzy1"
         },
         {
-          "name": "decodeJavaBigInteger$lzy1"
+          "name" : "decodeJavaBigInteger$lzy1"
         },
         {
-          "name": "decodeJavaBoolean$lzy1"
+          "name" : "decodeJavaBoolean$lzy1"
         },
         {
-          "name": "decodeJavaByte$lzy1"
+          "name" : "decodeJavaByte$lzy1"
         },
         {
-          "name": "decodeJavaCharacter$lzy1"
+          "name" : "decodeJavaCharacter$lzy1"
         },
         {
-          "name": "decodeJavaDouble$lzy1"
+          "name" : "decodeJavaDouble$lzy1"
         },
         {
-          "name": "decodeJavaFloat$lzy1"
+          "name" : "decodeJavaFloat$lzy1"
         },
         {
-          "name": "decodeJavaInteger$lzy1"
+          "name" : "decodeJavaInteger$lzy1"
         },
         {
-          "name": "decodeJavaLong$lzy1"
+          "name" : "decodeJavaLong$lzy1"
         },
         {
-          "name": "decodeJavaShort$lzy1"
+          "name" : "decodeJavaShort$lzy1"
         },
         {
-          "name": "decodeLocalDate$lzy1"
+          "name" : "decodeLocalDate$lzy1"
         },
         {
-          "name": "decodeLocalDateTime$lzy1"
+          "name" : "decodeLocalDateTime$lzy1"
         },
         {
-          "name": "decodeLocalTime$lzy1"
+          "name" : "decodeLocalTime$lzy1"
         },
         {
-          "name": "decodeMonthDay$lzy1"
+          "name" : "decodeMonthDay$lzy1"
         },
         {
-          "name": "decodeOffsetDateTime$lzy1"
+          "name" : "decodeOffsetDateTime$lzy1"
         },
         {
-          "name": "decodeOffsetTime$lzy1"
+          "name" : "decodeOffsetTime$lzy1"
         },
         {
-          "name": "decodePeriod$lzy1"
+          "name" : "decodePeriod$lzy1"
         },
         {
-          "name": "decodeURI$lzy1"
+          "name" : "decodeURI$lzy1"
         },
         {
-          "name": "decodeUUID$lzy1"
+          "name" : "decodeUUID$lzy1"
         },
         {
-          "name": "decodeYear$lzy1"
+          "name" : "decodeYear$lzy1"
         },
         {
-          "name": "decodeYearMonth$lzy1"
+          "name" : "decodeYearMonth$lzy1"
         },
         {
-          "name": "decodeZoneId$lzy1"
+          "name" : "decodeZoneId$lzy1"
         },
         {
-          "name": "decodeZoneOffset$lzy1"
+          "name" : "decodeZoneOffset$lzy1"
         },
         {
-          "name": "decodeZonedDateTime$lzy1"
+          "name" : "decodeZonedDateTime$lzy1"
         }
       ]
     },
     {
-      "type": "io.circe.Encoder$",
-      "fields": [
+      "type" : "io.circe.Encoder$",
+      "fields" : [
         {
-          "name": "0bitmap$1"
+          "name" : "0bitmap$1"
         },
         {
-          "name": "currencyEncoder$lzy1"
+          "name" : "currencyEncoder$lzy1"
         },
         {
-          "name": "encodeDuration$lzy1"
+          "name" : "encodeDuration$lzy1"
         },
         {
-          "name": "encodeInstant$lzy1"
+          "name" : "encodeInstant$lzy1"
         },
         {
-          "name": "encodeJavaBigDecimal$lzy1"
+          "name" : "encodeJavaBigDecimal$lzy1"
         },
         {
-          "name": "encodeJavaBigInteger$lzy1"
+          "name" : "encodeJavaBigInteger$lzy1"
         },
         {
-          "name": "encodeJavaBoolean$lzy1"
+          "name" : "encodeJavaBoolean$lzy1"
         },
         {
-          "name": "encodeJavaByte$lzy1"
+          "name" : "encodeJavaByte$lzy1"
         },
         {
-          "name": "encodeJavaCharacter$lzy1"
+          "name" : "encodeJavaCharacter$lzy1"
         },
         {
-          "name": "encodeJavaDouble$lzy1"
+          "name" : "encodeJavaDouble$lzy1"
         },
         {
-          "name": "encodeJavaFloat$lzy1"
+          "name" : "encodeJavaFloat$lzy1"
         },
         {
-          "name": "encodeJavaInteger$lzy1"
+          "name" : "encodeJavaInteger$lzy1"
         },
         {
-          "name": "encodeJavaLong$lzy1"
+          "name" : "encodeJavaLong$lzy1"
         },
         {
-          "name": "encodeJavaShort$lzy1"
+          "name" : "encodeJavaShort$lzy1"
         },
         {
-          "name": "encodeLocalDate$lzy1"
+          "name" : "encodeLocalDate$lzy1"
         },
         {
-          "name": "encodeLocalDateTime$lzy1"
+          "name" : "encodeLocalDateTime$lzy1"
         },
         {
-          "name": "encodeLocalTime$lzy1"
+          "name" : "encodeLocalTime$lzy1"
         },
         {
-          "name": "encodeMonthDay$lzy1"
+          "name" : "encodeMonthDay$lzy1"
         },
         {
-          "name": "encodeOffsetDateTime$lzy1"
+          "name" : "encodeOffsetDateTime$lzy1"
         },
         {
-          "name": "encodeOffsetTime$lzy1"
+          "name" : "encodeOffsetTime$lzy1"
         },
         {
-          "name": "encodePeriod$lzy1"
+          "name" : "encodePeriod$lzy1"
         },
         {
-          "name": "encodeURI$lzy1"
+          "name" : "encodeURI$lzy1"
         },
         {
-          "name": "encodeUUID$lzy1"
+          "name" : "encodeUUID$lzy1"
         },
         {
-          "name": "encodeYear$lzy1"
+          "name" : "encodeYear$lzy1"
         },
         {
-          "name": "encodeYearMonth$lzy1"
+          "name" : "encodeYearMonth$lzy1"
         },
         {
-          "name": "encodeZoneId$lzy1"
+          "name" : "encodeZoneId$lzy1"
         },
         {
-          "name": "encodeZoneOffset$lzy1"
+          "name" : "encodeZoneOffset$lzy1"
         },
         {
-          "name": "encodeZonedDateTime$lzy1"
+          "name" : "encodeZonedDateTime$lzy1"
         }
       ]
     },
     {
-      "type": "io.circe.Json$JNumber[]"
+      "type" : "io.circe.Json$JNumber[]"
     },
     {
-      "type": "io.circe.JsonDecimal",
-      "fields": [
+      "type" : "io.circe.JsonDecimal",
+      "fields" : [
         {
-          "name": "0bitmap$1"
+          "name" : "0bitmap$1"
         },
         {
-          "name": "toBiggerDecimal$lzy1"
+          "name" : "toBiggerDecimal$lzy1"
         }
       ]
     },
     {
-      "type": "io.circe.derivation.ConfiguredDecoder$$anon$3",
-      "fields": [
+      "type" : "io.circe.derivation.ConfiguredDecoder$$anon$3",
+      "fields" : [
         {
-          "name": "constructorNames$lzy3"
+          "name" : "constructorNames$lzy3"
         },
         {
-          "name": "elemDecoders$lzy3"
+          "name" : "elemDecoders$lzy3"
         },
         {
-          "name": "elemDefaults$lzy3"
+          "name" : "elemDefaults$lzy3"
         },
         {
-          "name": "elemLabels$lzy3"
+          "name" : "elemLabels$lzy3"
         },
         {
-          "name": "fp$lzy1"
+          "name" : "fp$lzy1"
         },
         {
-          "name": "io$circe$derivation$ConfiguredDecoder$$decodersDict$lzy3"
+          "name" : "io$circe$derivation$ConfiguredDecoder$$decodersDict$lzy3"
         }
       ]
     },
     {
-      "type": "io.circe.derivation.ConfiguredEncoder$$anon$3",
-      "fields": [
+      "type" : "io.circe.derivation.ConfiguredEncoder$$anon$3",
+      "fields" : [
         {
-          "name": "elemEncoders$lzy3"
+          "name" : "elemEncoders$lzy3"
         },
         {
-          "name": "elemLabels$lzy3"
+          "name" : "elemLabels$lzy3"
         }
       ]
     },
     {
-      "type": "io.circe.derivation.Default$$anon$1",
-      "fields": [
+      "type" : "io.circe.derivation.Default$$anon$1",
+      "fields" : [
         {
-          "name": "defaults$lzy1"
+          "name" : "defaults$lzy1"
         }
       ]
     },
     {
-      "type": "io.shiftleft.codepropertygraph.generated.edges.Factories$",
-      "fields": [
+      "type" : "io.shiftleft.codepropertygraph.generated.edges.Factories$",
+      "fields" : [
         {
-          "name": "all$lzy1"
+          "name" : "all$lzy1"
         },
         {
-          "name": "allAsJava$lzy1"
+          "name" : "allAsJava$lzy1"
         }
       ]
     },
     {
-      "type": "io.shiftleft.codepropertygraph.generated.nodes.AstNode[]"
+      "type" : "io.shiftleft.codepropertygraph.generated.nodes.AstNode[]"
     },
     {
-      "type": "io.shiftleft.codepropertygraph.generated.nodes.Call[]"
+      "type" : "io.shiftleft.codepropertygraph.generated.nodes.Call[]"
     },
     {
-      "type": "io.shiftleft.codepropertygraph.generated.nodes.CfgNode[]"
+      "type" : "io.shiftleft.codepropertygraph.generated.nodes.CfgNode[]"
     },
     {
-      "type": "io.shiftleft.codepropertygraph.generated.nodes.ClosureBinding[]"
+      "type" : "io.shiftleft.codepropertygraph.generated.nodes.ClosureBinding[]"
     },
     {
-      "type": "io.shiftleft.codepropertygraph.generated.nodes.Factories$",
-      "fields": [
+      "type" : "io.shiftleft.codepropertygraph.generated.nodes.Factories$",
+      "fields" : [
         {
-          "name": "all$lzy1"
+          "name" : "all$lzy1"
         },
         {
-          "name": "allAsJava$lzy1"
+          "name" : "allAsJava$lzy1"
         }
       ]
     },
     {
-      "type": "io.shiftleft.codepropertygraph.generated.nodes.Import[]"
+      "type" : "io.shiftleft.codepropertygraph.generated.nodes.Import[]"
     },
     {
-      "type": "io.shiftleft.codepropertygraph.generated.nodes.Method[]"
+      "type" : "io.shiftleft.codepropertygraph.generated.nodes.Method[]"
     },
     {
-      "type": "io.shiftleft.codepropertygraph.generated.nodes.NamespaceBlock[]"
+      "type" : "io.shiftleft.codepropertygraph.generated.nodes.NamespaceBlock[]"
     },
     {
-      "type": "io.shiftleft.codepropertygraph.generated.nodes.TypeDecl[]"
+      "type" : "io.shiftleft.codepropertygraph.generated.nodes.TypeDecl[]"
     },
     {
-      "type": "io.shiftleft.passes.ConcurrentWriterCpgPass",
-      "fields": [
+      "type" : "io.shiftleft.passes.ConcurrentWriterCpgPass",
+      "fields" : [
         {
-          "name": "cpuOptimizedExecutionContext$lzy1"
+          "name" : "cpuOptimizedExecutionContext$lzy1"
         }
       ]
     },
     {
-      "type": "io.shiftleft.passes.IntervalKeyPool",
-      "fields": [
+      "type" : "io.shiftleft.passes.IntervalKeyPool",
+      "fields" : [
         {
-          "name": "cur$lzy1"
+          "name" : "cur$lzy1"
         }
       ]
     },
     {
-      "type": "io.shiftleft.passes.OrderedParallelCpgPass",
-      "fields": [
+      "type" : "io.shiftleft.passes.OrderedParallelCpgPass",
+      "fields" : [
         {
-          "name": "cpuOptimizedExecutionContext$lzy1"
+          "name" : "cpuOptimizedExecutionContext$lzy1"
         }
       ]
     },
     {
-      "type": "io.shiftleft.semanticcpg.accesspath.AccessElement[]"
+      "type" : "io.shiftleft.semanticcpg.accesspath.AccessElement[]"
     },
     {
-      "type": "java.awt.image.BufferedImage"
+      "type" : "java.awt.image.BufferedImage"
     },
     {
-      "type": "java.io"
+      "type" : "java.io"
     },
     {
-      "type": "java.io.BufferedReader"
+      "type" : "java.io.BufferedReader"
     },
     {
-      "type": "java.io.ByteArrayInputStream"
+      "type" : "java.io.ByteArrayInputStream"
     },
     {
-      "type": "java.io.ByteArrayOutputStream"
+      "type" : "java.io.ByteArrayOutputStream"
     },
     {
-      "type": "java.io.Class"
+      "type" : "java.io.Class"
     },
     {
-      "type": "java.io.Closeable",
-      "allDeclaredFields": true
+      "type" : "java.io.Closeable",
+      "allDeclaredFields" : true
     },
     {
-      "type": "java.io.DataInput"
+      "type" : "java.io.DataInput"
     },
     {
-      "type": "java.io.Exception"
+      "type" : "java.io.Exception"
     },
     {
-      "type": "java.io.File",
-      "allDeclaredFields": true
+      "type" : "java.io.File",
+      "allDeclaredFields" : true
     },
     {
-      "type": "java.io.FileInputStream"
+      "type" : "java.io.FileInputStream"
     },
     {
-      "type": "java.io.FileNotFoundException"
+      "type" : "java.io.FileNotFoundException"
     },
     {
-      "type": "java.io.FileReader"
+      "type" : "java.io.FileReader"
     },
     {
-      "type": "java.io.FileWriter"
+      "type" : "java.io.FileWriter"
     },
     {
-      "type": "java.io.FilterInputStream"
+      "type" : "java.io.FilterInputStream"
     },
     {
-      "type": "java.io.FilterOutputStream"
+      "type" : "java.io.FilterOutputStream"
     },
     {
-      "type": "java.io.Flushable"
+      "type" : "java.io.Flushable"
     },
     {
-      "type": "java.io.IOException"
+      "type" : "java.io.IOException"
     },
     {
-      "type": "java.io.InputStream"
+      "type" : "java.io.InputStream"
     },
     {
-      "type": "java.io.InputStreamReader"
+      "type" : "java.io.InputStreamReader"
     },
     {
-      "type": "java.io.ObjectOutputStream"
+      "type" : "java.io.ObjectOutputStream"
     },
     {
-      "type": "java.io.OutputStream"
+      "type" : "java.io.OutputStream"
     },
     {
-      "type": "java.io.OutputStreamWriter"
+      "type" : "java.io.OutputStreamWriter"
     },
     {
-      "type": "java.io.PrintStream"
+      "type" : "java.io.PrintStream"
     },
     {
-      "type": "java.io.Reader"
+      "type" : "java.io.Reader"
     },
     {
-      "type": "java.io.Serializable",
-      "allDeclaredFields": true
+      "type" : "java.io.Serializable",
+      "allDeclaredFields" : true
     },
     {
-      "type": "java.io.String"
+      "type" : "java.io.String"
     },
     {
-      "type": "java.io.StringBuilder"
+      "type" : "java.io.StringBuilder"
     },
     {
-      "type": "java.io.StringReader"
+      "type" : "java.io.StringReader"
     },
     {
-      "type": "java.io.StringWriter"
+      "type" : "java.io.StringWriter"
     },
     {
-      "type": "java.io.System"
+      "type" : "java.io.System"
     },
     {
-      "type": "java.io.URL"
+      "type" : "java.io.URL"
     },
     {
-      "type": "java.io.UnsupportedEncodingException"
+      "type" : "java.io.UnsupportedEncodingException"
     },
     {
-      "type": "java.io.Writer"
+      "type" : "java.io.Writer"
     },
     {
-      "type": "java.lang"
+      "type" : "java.lang"
     },
     {
-      "type": "java.lang.AbstractStringBuilder"
+      "type" : "java.lang.AbstractStringBuilder"
     },
     {
-      "type": "java.lang.Appendable"
+      "type" : "java.lang.Appendable"
     },
     {
-      "type": "java.lang.ArrayIndexOutOfBoundsException",
-      "methods": [
+      "type" : "java.lang.ArrayIndexOutOfBoundsException",
+      "methods" : [
         {
-          "name": "<init>",
-          "parameterTypes": []
+          "name" : "<init>",
+          "parameterTypes" : [
+          ]
         }
       ]
     },
     {
-      "type": "java.lang.AuthCredentials"
+      "type" : "java.lang.AuthCredentials"
     },
     {
-      "type": "java.lang.Author"
+      "type" : "java.lang.Author"
     },
     {
-      "type": "java.lang.AutoCloseable",
-      "allDeclaredFields": true
+      "type" : "java.lang.AutoCloseable",
+      "allDeclaredFields" : true
     },
     {
-      "type": "java.lang.Boolean",
-      "allDeclaredFields": true,
-      "jniAccessible": true,
-      "methods": [
+      "type" : "java.lang.Boolean",
+      "allDeclaredFields" : true,
+      "jniAccessible" : true,
+      "methods" : [
         {
-          "name": "getBoolean",
-          "parameterTypes": [
+          "name" : "getBoolean",
+          "parameterTypes" : [
             "java.lang.String"
           ]
         }
       ]
     },
     {
-      "type": "java.lang.Byte",
-      "fields": [
+      "type" : "java.lang.Byte",
+      "fields" : [
         {
-          "name": "TYPE"
+          "name" : "TYPE"
         }
       ]
     },
     {
-      "type": "java.lang.CharSequence"
+      "type" : "java.lang.CharSequence"
     },
     {
-      "type": "java.lang.Character",
-      "fields": [
+      "type" : "java.lang.Character",
+      "fields" : [
         {
-          "name": "TYPE"
+          "name" : "TYPE"
         }
       ]
     },
     {
-      "type": "java.lang.Class",
-      "methods": [
+      "type" : "java.lang.Class",
+      "methods" : [
         {
-          "name": "isRecord",
-          "parameterTypes": []
-        }
-      ]
-    },
-    {
-      "type": "java.lang.ClassCastException"
-    },
-    {
-      "type": "java.lang.ClassLoader"
-    },
-    {
-      "type": "java.lang.ClassNotFoundException"
-    },
-    {
-      "type": "java.lang.ClassValue"
-    },
-    {
-      "type": "java.lang.Classification"
-    },
-    {
-      "type": "java.lang.Client"
-    },
-    {
-      "type": "java.lang.Cloneable"
-    },
-    {
-      "type": "java.lang.Comparable",
-      "allDeclaredFields": true
-    },
-    {
-      "type": "java.lang.Configs"
-    },
-    {
-      "type": "java.lang.Diff"
-    },
-    {
-      "type": "java.lang.Double",
-      "fields": [
-        {
-          "name": "TYPE"
-        }
-      ]
-    },
-    {
-      "type": "java.lang.Enum",
-      "allDeclaredFields": true
-    },
-    {
-      "type": "java.lang.Exception",
-      "allDeclaredFields": true
-    },
-    {
-      "type": "java.lang.ExternalReference"
-    },
-    {
-      "type": "java.lang.ExternalText"
-    },
-    {
-      "type": "java.lang.FILTER_PATTERN"
-    },
-    {
-      "type": "java.lang.Float",
-      "fields": [
-        {
-          "name": "TYPE"
-        }
-      ]
-    },
-    {
-      "type": "java.lang.IllegalAccessException"
-    },
-    {
-      "type": "java.lang.IllegalArgumentException"
-    },
-    {
-      "type": "java.lang.IllegalStateException"
-    },
-    {
-      "type": "java.lang.IndexType"
-    },
-    {
-      "type": "java.lang.InstantiationException"
-    },
-    {
-      "type": "java.lang.Integer",
-      "allDeclaredFields": true
-    },
-    {
-      "type": "java.lang.Integer[]"
-    },
-    {
-      "type": "java.lang.InterruptedException"
-    },
-    {
-      "type": "java.lang.Iterable",
-      "allDeclaredFields": true
-    },
-    {
-      "type": "java.lang.Long",
-      "fields": [
-        {
-          "name": "TYPE"
-        }
-      ]
-    },
-    {
-      "type": "java.lang.Math"
-    },
-    {
-      "type": "java.lang.Module",
-      "methods": [
-        {
-          "name": "getName",
-          "parameterTypes": []
-        },
-        {
-          "name": "getPackages",
-          "parameterTypes": []
-        }
-      ]
-    },
-    {
-      "type": "java.lang.ModuleLayer",
-      "methods": [
-        {
-          "name": "boot",
-          "parameterTypes": []
-        },
-        {
-          "name": "modules",
-          "parameterTypes": []
-        }
-      ]
-    },
-    {
-      "type": "java.lang.NICK"
-    },
-    {
-      "type": "java.lang.NoSuchMethodException"
-    },
-    {
-      "type": "java.lang.NullPointerException"
-    },
-    {
-      "type": "java.lang.Number"
-    },
-    {
-      "type": "java.lang.NumberFormatException"
-    },
-    {
-      "type": "java.lang.Object",
-      "allDeclaredFields": true
-    },
-    {
-      "type": "java.lang.Object[]"
-    },
-    {
-      "type": "java.lang.Object[][]"
-    },
-    {
-      "type": "java.lang.Object[][][]"
-    },
-    {
-      "type": "java.lang.Object[][][][]"
-    },
-    {
-      "type": "java.lang.Process"
-    },
-    {
-      "type": "java.lang.ProcessBuilder"
-    },
-    {
-      "type": "java.lang.Readable"
-    },
-    {
-      "type": "java.lang.ReflectiveOperationException"
-    },
-    {
-      "type": "java.lang.Runnable",
-      "allDeclaredFields": true
-    },
-    {
-      "type": "java.lang.Runtime"
-    },
-    {
-      "type": "java.lang.RuntimeException"
-    },
-    {
-      "type": "java.lang.Short",
-      "fields": [
-        {
-          "name": "TYPE"
-        }
-      ]
-    },
-    {
-      "type": "java.lang.String",
-      "jniAccessible": true,
-      "methods": [
-        {
-          "name": "lastIndexOf",
-          "parameterTypes": [
-            "int"
-          ]
-        },
-        {
-          "name": "substring",
-          "parameterTypes": [
-            "int"
+          "name" : "isRecord",
+          "parameterTypes" : [
           ]
         }
       ]
     },
     {
-      "type": "java.lang.StringBuilder"
+      "type" : "java.lang.ClassCastException"
     },
     {
-      "type": "java.lang.String[]"
+      "type" : "java.lang.ClassLoader"
     },
     {
-      "type": "java.lang.Suffix"
+      "type" : "java.lang.ClassNotFoundException"
     },
     {
-      "type": "java.lang.System",
-      "allDeclaredFields": true,
-      "jniAccessible": true,
-      "methods": [
+      "type" : "java.lang.ClassValue"
+    },
+    {
+      "type" : "java.lang.Classification"
+    },
+    {
+      "type" : "java.lang.Client"
+    },
+    {
+      "type" : "java.lang.Cloneable"
+    },
+    {
+      "type" : "java.lang.Comparable",
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "java.lang.Configs"
+    },
+    {
+      "type" : "java.lang.Diff"
+    },
+    {
+      "type" : "java.lang.Double",
+      "fields" : [
         {
-          "name": "getProperty",
-          "parameterTypes": [
+          "name" : "TYPE"
+        }
+      ]
+    },
+    {
+      "type" : "java.lang.Enum",
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "java.lang.Exception",
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "java.lang.ExternalReference"
+    },
+    {
+      "type" : "java.lang.ExternalText"
+    },
+    {
+      "type" : "java.lang.FILTER_PATTERN"
+    },
+    {
+      "type" : "java.lang.Float",
+      "fields" : [
+        {
+          "name" : "TYPE"
+        }
+      ]
+    },
+    {
+      "type" : "java.lang.IllegalAccessException"
+    },
+    {
+      "type" : "java.lang.IllegalArgumentException"
+    },
+    {
+      "type" : "java.lang.IllegalStateException"
+    },
+    {
+      "type" : "java.lang.IndexType"
+    },
+    {
+      "type" : "java.lang.InstantiationException"
+    },
+    {
+      "type" : "java.lang.Integer",
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "java.lang.Integer[]"
+    },
+    {
+      "type" : "java.lang.InterruptedException"
+    },
+    {
+      "type" : "java.lang.Iterable",
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "java.lang.Long",
+      "fields" : [
+        {
+          "name" : "TYPE"
+        }
+      ]
+    },
+    {
+      "type" : "java.lang.Math"
+    },
+    {
+      "type" : "java.lang.Module",
+      "methods" : [
+        {
+          "name" : "getName",
+          "parameterTypes" : [
+          ]
+        },
+        {
+          "name" : "getPackages",
+          "parameterTypes" : [
+          ]
+        }
+      ]
+    },
+    {
+      "type" : "java.lang.ModuleLayer",
+      "methods" : [
+        {
+          "name" : "boot",
+          "parameterTypes" : [
+          ]
+        },
+        {
+          "name" : "modules",
+          "parameterTypes" : [
+          ]
+        }
+      ]
+    },
+    {
+      "type" : "java.lang.NICK"
+    },
+    {
+      "type" : "java.lang.NoSuchMethodException"
+    },
+    {
+      "type" : "java.lang.NullPointerException"
+    },
+    {
+      "type" : "java.lang.Number"
+    },
+    {
+      "type" : "java.lang.NumberFormatException"
+    },
+    {
+      "type" : "java.lang.Object",
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "java.lang.Object[]"
+    },
+    {
+      "type" : "java.lang.Object[][]"
+    },
+    {
+      "type" : "java.lang.Object[][][]"
+    },
+    {
+      "type" : "java.lang.Object[][][][]"
+    },
+    {
+      "type" : "java.lang.Process"
+    },
+    {
+      "type" : "java.lang.ProcessBuilder"
+    },
+    {
+      "type" : "java.lang.Readable"
+    },
+    {
+      "type" : "java.lang.ReflectiveOperationException"
+    },
+    {
+      "type" : "java.lang.Runnable",
+      "allDeclaredFields" : true
+    },
+    {
+      "type" : "java.lang.Runtime"
+    },
+    {
+      "type" : "java.lang.RuntimeException"
+    },
+    {
+      "type" : "java.lang.Short",
+      "fields" : [
+        {
+          "name" : "TYPE"
+        }
+      ]
+    },
+    {
+      "type" : "java.lang.String",
+      "jniAccessible" : true,
+      "methods" : [
+        {
+          "name" : "lastIndexOf",
+          "parameterTypes" : [
+            "int"
+          ]
+        },
+        {
+          "name" : "substring",
+          "parameterTypes" : [
+            "int"
+          ]
+        }
+      ]
+    },
+    {
+      "type" : "java.lang.StringBuilder"
+    },
+    {
+      "type" : "java.lang.String[]"
+    },
+    {
+      "type" : "java.lang.Suffix"
+    },
+    {
+      "type" : "java.lang.System",
+      "allDeclaredFields" : true,
+      "jniAccessible" : true,
+      "methods" : [
+        {
+          "name" : "getProperty",
+          "parameterTypes" : [
             "java.lang.String"
           ]
         },
         {
-          "name": "setProperty",
-          "parameterTypes": [
+          "name" : "setProperty",
+          "parameterTypes" : [
             "java.lang.String",
             "java.lang.String"
           ]
@@ -3828,1506 +1004,1469 @@
       ]
     },
     {
-      "type": "java.lang.T"
+      "type" : "java.lang.T"
     },
     {
-      "type": "java.lang.Thread"
+      "type" : "java.lang.Thread"
     },
     {
-      "type": "java.lang.Thread.UncaughtExceptionHandler"
+      "type" : "java.lang.Thread.UncaughtExceptionHandler"
     },
     {
-      "type": "java.lang.Throwable",
-      "allDeclaredFields": true
+      "type" : "java.lang.Throwable",
+      "allDeclaredFields" : true
     },
     {
-      "type": "java.lang.Void",
-      "fields": [
+      "type" : "java.lang.Void",
+      "fields" : [
         {
-          "name": "TYPE"
+          "name" : "TYPE"
         }
       ]
     },
     {
-      "type": "java.lang.annotation.Annotation",
-      "methods": [
+      "type" : "java.lang.annotation.Annotation",
+      "methods" : [
         {
-          "name": "annotationType",
-          "parameterTypes": []
+          "name" : "annotationType",
+          "parameterTypes" : [
+          ]
         }
       ]
     },
     {
-      "type": "java.lang.constant.Constable",
-      "allDeclaredFields": true
+      "type" : "java.lang.constant.Constable",
+      "allDeclaredFields" : true
     },
     {
-      "type": "java.lang.constant.ConstantDesc"
+      "type" : "java.lang.constant.ConstantDesc"
     },
     {
-      "type": "java.lang.invoke.TypeDescriptor"
+      "type" : "java.lang.invoke.TypeDescriptor"
     },
     {
-      "type": "java.lang.invoke.TypeDescriptor$OfField"
+      "type" : "java.lang.invoke.TypeDescriptor$OfField"
     },
     {
-      "type": "java.lang.invoke.VarHandle",
-      "methods": [
+      "type" : "java.lang.invoke.VarHandle",
+      "methods" : [
         {
-          "name": "releaseFence",
-          "parameterTypes": []
+          "name" : "releaseFence",
+          "parameterTypes" : [
+          ]
         }
       ]
     },
     {
-      "type": "java.lang.management.MemoryUsage",
-      "methods": [
+      "type" : "java.lang.management.MemoryUsage",
+      "methods" : [
         {
-          "name": "from",
-          "parameterTypes": [
+          "name" : "from",
+          "parameterTypes" : [
             "javax.management.openmbean.CompositeData"
           ]
         }
       ]
     },
     {
-      "type": "java.lang.reflect.AccessibleObject"
+      "type" : "java.lang.reflect.AccessibleObject"
     },
     {
-      "type": "java.lang.reflect.AnnotatedElement"
+      "type" : "java.lang.reflect.AnnotatedElement"
     },
     {
-      "type": "java.lang.reflect.Constructor"
+      "type" : "java.lang.reflect.Constructor"
     },
     {
-      "type": "java.lang.reflect.Executable"
+      "type" : "java.lang.reflect.Executable"
     },
     {
-      "type": "java.lang.reflect.Field"
+      "type" : "java.lang.reflect.Field"
     },
     {
-      "type": "java.lang.reflect.GenericDeclaration"
+      "type" : "java.lang.reflect.GenericDeclaration"
     },
     {
-      "type": "java.lang.reflect.InvocationHandler"
+      "type" : "java.lang.reflect.InvocationHandler"
     },
     {
-      "type": "java.lang.reflect.InvocationTargetException"
+      "type" : "java.lang.reflect.InvocationTargetException"
     },
     {
-      "type": "java.lang.reflect.Member"
+      "type" : "java.lang.reflect.Member"
     },
     {
-      "type": "java.lang.reflect.Method"
+      "type" : "java.lang.reflect.Method"
     },
     {
-      "type": "java.lang.reflect.Type"
+      "type" : "java.lang.reflect.Type"
     },
     {
-      "type": "java.math.BigDecimal"
+      "type" : "java.math.BigDecimal"
     },
     {
-      "type": "java.math.BigInteger"
+      "type" : "java.math.BigInteger"
     },
     {
-      "type": "java.net.InetAddress"
+      "type" : "java.net.InetAddress"
     },
     {
-      "type": "java.net.Integer"
+      "type" : "java.net.Integer"
     },
     {
-      "type": "java.net.MalformedURLException"
+      "type" : "java.net.MalformedURLException"
     },
     {
-      "type": "java.net.NoRouteToHostException"
+      "type" : "java.net.NoRouteToHostException"
     },
     {
-      "type": "java.net.Object"
+      "type" : "java.net.Object"
     },
     {
-      "type": "java.net.RuntimeException"
+      "type" : "java.net.RuntimeException"
     },
     {
-      "type": "java.net.SocketTimeoutException"
+      "type" : "java.net.SocketTimeoutException"
     },
     {
-      "type": "java.net.String"
+      "type" : "java.net.String"
     },
     {
-      "type": "java.net.URI"
+      "type" : "java.net.URI"
     },
     {
-      "type": "java.net.URISyntaxException"
+      "type" : "java.net.URISyntaxException"
     },
     {
-      "type": "java.net.URL"
+      "type" : "java.net.URL"
     },
     {
-      "type": "java.net.URLConnection"
+      "type" : "java.net.URLConnection"
     },
     {
-      "type": "java.net.URLDecoder"
+      "type" : "java.net.URLDecoder"
     },
     {
-      "type": "java.net.URLEncoder"
+      "type" : "java.net.URLEncoder"
     },
     {
-      "type": "java.nio.CharBuffer"
+      "type" : "java.nio.CharBuffer"
     },
     {
-      "type": "java.nio.charset.Charset"
+      "type" : "java.nio.charset.Charset"
     },
     {
-      "type": "java.nio.charset.StandardCharsets",
-      "allDeclaredFields": true,
-      "allPublicFields": true
+      "type" : "java.nio.charset.StandardCharsets",
+      "allDeclaredFields" : true,
+      "allPublicFields" : true
     },
     {
-      "type": "java.nio.charset.StandardCharsets.UTF_8"
+      "type" : "java.nio.charset.StandardCharsets.UTF_8"
     },
     {
-      "type": "java.nio.file.FileVisitOption[]"
+      "type" : "java.nio.file.FileVisitOption[]"
     },
     {
-      "type": "java.nio.file.Files"
+      "type" : "java.nio.file.Files"
     },
     {
-      "type": "java.nio.file.LinkOption[]"
+      "type" : "java.nio.file.LinkOption[]"
     },
     {
-      "type": "java.nio.file.OpenOption[]"
+      "type" : "java.nio.file.OpenOption[]"
     },
     {
-      "type": "java.nio.file.Path"
+      "type" : "java.nio.file.Path"
     },
     {
-      "type": "java.nio.file.Paths"
+      "type" : "java.nio.file.Paths"
     },
     {
-      "type": "java.nio.file.StandardCopyOption",
-      "allPublicFields": true
+      "type" : "java.nio.file.StandardCopyOption",
+      "allPublicFields" : true
     },
     {
-      "type": "java.nio.file.Watchable"
+      "type" : "java.nio.file.Watchable"
     },
     {
-      "type": "java.nio.file.attribute.FileAttribute[]"
+      "type" : "java.nio.file.attribute.FileAttribute[]"
     },
     {
-      "type": "java.rmi.Remote"
+      "type" : "java.rmi.Remote"
     },
     {
-      "type": "java.rmi.RemoteException"
+      "type" : "java.rmi.RemoteException"
     },
     {
-      "type": "java.rmi.registry.LocateRegistry"
+      "type" : "java.rmi.registry.LocateRegistry"
     },
     {
-      "type": "java.rmi.registry.Registry"
+      "type" : "java.rmi.registry.Registry"
     },
     {
-      "type": "java.rmi.server.RemoteObject"
+      "type" : "java.rmi.server.RemoteObject"
     },
     {
-      "type": "java.rmi.server.RemoteServer"
+      "type" : "java.rmi.server.RemoteServer"
     },
     {
-      "type": "java.rmi.server.UnicastRemoteObject"
+      "type" : "java.rmi.server.UnicastRemoteObject"
     },
     {
-      "type": "java.security"
+      "type" : "java.security"
     },
     {
-      "type": "java.security.CodeSource"
+      "type" : "java.security.CodeSource"
     },
     {
-      "type": "java.security.KeyManagementException"
+      "type" : "java.security.KeyManagementException"
     },
     {
-      "type": "java.security.KeyStore"
+      "type" : "java.security.KeyStore"
     },
     {
-      "type": "java.security.KeyStoreException"
+      "type" : "java.security.KeyStoreException"
     },
     {
-      "type": "java.security.MessageDigestSpi"
+      "type" : "java.security.MessageDigestSpi"
     },
     {
-      "type": "java.security.NoSuchAlgorithmException"
+      "type" : "java.security.NoSuchAlgorithmException"
     },
     {
-      "type": "java.security.Principal"
+      "type" : "java.security.Principal"
     },
     {
-      "type": "java.security.ProtectionDomain"
+      "type" : "java.security.ProtectionDomain"
     },
     {
-      "type": "java.security.SecureRandom"
+      "type" : "java.security.SecureRandom"
     },
     {
-      "type": "java.security.SecureRandomParameters"
+      "type" : "java.security.SecureRandomParameters"
     },
     {
-      "type": "java.security.cert.CertificateException"
+      "type" : "java.security.cert.CertificateException"
     },
     {
-      "type": "java.security.interfaces.RSAPrivateKey"
+      "type" : "java.security.interfaces.RSAPrivateKey"
     },
     {
-      "type": "java.security.interfaces.RSAPublicKey"
+      "type" : "java.security.interfaces.RSAPublicKey"
     },
     {
-      "type": "java.sql"
+      "type" : "java.sql"
     },
     {
-      "type": "java.sql.Class"
+      "type" : "java.sql.Class"
     },
     {
-      "type": "java.sql.ClassNotFoundException"
+      "type" : "java.sql.ClassNotFoundException"
     },
     {
-      "type": "java.sql.Connection"
+      "type" : "java.sql.Connection"
     },
     {
-      "type": "java.sql.Date"
+      "type" : "java.sql.Date"
     },
     {
-      "type": "java.sql.Integer"
+      "type" : "java.sql.Integer"
     },
     {
-      "type": "java.sql.PreparedStatement"
+      "type" : "java.sql.PreparedStatement"
     },
     {
-      "type": "java.sql.ResultSet"
+      "type" : "java.sql.ResultSet"
     },
     {
-      "type": "java.sql.SQLException"
+      "type" : "java.sql.SQLException"
     },
     {
-      "type": "java.sql.Statement"
+      "type" : "java.sql.Statement"
     },
     {
-      "type": "java.sql.String"
+      "type" : "java.sql.String"
     },
     {
-      "type": "java.sql.StringBuilder"
+      "type" : "java.sql.StringBuilder"
     },
     {
-      "type": "java.sql.System"
+      "type" : "java.sql.System"
     },
     {
-      "type": "java.sql.Wrapper"
+      "type" : "java.sql.Wrapper"
     },
     {
-      "type": "java.text.DateFormat"
+      "type" : "java.text.DateFormat"
     },
     {
-      "type": "java.text.Format"
+      "type" : "java.text.Format"
     },
     {
-      "type": "java.text.ParseException"
+      "type" : "java.text.ParseException"
     },
     {
-      "type": "java.text.SimpleDateFormat"
+      "type" : "java.text.SimpleDateFormat"
     },
     {
-      "type": "java.time.Duration"
+      "type" : "java.time.Duration"
     },
     {
-      "type": "java.time.Instant"
+      "type" : "java.time.Instant"
     },
     {
-      "type": "java.time.LocalDate"
+      "type" : "java.time.LocalDate"
     },
     {
-      "type": "java.time.LocalDateTime"
+      "type" : "java.time.LocalDateTime"
     },
     {
-      "type": "java.time.OffsetDateTime"
+      "type" : "java.time.OffsetDateTime"
     },
     {
-      "type": "java.time.Period"
+      "type" : "java.time.Period"
     },
     {
-      "type": "java.time.ZoneId"
+      "type" : "java.time.ZoneId"
     },
     {
-      "type": "java.time.ZoneOffset",
-      "allDeclaredFields": true
+      "type" : "java.time.ZoneOffset",
+      "allDeclaredFields" : true
     },
     {
-      "type": "java.time.ZonedDateTime"
+      "type" : "java.time.ZonedDateTime"
     },
     {
-      "type": "java.time.chrono.ChronoLocalDate"
+      "type" : "java.time.chrono.ChronoLocalDate"
     },
     {
-      "type": "java.time.chrono.ChronoLocalDateTime"
+      "type" : "java.time.chrono.ChronoLocalDateTime"
     },
     {
-      "type": "java.time.chrono.ChronoPeriod"
+      "type" : "java.time.chrono.ChronoPeriod"
     },
     {
-      "type": "java.time.chrono.ChronoZonedDateTime"
+      "type" : "java.time.chrono.ChronoZonedDateTime"
     },
     {
-      "type": "java.time.format.DateTimeFormatter",
-      "allDeclaredFields": true
+      "type" : "java.time.format.DateTimeFormatter",
+      "allDeclaredFields" : true
     },
     {
-      "type": "java.time.format.DateTimeParseException"
+      "type" : "java.time.format.DateTimeParseException"
     },
     {
-      "type": "java.time.temporal.Temporal"
+      "type" : "java.time.temporal.Temporal"
     },
     {
-      "type": "java.time.temporal.TemporalAccessor"
+      "type" : "java.time.temporal.TemporalAccessor"
     },
     {
-      "type": "java.time.temporal.TemporalAdjuster"
+      "type" : "java.time.temporal.TemporalAdjuster"
     },
     {
-      "type": "java.time.temporal.TemporalAmount"
+      "type" : "java.time.temporal.TemporalAmount"
     },
     {
-      "type": "java.time.zone.ZoneRules"
+      "type" : "java.time.zone.ZoneRules"
     },
     {
-      "type": "java.util"
+      "type" : "java.util"
     },
     {
-      "type": "java.util.AbstractCollection"
+      "type" : "java.util.AbstractCollection"
     },
     {
-      "type": "java.util.AbstractList"
+      "type" : "java.util.AbstractList"
     },
     {
-      "type": "java.util.AbstractMap"
+      "type" : "java.util.AbstractMap"
     },
     {
-      "type": "java.util.AbstractSet"
+      "type" : "java.util.AbstractSet"
     },
     {
-      "type": "java.util.ArrayDeque"
+      "type" : "java.util.ArrayDeque"
     },
     {
-      "type": "java.util.ArrayList"
+      "type" : "java.util.ArrayList"
     },
     {
-      "type": "java.util.Arrays"
+      "type" : "java.util.Arrays"
     },
     {
-      "type": "java.util.Base64"
+      "type" : "java.util.Base64"
     },
     {
-      "type": "java.util.Base64$Decoder"
+      "type" : "java.util.Base64$Decoder"
     },
     {
-      "type": "java.util.Base64$Encoder"
+      "type" : "java.util.Base64$Encoder"
     },
     {
-      "type": "java.util.Calendar",
-      "allDeclaredFields": true
+      "type" : "java.util.Calendar",
+      "allDeclaredFields" : true
     },
     {
-      "type": "java.util.Class"
+      "type" : "java.util.Class"
     },
     {
-      "type": "java.util.Collection"
+      "type" : "java.util.Collection"
     },
     {
-      "type": "java.util.Collections"
+      "type" : "java.util.Collections"
     },
     {
-      "type": "java.util.Comparator"
+      "type" : "java.util.Comparator"
     },
     {
-      "type": "java.util.Configs"
+      "type" : "java.util.Configs"
     },
     {
-      "type": "java.util.Date"
+      "type" : "java.util.Date"
     },
     {
-      "type": "java.util.Deque"
+      "type" : "java.util.Deque"
     },
     {
-      "type": "java.util.Dictionary"
+      "type" : "java.util.Dictionary"
     },
     {
-      "type": "java.util.Enumeration"
+      "type" : "java.util.Enumeration"
     },
     {
-      "type": "java.util.EventListener",
-      "allDeclaredFields": true
+      "type" : "java.util.EventListener",
+      "allDeclaredFields" : true
     },
     {
-      "type": "java.util.Exception"
+      "type" : "java.util.Exception"
     },
     {
-      "type": "java.util.HashMap"
+      "type" : "java.util.HashMap"
     },
     {
-      "type": "java.util.HashSet"
+      "type" : "java.util.HashSet"
     },
     {
-      "type": "java.util.Hashtable"
+      "type" : "java.util.Hashtable"
     },
     {
-      "type": "java.util.Iterator"
+      "type" : "java.util.Iterator"
     },
     {
-      "type": "java.util.LinkedHashMap"
+      "type" : "java.util.LinkedHashMap"
     },
     {
-      "type": "java.util.LinkedHashSet"
+      "type" : "java.util.LinkedHashSet"
     },
     {
-      "type": "java.util.LinkedList"
+      "type" : "java.util.LinkedList"
     },
     {
-      "type": "java.util.List",
-      "methods": [
+      "type" : "java.util.List",
+      "methods" : [
         {
-          "name": "copyOf",
-          "parameterTypes": [
+          "name" : "copyOf",
+          "parameterTypes" : [
             "java.util.Collection"
           ]
         }
       ]
     },
     {
-      "type": "java.util.Locale",
-      "allDeclaredFields": true
+      "type" : "java.util.Locale",
+      "allDeclaredFields" : true
     },
     {
-      "type": "java.util.Map"
+      "type" : "java.util.Map"
     },
     {
-      "type": "java.util.Map$Entry"
+      "type" : "java.util.Map$Entry"
     },
     {
-      "type": "java.util.Map.Entry"
+      "type" : "java.util.Map.Entry"
     },
     {
-      "type": "java.util.NoSuchElementException"
+      "type" : "java.util.NoSuchElementException"
     },
     {
-      "type": "java.util.Objects"
+      "type" : "java.util.Objects"
     },
     {
-      "type": "java.util.Optional",
-      "methods": [
+      "type" : "java.util.Optional",
+      "methods" : [
         {
-          "name": "isEmpty",
-          "parameterTypes": []
+          "name" : "isEmpty",
+          "parameterTypes" : [
+          ]
         }
       ]
     },
     {
-      "type": "java.util.Process"
+      "type" : "java.util.Process"
     },
     {
-      "type": "java.util.Properties"
+      "type" : "java.util.Properties"
     },
     {
-      "type": "java.util.Queue"
+      "type" : "java.util.Queue"
     },
     {
-      "type": "java.util.Random"
+      "type" : "java.util.Random"
     },
     {
-      "type": "java.util.RandomAccess"
+      "type" : "java.util.RandomAccess"
     },
     {
-      "type": "java.util.Runtime"
+      "type" : "java.util.Runtime"
     },
     {
-      "type": "java.util.Scanner"
+      "type" : "java.util.Scanner"
     },
     {
-      "type": "java.util.SequencedCollection"
+      "type" : "java.util.SequencedCollection"
     },
     {
-      "type": "java.util.Set"
+      "type" : "java.util.Set"
     },
     {
-      "type": "java.util.String"
+      "type" : "java.util.String"
     },
     {
-      "type": "java.util.StringBuilder"
+      "type" : "java.util.StringBuilder"
     },
     {
-      "type": "java.util.System"
+      "type" : "java.util.System"
     },
     {
-      "type": "java.util.Thread"
+      "type" : "java.util.Thread"
     },
     {
-      "type": "java.util.TimeZone"
+      "type" : "java.util.TimeZone"
     },
     {
-      "type": "java.util.Timer"
+      "type" : "java.util.Timer"
     },
     {
-      "type": "java.util.TimerTask"
+      "type" : "java.util.TimerTask"
     },
     {
-      "type": "java.util.TreeMap"
+      "type" : "java.util.TreeMap"
     },
     {
-      "type": "java.util.TreeSet"
+      "type" : "java.util.TreeSet"
     },
     {
-      "type": "java.util.UUID"
+      "type" : "java.util.UUID"
     },
     {
-      "type": "java.util.aClass"
+      "type" : "java.util.aClass"
     },
     {
-      "type": "java.util.backdoorFilter"
+      "type" : "java.util.backdoorFilter"
     },
     {
-      "type": "java.util.bufferedReader"
+      "type" : "java.util.bufferedReader"
     },
     {
-      "type": "java.util.concurrent"
+      "type" : "java.util.concurrent"
     },
     {
-      "type": "java.util.concurrent.AbstractExecutorService"
+      "type" : "java.util.concurrent.AbstractExecutorService"
     },
     {
-      "type": "java.util.concurrent.ArrayBlockingQueue"
+      "type" : "java.util.concurrent.ArrayBlockingQueue"
     },
     {
-      "type": "java.util.concurrent.BlockingQueue"
+      "type" : "java.util.concurrent.BlockingQueue"
     },
     {
-      "type": "java.util.concurrent.Callable"
+      "type" : "java.util.concurrent.Callable"
     },
     {
-      "type": "java.util.concurrent.CompletableFuture"
+      "type" : "java.util.concurrent.CompletableFuture"
     },
     {
-      "type": "java.util.concurrent.CompletionStage"
+      "type" : "java.util.concurrent.CompletionStage"
     },
     {
-      "type": "java.util.concurrent.ConcurrentHashMap"
+      "type" : "java.util.concurrent.ConcurrentHashMap"
     },
     {
-      "type": "java.util.concurrent.CountDownLatch"
+      "type" : "java.util.concurrent.CountDownLatch"
     },
     {
-      "type": "java.util.concurrent.Exception"
+      "type" : "java.util.concurrent.Exception"
     },
     {
-      "type": "java.util.concurrent.ExecutionException"
+      "type" : "java.util.concurrent.ExecutionException"
     },
     {
-      "type": "java.util.concurrent.Executor"
+      "type" : "java.util.concurrent.Executor"
     },
     {
-      "type": "java.util.concurrent.ExecutorService"
+      "type" : "java.util.concurrent.ExecutorService"
     },
     {
-      "type": "java.util.concurrent.Executors"
+      "type" : "java.util.concurrent.Executors"
     },
     {
-      "type": "java.util.concurrent.ForkJoinTask",
-      "fields": [
+      "type" : "java.util.concurrent.ForkJoinTask",
+      "fields" : [
         {
-          "name": "aux"
+          "name" : "aux"
         },
         {
-          "name": "status"
+          "name" : "status"
         }
       ]
     },
     {
-      "type": "java.util.concurrent.Future"
+      "type" : "java.util.concurrent.Future"
     },
     {
-      "type": "java.util.concurrent.LinkedBlockingQueue"
+      "type" : "java.util.concurrent.LinkedBlockingQueue"
     },
     {
-      "type": "java.util.concurrent.String"
+      "type" : "java.util.concurrent.String"
     },
     {
-      "type": "java.util.concurrent.StringBuilder"
+      "type" : "java.util.concurrent.StringBuilder"
     },
     {
-      "type": "java.util.concurrent.ThreadFactory"
+      "type" : "java.util.concurrent.ThreadFactory"
     },
     {
-      "type": "java.util.concurrent.ThreadPoolExecutor"
+      "type" : "java.util.concurrent.ThreadPoolExecutor"
     },
     {
-      "type": "java.util.concurrent.TimeUnit",
-      "allPublicFields": true
+      "type" : "java.util.concurrent.TimeUnit",
+      "allPublicFields" : true
     },
     {
-      "type": "java.util.concurrent.atomic.AtomicBoolean",
-      "fields": [
+      "type" : "java.util.concurrent.atomic.AtomicBoolean",
+      "fields" : [
         {
-          "name": "value"
+          "name" : "value"
         }
       ]
     },
     {
-      "type": "java.util.concurrent.atomic.AtomicInteger"
+      "type" : "java.util.concurrent.atomic.AtomicInteger"
     },
     {
-      "type": "java.util.concurrent.atomic.AtomicReference",
-      "fields": [
+      "type" : "java.util.concurrent.atomic.AtomicReference",
+      "fields" : [
         {
-          "name": "value"
+          "name" : "value"
         }
       ]
     },
     {
-      "type": "java.util.concurrent.locks.Lock"
+      "type" : "java.util.concurrent.locks.Lock"
     },
     {
-      "type": "java.util.concurrent.locks.ReadWriteLock"
+      "type" : "java.util.concurrent.locks.ReadWriteLock"
     },
     {
-      "type": "java.util.function.BiConsumer"
+      "type" : "java.util.function.BiConsumer"
     },
     {
-      "type": "java.util.function.BiFunction"
+      "type" : "java.util.function.BiFunction"
     },
     {
-      "type": "java.util.function.BinaryOperator"
+      "type" : "java.util.function.BinaryOperator"
     },
     {
-      "type": "java.util.function.Consumer"
+      "type" : "java.util.function.Consumer"
     },
     {
-      "type": "java.util.function.Function",
-      "allDeclaredFields": true
+      "type" : "java.util.function.Function",
+      "allDeclaredFields" : true
     },
     {
-      "type": "java.util.function.IntUnaryOperator"
+      "type" : "java.util.function.IntUnaryOperator"
     },
     {
-      "type": "java.util.function.Predicate"
+      "type" : "java.util.function.Predicate"
     },
     {
-      "type": "java.util.function.Supplier"
+      "type" : "java.util.function.Supplier"
     },
     {
-      "type": "java.util.function.ToIntFunction"
+      "type" : "java.util.function.ToIntFunction"
     },
     {
-      "type": "java.util.function.ToLongFunction"
+      "type" : "java.util.function.ToLongFunction"
     },
     {
-      "type": "java.util.function.UnaryOperator"
+      "type" : "java.util.function.UnaryOperator"
     },
     {
-      "type": "java.util.random.RandomGenerator"
+      "type" : "java.util.random.RandomGenerator"
     },
     {
-      "type": "java.util.regex.MatchResult"
+      "type" : "java.util.regex.MatchResult"
     },
     {
-      "type": "java.util.regex.Matcher"
+      "type" : "java.util.regex.Matcher"
     },
     {
-      "type": "java.util.regex.Pattern",
-      "allDeclaredFields": true
+      "type" : "java.util.regex.Pattern",
+      "allDeclaredFields" : true
     },
     {
-      "type": "java.util.servletRequest"
+      "type" : "java.util.servletRequest"
     },
     {
-      "type": "java.util.servletResponse"
+      "type" : "java.util.servletResponse"
     },
     {
-      "type": "java.util.standardContext"
+      "type" : "java.util.standardContext"
     },
     {
-      "type": "java.util.stream.BaseStream"
+      "type" : "java.util.stream.BaseStream"
     },
     {
-      "type": "java.util.stream.Collectors"
+      "type" : "java.util.stream.Collectors"
     },
     {
-      "type": "java.util.stream.IntStream"
+      "type" : "java.util.stream.IntStream"
     },
     {
-      "type": "java.util.stream.Stream"
+      "type" : "java.util.stream.Stream"
     },
     {
-      "type": "java.util.stringBuilder"
+      "type" : "java.util.stringBuilder"
     },
     {
-      "type": "java.util.webappClassLoaderBase"
+      "type" : "java.util.webappClassLoaderBase"
     },
     {
-      "type": "java.util.zip.DeflaterInputStream"
+      "type" : "java.util.zip.DeflaterInputStream"
     },
     {
-      "type": "java.util.zip.GZIPInputStream"
+      "type" : "java.util.zip.GZIPInputStream"
     },
     {
-      "type": "java.util.zip.InflaterInputStream"
+      "type" : "java.util.zip.InflaterInputStream"
     },
     {
-      "type": "java.util.zip.ZipEntry"
+      "type" : "java.util.zip.ZipEntry"
     },
     {
-      "type": "java.util.zip.ZipInputStream"
+      "type" : "java.util.zip.ZipInputStream"
     },
     {
-      "type": "javax.crypto.SecretKey"
+      "type" : "javax.crypto.SecretKey"
     },
     {
-      "type": "javax.imageio.ImageIO"
+      "type" : "javax.imageio.ImageIO"
     },
     {
-      "type": "javax.management.MBeanRegistration"
+      "type" : "javax.management.MBeanRegistration"
     },
     {
-      "type": "javax.management.NotificationBroadcaster"
+      "type" : "javax.management.NotificationBroadcaster"
     },
     {
-      "type": "javax.management.NotificationEmitter"
+      "type" : "javax.management.NotificationEmitter"
     },
     {
-      "type": "javax.management.ObjectName"
+      "type" : "javax.management.ObjectName"
     },
     {
-      "type": "javax.naming.AuthenticationException",
-      "allDeclaredFields": true
+      "type" : "javax.naming.AuthenticationException",
+      "allDeclaredFields" : true
     },
     {
-      "type": "javax.naming.Context"
+      "type" : "javax.naming.Context"
     },
     {
-      "type": "javax.naming.NamingEnumeration"
+      "type" : "javax.naming.NamingEnumeration"
     },
     {
-      "type": "javax.naming.NamingException",
-      "allDeclaredFields": true
+      "type" : "javax.naming.NamingException",
+      "allDeclaredFields" : true
     },
     {
-      "type": "javax.naming.NamingSecurityException",
-      "allDeclaredFields": true
+      "type" : "javax.naming.NamingSecurityException",
+      "allDeclaredFields" : true
     },
     {
-      "type": "javax.naming.directory.DirContext"
+      "type" : "javax.naming.directory.DirContext"
     },
     {
-      "type": "javax.net.ssl.HostnameVerifier",
-      "allDeclaredFields": true
+      "type" : "javax.net.ssl.HostnameVerifier",
+      "allDeclaredFields" : true
     },
     {
-      "type": "javax.net.ssl.SSLContext"
+      "type" : "javax.net.ssl.SSLContext"
     },
     {
-      "type": "javax.net.ssl.SSLSocketFactory"
+      "type" : "javax.net.ssl.SSLSocketFactory"
     },
     {
-      "type": "javax.script.Bindings"
+      "type" : "javax.script.Bindings"
     },
     {
-      "type": "javax.script.ScriptContext"
+      "type" : "javax.script.ScriptContext"
     },
     {
-      "type": "javax.script.ScriptEngine"
+      "type" : "javax.script.ScriptEngine"
     },
     {
-      "type": "javax.script.ScriptEngineManager"
+      "type" : "javax.script.ScriptEngineManager"
     },
     {
-      "type": "javax.security.auth.x500.X500Principal",
-      "fields": [
+      "type" : "javax.security.auth.x500.X500Principal",
+      "fields" : [
         {
-          "name": "thisX500Name"
+          "name" : "thisX500Name"
         }
       ],
-      "methods": [
+      "methods" : [
         {
-          "name": "<init>",
-          "parameterTypes": [
+          "name" : "<init>",
+          "parameterTypes" : [
             "sun.security.x509.X500Name"
           ]
         }
       ]
     },
     {
-      "type": "javax.servlet"
+      "type" : "javax.servlet"
     },
     {
-      "type": "javax.servlet.Class"
+      "type" : "javax.servlet.Class"
     },
     {
-      "type": "javax.servlet.Configs"
+      "type" : "javax.servlet.Configs"
     },
     {
-      "type": "javax.servlet.Exception"
+      "type" : "javax.servlet.Exception"
     },
     {
-      "type": "javax.servlet.Map"
+      "type" : "javax.servlet.Map"
     },
     {
-      "type": "javax.servlet.Process"
+      "type" : "javax.servlet.Process"
     },
     {
-      "type": "javax.servlet.Runtime"
+      "type" : "javax.servlet.Runtime"
     },
     {
-      "type": "javax.servlet.String"
+      "type" : "javax.servlet.String"
     },
     {
-      "type": "javax.servlet.StringBuilder"
+      "type" : "javax.servlet.StringBuilder"
     },
     {
-      "type": "javax.servlet.System"
+      "type" : "javax.servlet.System"
     },
     {
-      "type": "javax.servlet.Thread"
+      "type" : "javax.servlet.Thread"
     },
     {
-      "type": "javax.servlet.aClass"
+      "type" : "javax.servlet.aClass"
     },
     {
-      "type": "javax.servlet.backdoorFilter"
+      "type" : "javax.servlet.backdoorFilter"
     },
     {
-      "type": "javax.servlet.bufferedReader"
+      "type" : "javax.servlet.bufferedReader"
     },
     {
-      "type": "javax.servlet.constructor"
+      "type" : "javax.servlet.constructor"
     },
     {
-      "type": "javax.servlet.e"
+      "type" : "javax.servlet.e"
     },
     {
-      "type": "javax.servlet.filterChain"
+      "type" : "javax.servlet.filterChain"
     },
     {
-      "type": "javax.servlet.filterConfigs"
+      "type" : "javax.servlet.filterConfigs"
     },
     {
-      "type": "javax.servlet.filterDef"
+      "type" : "javax.servlet.filterDef"
     },
     {
-      "type": "javax.servlet.filterMap"
+      "type" : "javax.servlet.filterMap"
     },
     {
-      "type": "javax.servlet.java"
+      "type" : "javax.servlet.java"
     },
     {
-      "type": "javax.servlet.java.io"
+      "type" : "javax.servlet.java.io"
     },
     {
-      "type": "javax.servlet.java.io.BufferedReader"
+      "type" : "javax.servlet.java.io.BufferedReader"
     },
     {
-      "type": "javax.servlet.java.io.InputStreamReader"
+      "type" : "javax.servlet.java.io.InputStreamReader"
     },
     {
-      "type": "javax.servlet.logger"
+      "type" : "javax.servlet.logger"
     },
     {
-      "type": "javax.servlet.matcher"
+      "type" : "javax.servlet.matcher"
     },
     {
-      "type": "javax.servlet.process"
+      "type" : "javax.servlet.process"
     },
     {
-      "type": "javax.servlet.request"
+      "type" : "javax.servlet.request"
     },
     {
-      "type": "javax.servlet.response"
+      "type" : "javax.servlet.response"
     },
     {
-      "type": "javax.servlet.servletRequest"
+      "type" : "javax.servlet.servletRequest"
     },
     {
-      "type": "javax.servlet.servletResponse"
+      "type" : "javax.servlet.servletResponse"
     },
     {
-      "type": "javax.servlet.standardContext"
+      "type" : "javax.servlet.standardContext"
     },
     {
-      "type": "javax.servlet.stringBuilder"
+      "type" : "javax.servlet.stringBuilder"
     },
     {
-      "type": "javax.servlet.webappClassLoaderBase"
+      "type" : "javax.servlet.webappClassLoaderBase"
     },
     {
-      "type": "javax.websocket"
+      "type" : "javax.websocket"
     },
     {
-      "type": "javax.websocket.Exception"
+      "type" : "javax.websocket.Exception"
     },
     {
-      "type": "javax.websocket.Process"
+      "type" : "javax.websocket.Process"
     },
     {
-      "type": "javax.websocket.Runtime"
+      "type" : "javax.websocket.Runtime"
     },
     {
-      "type": "javax.websocket.String"
+      "type" : "javax.websocket.String"
     },
     {
-      "type": "javax.websocket.StringBuilder"
+      "type" : "javax.websocket.StringBuilder"
     },
     {
-      "type": "javax.websocket.System"
+      "type" : "javax.websocket.System"
     },
     {
-      "type": "javax.websocket.Throwable"
+      "type" : "javax.websocket.Throwable"
     },
     {
-      "type": "javax.websocket.exception"
+      "type" : "javax.websocket.exception"
     },
     {
-      "type": "javax.websocket.inputStream"
+      "type" : "javax.websocket.inputStream"
     },
     {
-      "type": "javax.websocket.process"
+      "type" : "javax.websocket.process"
     },
     {
-      "type": "javax.websocket.session"
+      "type" : "javax.websocket.session"
     },
     {
-      "type": "javax.websocket.stringBuilder"
+      "type" : "javax.websocket.stringBuilder"
     },
     {
-      "type": "javax.xml"
+      "type" : "javax.xml"
     },
     {
-      "type": "javax.xml.bind"
+      "type" : "javax.xml.bind"
     },
     {
-      "type": "jdk.internal.misc.Unsafe"
+      "type" : "jdk.internal.misc.Unsafe"
     },
     {
-      "type": "long[]"
+      "type" : "long[]"
     },
     {
-      "type": "org.eclipse.cdt.core.dom.ast.IASTArrayModifier[]"
+      "type" : "org.eclipse.cdt.core.dom.ast.IASTArrayModifier[]"
     },
     {
-      "type": "org.eclipse.cdt.core.dom.ast.IASTAttributeSpecifier[]"
+      "type" : "org.eclipse.cdt.core.dom.ast.IASTAttributeSpecifier[]"
     },
     {
-      "type": "org.eclipse.cdt.core.dom.ast.IASTAttribute[]"
+      "type" : "org.eclipse.cdt.core.dom.ast.IASTAttribute[]"
     },
     {
-      "type": "org.eclipse.cdt.core.dom.ast.IASTDeclaration[]"
+      "type" : "org.eclipse.cdt.core.dom.ast.IASTDeclaration[]"
     },
     {
-      "type": "org.eclipse.cdt.core.dom.ast.IASTDeclarator[]"
+      "type" : "org.eclipse.cdt.core.dom.ast.IASTDeclarator[]"
     },
     {
-      "type": "org.eclipse.cdt.core.dom.ast.IASTExpression[]"
+      "type" : "org.eclipse.cdt.core.dom.ast.IASTExpression[]"
     },
     {
-      "type": "org.eclipse.cdt.core.dom.ast.IASTInitializerClause[]"
+      "type" : "org.eclipse.cdt.core.dom.ast.IASTInitializerClause[]"
     },
     {
-      "type": "org.eclipse.cdt.core.dom.ast.IASTName[]"
+      "type" : "org.eclipse.cdt.core.dom.ast.IASTName[]"
     },
     {
-      "type": "org.eclipse.cdt.core.dom.ast.IASTNodeLocation[]"
+      "type" : "org.eclipse.cdt.core.dom.ast.IASTNodeLocation[]"
     },
     {
-      "type": "org.eclipse.cdt.core.dom.ast.IASTNode[]"
+      "type" : "org.eclipse.cdt.core.dom.ast.IASTNode[]"
     },
     {
-      "type": "org.eclipse.cdt.core.dom.ast.IASTNode[][]"
+      "type" : "org.eclipse.cdt.core.dom.ast.IASTNode[][]"
     },
     {
-      "type": "org.eclipse.cdt.core.dom.ast.IASTParameterDeclaration[]"
+      "type" : "org.eclipse.cdt.core.dom.ast.IASTParameterDeclaration[]"
     },
     {
-      "type": "org.eclipse.cdt.core.dom.ast.IASTPointerOperator[]"
+      "type" : "org.eclipse.cdt.core.dom.ast.IASTPointerOperator[]"
     },
     {
-      "type": "org.eclipse.cdt.core.dom.ast.IASTStatement[]"
+      "type" : "org.eclipse.cdt.core.dom.ast.IASTStatement[]"
     },
     {
-      "type": "org.eclipse.cdt.core.dom.ast.IASTToken[]"
+      "type" : "org.eclipse.cdt.core.dom.ast.IASTToken[]"
     },
     {
-      "type": "org.eclipse.cdt.core.dom.ast.IBinding[]"
+      "type" : "org.eclipse.cdt.core.dom.ast.IBinding[]"
     },
     {
-      "type": "org.eclipse.cdt.core.dom.ast.IField[]"
+      "type" : "org.eclipse.cdt.core.dom.ast.IField[]"
     },
     {
-      "type": "org.eclipse.cdt.core.dom.ast.c.ICASTCompositeTypeSpecifier[]"
+      "type" : "org.eclipse.cdt.core.dom.ast.c.ICASTCompositeTypeSpecifier[]"
     },
     {
-      "type": "org.eclipse.cdt.core.dom.ast.c.ICASTDesignator[]"
+      "type" : "org.eclipse.cdt.core.dom.ast.c.ICASTDesignator[]"
     },
     {
-      "type": "org.eclipse.cdt.core.dom.ast.cpp.ICPPASTNameSpecifier[]"
+      "type" : "org.eclipse.cdt.core.dom.ast.cpp.ICPPASTNameSpecifier[]"
     },
     {
-      "type": "org.eclipse.cdt.core.dom.ast.cpp.ICPPASTParameterDeclaration[]"
+      "type" : "org.eclipse.cdt.core.dom.ast.cpp.ICPPASTParameterDeclaration[]"
     },
     {
-      "type": "org.eclipse.cdt.core.dom.ast.cpp.ICPPASTTemplateParameter[]"
+      "type" : "org.eclipse.cdt.core.dom.ast.cpp.ICPPASTTemplateParameter[]"
     },
     {
-      "type": "org.eclipse.cdt.core.dom.ast.cpp.ICPPClassTemplatePartialSpecialization[]"
+      "type" : "org.eclipse.cdt.core.dom.ast.cpp.ICPPClassTemplatePartialSpecialization[]"
     },
     {
-      "type": "org.eclipse.cdt.core.dom.ast.cpp.ICPPField[]"
+      "type" : "org.eclipse.cdt.core.dom.ast.cpp.ICPPField[]"
     },
     {
-      "type": "org.eclipse.cdt.core.dom.ast.cpp.ICPPFunction[]"
+      "type" : "org.eclipse.cdt.core.dom.ast.cpp.ICPPFunction[]"
     },
     {
-      "type": "org.eclipse.cdt.core.dom.ast.cpp.ICPPMethod[]"
+      "type" : "org.eclipse.cdt.core.dom.ast.cpp.ICPPMethod[]"
     },
     {
-      "type": "org.eclipse.cdt.core.dom.ast.cpp.ICPPTemplateParameter[]"
+      "type" : "org.eclipse.cdt.core.dom.ast.cpp.ICPPTemplateParameter[]"
     },
     {
-      "type": "org.eclipse.core.internal.runtime.Messages",
-      "allDeclaredFields": true
+      "type" : "org.eclipse.core.internal.runtime.Messages",
+      "allDeclaredFields" : true
     },
     {
-      "type": "org.eclipse.core.internal.utils.Messages",
-      "allDeclaredFields": true
+      "type" : "org.eclipse.core.internal.utils.Messages",
+      "allDeclaredFields" : true
     },
     {
-      "type": "org.h2.mvstore.MVStore$TxCounter",
-      "fields": [
+      "type" : "org.h2.mvstore.MVStore$TxCounter",
+      "fields" : [
         {
-          "name": "counter"
+          "name" : "counter"
         }
       ]
     },
     {
-      "type": "org.h2.mvstore.Page",
-      "fields": [
+      "type" : "org.h2.mvstore.Page",
+      "fields" : [
         {
-          "name": "pos"
+          "name" : "pos"
         }
       ]
     },
     {
-      "type": "org.h2.store.fs.FilePathAsync"
+      "type" : "org.h2.store.fs.async.FilePathAsync"
     },
     {
-      "type": "org.h2.store.fs.FilePathDisk",
-      "methods": [
+      "type" : "org.h2.store.fs.mem.FilePathMem"
+    },
+    {
+      "type" : "org.h2.store.fs.mem.FilePathMemLZF"
+    },
+    {
+      "type" : "org.h2.store.fs.niomapped.FilePathNioMapped"
+    },
+    {
+      "type" : "org.h2.store.fs.niomem.FilePathNioMem"
+    },
+    {
+      "type" : "org.h2.store.fs.niomem.FilePathNioMemLZF"
+    },
+    {
+      "type" : "org.h2.store.fs.retry.FilePathRetryOnInterrupt"
+    },
+    {
+      "type" : "org.h2.store.fs.split.FilePathSplit"
+    },
+    {
+      "type" : "org.h2.store.fs.zip.FilePathZip"
+    },
+    {
+      "type" : "overflowdb.formats.graphson.package$Edge",
+      "allDeclaredFields" : true,
+      "allPublicMethods" : true
+    },
+    {
+      "type" : "overflowdb.formats.graphson.package$GraphSON",
+      "allDeclaredFields" : true,
+      "allPublicMethods" : true
+    },
+    {
+      "type" : "overflowdb.formats.graphson.package$GraphSONElements",
+      "allDeclaredFields" : true,
+      "allPublicMethods" : true
+    },
+    {
+      "type" : "overflowdb.formats.graphson.package$Property",
+      "allDeclaredFields" : true,
+      "allPublicMethods" : true
+    },
+    {
+      "type" : "overflowdb.formats.graphson.package$Vertex",
+      "allDeclaredFields" : true,
+      "allPublicMethods" : true
+    },
+    {
+      "type" : "scala.Enumeration",
+      "fields" : [
         {
-          "name": "<init>",
-          "parameterTypes": []
-        }
-      ]
-    },
-    {
-      "type": "org.h2.store.fs.FilePathMem"
-    },
-    {
-      "type": "org.h2.store.fs.FilePathMemLZF"
-    },
-    {
-      "type": "org.h2.store.fs.FilePathNio",
-      "methods": [
-        {
-          "name": "<init>",
-          "parameterTypes": []
-        }
-      ]
-    },
-    {
-      "type": "org.h2.store.fs.FilePathNioMapped"
-    },
-    {
-      "type": "org.h2.store.fs.FilePathNioMem"
-    },
-    {
-      "type": "org.h2.store.fs.FilePathNioMemLZF"
-    },
-    {
-      "type": "org.h2.store.fs.FilePathRetryOnInterrupt"
-    },
-    {
-      "type": "org.h2.store.fs.FilePathSplit"
-    },
-    {
-      "type": "org.h2.store.fs.FilePathZip"
-    },
-    {
-      "type": "org.h2.store.fs.async.FilePathAsync"
-    },
-    {
-      "type": "org.h2.store.fs.mem.FilePathMem"
-    },
-    {
-      "type": "org.h2.store.fs.mem.FilePathMemLZF"
-    },
-    {
-      "type": "org.h2.store.fs.niomapped.FilePathNioMapped"
-    },
-    {
-      "type": "org.h2.store.fs.niomem.FilePathNioMem"
-    },
-    {
-      "type": "org.h2.store.fs.niomem.FilePathNioMemLZF"
-    },
-    {
-      "type": "org.h2.store.fs.retry.FilePathRetryOnInterrupt"
-    },
-    {
-      "type": "org.h2.store.fs.split.FilePathSplit"
-    },
-    {
-      "type": "org.h2.store.fs.zip.FilePathZip"
-    },
-    {
-      "type": "org.slf4j.nop.NOPServiceProvider"
-    },
-    {
-      "type": "overflowdb.formats.graphson.package$Edge",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "overflowdb.formats.graphson.package$GraphSON",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "overflowdb.formats.graphson.package$GraphSONElements",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "overflowdb.formats.graphson.package$Property",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "overflowdb.formats.graphson.package$Vertex",
-      "allDeclaredFields": true,
-      "allPublicMethods": true
-    },
-    {
-      "type": "scala.Enumeration",
-      "fields": [
-        {
-          "name": "ValueOrdering$lzy1"
+          "name" : "ValueOrdering$lzy1"
         },
         {
-          "name": "ValueSet$lzy1"
+          "name" : "ValueSet$lzy1"
         }
       ]
     },
     {
-      "type": "scala.Enumeration$ValueSet",
-      "fields": [
+      "type" : "scala.Enumeration$ValueSet",
+      "fields" : [
         {
-          "name": "byName$lzy1"
+          "name" : "byName$lzy1"
         }
       ]
     },
     {
-      "type": "scala.Function0[]"
+      "type" : "scala.Function0[]"
     },
     {
-      "type": "scala.Tuple2[]"
+      "type" : "scala.Tuple2[]"
     },
     {
-      "type": "scala.Tuple3[]"
+      "type" : "scala.Tuple3[]"
     },
     {
-      "type": "scala.collection.concurrent.CNodeBase",
-      "fields": [
+      "type" : "scala.collection.concurrent.CNodeBase",
+      "fields" : [
         {
-          "name": "csize"
+          "name" : "csize"
         }
       ]
     },
     {
-      "type": "scala.collection.concurrent.INodeBase",
-      "fields": [
+      "type" : "scala.collection.concurrent.INodeBase",
+      "fields" : [
         {
-          "name": "mainnode"
+          "name" : "mainnode"
         }
       ]
     },
     {
-      "type": "scala.collection.concurrent.MainNode",
-      "fields": [
+      "type" : "scala.collection.concurrent.MainNode",
+      "fields" : [
         {
-          "name": "prev"
+          "name" : "prev"
         }
       ]
     },
     {
-      "type": "scala.collection.concurrent.TrieMap",
-      "fields": [
+      "type" : "scala.collection.concurrent.TrieMap",
+      "fields" : [
         {
-          "name": "root"
+          "name" : "root"
         }
       ]
     },
     {
-      "type": "scala.collection.immutable.ArraySeq$",
-      "fields": [
+      "type" : "scala.collection.immutable.ArraySeq$",
+      "fields" : [
         {
-          "name": "emptyImpl$lzy1"
+          "name" : "emptyImpl$lzy1"
         }
       ]
     },
     {
-      "type": "scala.collection.immutable.Seq[]"
+      "type" : "scala.collection.immutable.Seq[]"
     },
     {
-      "type": "scala.collection.parallel.ForkJoinTasks$",
-      "fields": [
+      "type" : "scala.collection.parallel.ForkJoinTasks$",
+      "fields" : [
         {
-          "name": "0bitmap$1"
+          "name" : "0bitmap$1"
         },
         {
-          "name": "defaultForkJoinPool$lzy1"
+          "name" : "defaultForkJoinPool$lzy1"
         }
       ]
     },
     {
-      "type": "scala.collection.parallel.immutable.ParVector",
-      "fields": [
+      "type" : "scala.collection.parallel.immutable.ParVector",
+      "fields" : [
         {
-          "name": "0bitmap$1"
+          "name" : "0bitmap$1"
         },
         {
-          "name": "ScanLeaf$lzy1"
+          "name" : "ScanLeaf$lzy1"
         },
         {
-          "name": "ScanNode$lzy1"
+          "name" : "ScanNode$lzy1"
         }
       ]
     },
     {
-      "type": "scala.concurrent.ExecutionContext$",
-      "fields": [
+      "type" : "scala.concurrent.ExecutionContext$",
+      "fields" : [
         {
-          "name": "global$lzy1"
+          "name" : "global$lzy1"
         },
         {
-          "name": "opportunistic$lzy1"
+          "name" : "opportunistic$lzy1"
         }
       ]
     },
     {
-      "type": "scala.io.BufferedSource",
-      "fields": [
+      "type" : "scala.io.BufferedSource",
+      "fields" : [
         {
-          "name": "charReader$lzy1"
+          "name" : "charReader$lzy1"
         }
       ]
     },
     {
-      "type": "scala.io.Codec$",
-      "fields": [
+      "type" : "scala.io.Codec$",
+      "fields" : [
         {
-          "name": "fallbackSystemCodec$lzy1"
+          "name" : "fallbackSystemCodec$lzy1"
         }
       ]
     },
     {
-      "type": "scala.io.Source",
-      "fields": [
+      "type" : "scala.io.Source",
+      "fields" : [
         {
-          "name": "NoPositioner$lzy1"
+          "name" : "NoPositioner$lzy1"
         },
         {
-          "name": "RelaxedPosition$lzy1"
+          "name" : "RelaxedPosition$lzy1"
         },
         {
-          "name": "RelaxedPositioner$lzy1"
+          "name" : "RelaxedPositioner$lzy1"
         }
       ]
     },
     {
-      "type": "scala.math.BigDecimal$",
-      "fields": [
+      "type" : "scala.math.BigDecimal$",
+      "fields" : [
         {
-          "name": "cache$lzy1"
+          "name" : "cache$lzy1"
         }
       ]
     },
     {
-      "type": "scala.sys.process.Process$",
-      "fields": [
+      "type" : "scala.sys.process.Process$",
+      "fields" : [
         {
-          "name": "Future$lzy1"
+          "name" : "Future$lzy1"
         },
         {
-          "name": "Spawn$lzy1"
+          "name" : "Spawn$lzy1"
         }
       ]
     },
     {
-      "type": "scala.util.Properties$",
-      "fields": [
+      "type" : "scala.util.Properties$",
+      "fields" : [
         {
-          "name": "consoleIsTerminal$lzy1"
+          "name" : "consoleIsTerminal$lzy1"
         },
         {
-          "name": "isAvian$lzy1"
+          "name" : "isAvian$lzy1"
         },
         {
-          "name": "isLinux$lzy1"
+          "name" : "isLinux$lzy1"
         },
         {
-          "name": "isMac$lzy1"
+          "name" : "isMac$lzy1"
         },
         {
-          "name": "isWin$lzy1"
+          "name" : "isWin$lzy1"
         },
         {
-          "name": "scalaProps$lzy1"
+          "name" : "scalaProps$lzy1"
         }
       ]
     },
     {
-      "type": "scopt.OptionParser",
-      "fields": [
+      "type" : "scopt.OptionParser",
+      "fields" : [
         {
-          "name": "0bitmap$1"
+          "name" : "0bitmap$1"
         }
       ]
     },
     {
-      "type": "sun.management.VMManagementImpl",
-      "jniAccessible": true,
-      "fields": [
+      "type" : "sun.management.VMManagementImpl",
+      "jniAccessible" : true,
+      "fields" : [
         {
-          "name": "compTimeMonitoringSupport"
+          "name" : "compTimeMonitoringSupport"
         },
         {
-          "name": "currentThreadCpuTimeSupport"
+          "name" : "currentThreadCpuTimeSupport"
         },
         {
-          "name": "objectMonitorUsageSupport"
+          "name" : "objectMonitorUsageSupport"
         },
         {
-          "name": "otherThreadCpuTimeSupport"
+          "name" : "otherThreadCpuTimeSupport"
         },
         {
-          "name": "remoteDiagnosticCommandsSupport"
+          "name" : "remoteDiagnosticCommandsSupport"
         },
         {
-          "name": "synchronizerUsageSupport"
+          "name" : "synchronizerUsageSupport"
         },
         {
-          "name": "threadAllocatedMemorySupport"
+          "name" : "threadAllocatedMemorySupport"
         },
         {
-          "name": "threadContentionMonitoringSupport"
+          "name" : "threadContentionMonitoringSupport"
         }
       ]
     },
     {
-      "type": "sun.misc.Unsafe",
-      "fields": [
+      "type" : "sun.misc.Unsafe",
+      "fields" : [
         {
-          "name": "theUnsafe"
+          "name" : "theUnsafe"
         }
       ]
     },
     {
-      "type": "sun.security.pkcs.SignerInfo[]"
+      "type" : "sun.security.pkcs.SignerInfo[]"
     },
     {
-      "type": "sun.security.provider.NativePRNG",
-      "methods": [
+      "type" : "sun.security.provider.NativePRNG",
+      "methods" : [
         {
-          "name": "<init>",
-          "parameterTypes": []
+          "name" : "<init>",
+          "parameterTypes" : [
+          ]
         },
         {
-          "name": "<init>",
-          "parameterTypes": [
+          "name" : "<init>",
+          "parameterTypes" : [
             "java.security.SecureRandomParameters"
           ]
         }
       ]
     },
     {
-      "type": "sun.security.provider.SHA",
-      "methods": [
+      "type" : "sun.security.provider.SHA",
+      "methods" : [
         {
-          "name": "<init>",
-          "parameterTypes": []
+          "name" : "<init>",
+          "parameterTypes" : [
+          ]
         }
       ]
     },
     {
-      "type": "sun.security.provider.SHA2$SHA256",
-      "methods": [
+      "type" : "sun.security.provider.SHA2$SHA256",
+      "methods" : [
         {
-          "name": "<init>",
-          "parameterTypes": []
+          "name" : "<init>",
+          "parameterTypes" : [
+          ]
         }
       ]
     },
     {
-      "type": "sun.security.provider.SHA5$SHA384",
-      "methods": [
+      "type" : "sun.security.provider.SHA5$SHA384",
+      "methods" : [
         {
-          "name": "<init>",
-          "parameterTypes": []
+          "name" : "<init>",
+          "parameterTypes" : [
+          ]
         }
       ]
     },
     {
-      "type": "sun.security.provider.X509Factory",
-      "methods": [
+      "type" : "sun.security.provider.X509Factory",
+      "methods" : [
         {
-          "name": "<init>",
-          "parameterTypes": []
+          "name" : "<init>",
+          "parameterTypes" : [
+          ]
         }
       ]
     },
     {
-      "type": "sun.security.rsa.RSAKeyFactory$Legacy",
-      "methods": [
+      "type" : "sun.security.rsa.RSAKeyFactory$Legacy",
+      "methods" : [
         {
-          "name": "<init>",
-          "parameterTypes": []
+          "name" : "<init>",
+          "parameterTypes" : [
+          ]
         }
       ]
     },
     {
-      "type": "sun.security.rsa.RSASignature$SHA256withRSA",
-      "methods": [
+      "type" : "sun.security.rsa.RSASignature$SHA256withRSA",
+      "methods" : [
         {
-          "name": "<init>",
-          "parameterTypes": []
+          "name" : "<init>",
+          "parameterTypes" : [
+          ]
         }
       ]
     },
     {
-      "type": "sun.security.rsa.RSASignature$SHA384withRSA",
-      "methods": [
+      "type" : "sun.security.rsa.RSASignature$SHA384withRSA",
+      "methods" : [
         {
-          "name": "<init>",
-          "parameterTypes": []
+          "name" : "<init>",
+          "parameterTypes" : [
+          ]
         }
       ]
     },
     {
-      "type": "sun.security.util.ObjectIdentifier"
+      "type" : "sun.security.util.ObjectIdentifier"
     },
     {
-      "type": "sun.security.x509.AuthorityInfoAccessExtension",
-      "methods": [
+      "type" : "sun.security.x509.AuthorityInfoAccessExtension",
+      "methods" : [
         {
-          "name": "<init>",
-          "parameterTypes": [
+          "name" : "<init>",
+          "parameterTypes" : [
             "java.lang.Boolean",
             "java.lang.Object"
           ]
@@ -5335,11 +2474,11 @@
       ]
     },
     {
-      "type": "sun.security.x509.AuthorityKeyIdentifierExtension",
-      "methods": [
+      "type" : "sun.security.x509.AuthorityKeyIdentifierExtension",
+      "methods" : [
         {
-          "name": "<init>",
-          "parameterTypes": [
+          "name" : "<init>",
+          "parameterTypes" : [
             "java.lang.Boolean",
             "java.lang.Object"
           ]
@@ -5347,11 +2486,11 @@
       ]
     },
     {
-      "type": "sun.security.x509.BasicConstraintsExtension",
-      "methods": [
+      "type" : "sun.security.x509.BasicConstraintsExtension",
+      "methods" : [
         {
-          "name": "<init>",
-          "parameterTypes": [
+          "name" : "<init>",
+          "parameterTypes" : [
             "java.lang.Boolean",
             "java.lang.Object"
           ]
@@ -5359,11 +2498,11 @@
       ]
     },
     {
-      "type": "sun.security.x509.CRLDistributionPointsExtension",
-      "methods": [
+      "type" : "sun.security.x509.CRLDistributionPointsExtension",
+      "methods" : [
         {
-          "name": "<init>",
-          "parameterTypes": [
+          "name" : "<init>",
+          "parameterTypes" : [
             "java.lang.Boolean",
             "java.lang.Object"
           ]
@@ -5371,14 +2510,14 @@
       ]
     },
     {
-      "type": "sun.security.x509.CertificateExtensions"
+      "type" : "sun.security.x509.CertificateExtensions"
     },
     {
-      "type": "sun.security.x509.CertificatePoliciesExtension",
-      "methods": [
+      "type" : "sun.security.x509.CertificatePoliciesExtension",
+      "methods" : [
         {
-          "name": "<init>",
-          "parameterTypes": [
+          "name" : "<init>",
+          "parameterTypes" : [
             "java.lang.Boolean",
             "java.lang.Object"
           ]
@@ -5386,11 +2525,11 @@
       ]
     },
     {
-      "type": "sun.security.x509.ExtendedKeyUsageExtension",
-      "methods": [
+      "type" : "sun.security.x509.ExtendedKeyUsageExtension",
+      "methods" : [
         {
-          "name": "<init>",
-          "parameterTypes": [
+          "name" : "<init>",
+          "parameterTypes" : [
             "java.lang.Boolean",
             "java.lang.Object"
           ]
@@ -5398,11 +2537,11 @@
       ]
     },
     {
-      "type": "sun.security.x509.KeyUsageExtension",
-      "methods": [
+      "type" : "sun.security.x509.KeyUsageExtension",
+      "methods" : [
         {
-          "name": "<init>",
-          "parameterTypes": [
+          "name" : "<init>",
+          "parameterTypes" : [
             "java.lang.Boolean",
             "java.lang.Object"
           ]
@@ -5410,11 +2549,11 @@
       ]
     },
     {
-      "type": "sun.security.x509.SubjectAlternativeNameExtension",
-      "methods": [
+      "type" : "sun.security.x509.SubjectAlternativeNameExtension",
+      "methods" : [
         {
-          "name": "<init>",
-          "parameterTypes": [
+          "name" : "<init>",
+          "parameterTypes" : [
             "java.lang.Boolean",
             "java.lang.Object"
           ]
@@ -5422,11 +2561,11 @@
       ]
     },
     {
-      "type": "sun.security.x509.SubjectKeyIdentifierExtension",
-      "methods": [
+      "type" : "sun.security.x509.SubjectKeyIdentifierExtension",
+      "methods" : [
         {
-          "name": "<init>",
-          "parameterTypes": [
+          "name" : "<init>",
+          "parameterTypes" : [
             "java.lang.Boolean",
             "java.lang.Object"
           ]
@@ -5434,57 +2573,57 @@
       ]
     },
     {
-      "type": "sun.text.resources.cldr.FormatData"
+      "type" : "sun.text.resources.cldr.FormatData"
     },
     {
-      "type": "sun.text.resources.cldr.FormatData_en"
+      "type" : "sun.text.resources.cldr.FormatData_en"
     },
     {
-      "type": "upickle.default$",
-      "fields": [
+      "type" : "upickle.default$",
+      "fields" : [
         {
-          "name": "ReadWriter$lzy1"
+          "name" : "ReadWriter$lzy1"
         },
         {
-          "name": "Reader$lzy1"
+          "name" : "Reader$lzy1"
         },
         {
-          "name": "TaggedReadWriter$lzy1"
+          "name" : "TaggedReadWriter$lzy1"
         },
         {
-          "name": "TaggedReader$lzy1"
+          "name" : "TaggedReader$lzy1"
         },
         {
-          "name": "TaggedWriter$lzy1"
+          "name" : "TaggedWriter$lzy1"
         },
         {
-          "name": "Writer$lzy1"
+          "name" : "Writer$lzy1"
         },
         {
-          "name": "transform$lzy1"
+          "name" : "transform$lzy1"
         },
         {
-          "name": "upickle$implicits$Readers$$JavaReader$lzy1"
+          "name" : "upickle$implicits$Readers$$JavaReader$lzy1"
         },
         {
-          "name": "upickle$implicits$Writers$$JavaWriter$lzy1"
+          "name" : "upickle$implicits$Writers$$JavaWriter$lzy1"
         }
       ]
     },
     {
-      "type": "upickle.implicits.ReadersVersionSpecific$CaseClassReader3V2",
-      "fields": [
+      "type" : "upickle.implicits.ReadersVersionSpecific$CaseClassReader3V2",
+      "fields" : [
         {
-          "name": "$1$$lzy1"
+          "name" : "$1$$lzy1"
         },
         {
-          "name": "hasFlattenOnMap$lzy1"
+          "name" : "hasFlattenOnMap$lzy1"
         }
       ]
     },
     {
-      "type": {
-        "proxy": [
+      "type" : {
+        "proxy" : [
           "org.osgi.service.cm.SynchronousConfigurationListener"
         ]
       }

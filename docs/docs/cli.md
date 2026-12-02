@@ -818,7 +818,7 @@ spelling of the equivalent key.
 | Flag                       | Type   | Description                                                                         |
 | :------------------------- | :----- | :---------------------------------------------------------------------------------- |
 | `--exclude <csv>`          | csv    | Files/folders to exclude (relative to input or absolute).                           |
-| `--exclude-regex <re>`     | string | Regex of file paths to exclude.                                                     |
+| `--exclude-regex <re>`     | string | Regex of file paths to exclude. The pattern must match the whole path relative to the input, which uses the platform's separator (`\` on Windows), so `File\.java` matches only a top-level file and `.*File\.java` also matches one in a nested directory. |
 | `--no-ast-cache`           | flag   | Disable the on-disk AST cache for this run.                                         |
 | `--cache-dir <dir>`        | string | Directory for the AST cache (default: `<input>/.chen`).                             |
 | `--schema-check`           | flag   | Enable early schema validation during AST creation.                                 |

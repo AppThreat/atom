@@ -6,7 +6,8 @@
 # Scala 3 one when scalac is on PATH), then checks, for each language, that atom exits 0 and writes
 # a usages slice that resolves JDK calls. It also checks JDK discovery through PATH alone and the
 # no-JDK fallback, and that the Python, Java (Lombok), JavaScript and TypeScript source
-# frontends keep files whose AST classes they look up by name.
+# frontends keep files whose AST classes they look up by name, and that every graph export format
+# writes its output.
 #
 # usage: bash ci/native-smoke.sh <atom binary>
 #   JAVA_HOME  the JDK for javac and for atom to read (required)
@@ -189,6 +190,78 @@ else
   cat "$WORK/out/parse-report/parse.json" 2>/dev/null | head -5 || true
   failures=$((failures + 1))
 fi
+
+# JavaParser reflection metadata and fatal-error propagation (atom#436): compact record
+# constructors, module-info.java directives, annotated receiver parameters, record patterns,
+# intersection casts, and deeply nested expressions must not hang or crash the native binary.
+mkdir -p "$WORK/jp436/src/demo"
+cat > "$WORK/jp436/src/module-info.java" <<'EOF'
+module demo.mod {
+    requires java.base;
+    exports demo;
+}
+EOF
+cat > "$WORK/jp436/src/demo/CompactRec.java" <<'EOF'
+package demo;
+
+import java.io.Serializable;
+import java.security.MessageDigest;
+
+public record CompactRec(int a, long b) {
+    public CompactRec {
+        if (a < 0) {
+            throw new IllegalArgumentException("negative");
+        }
+    }
+
+    public byte[] digest(@Deprecated CompactRec this, Object o, String input) throws Exception {
+        Runnable r = (Runnable & Serializable) () -> {};
+        r.run();
+        if (o instanceof CompactRec(int x, long y)) {
+            return MessageDigest.getInstance("SHA-256").digest((input + x + y).getBytes());
+        }
+        return MessageDigest.getInstance("SHA-256").digest(input.getBytes());
+    }
+}
+EOF
+# 25,000 nested parentheses overflow JavaParser's stack: the file is reported, the run goes on
+awk 'BEGIN { d = 25000; printf "package demo;\npublic class Deep { int x = "
+  for (i = 0; i < d; i++) printf "("; printf "1"; for (i = 0; i < d; i++) printf ")"
+  printf "; }\n" }' > "$WORK/jp436/src/demo/Deep.java"
+mkdir -p "$WORK/out/jp436"
+jp_rc=0
+"$ATOM_BIN" reachables --include-crypto -l java \
+  --parse-report "$WORK/out/jp436/parse.json" \
+  -o "$WORK/out/jp436/app.atom" -s "$WORK/out/jp436/reachables.json" \
+  "$WORK/jp436" > "$WORK/out/jp436/log.txt" 2>&1 || jp_rc=$?
+if [ "$jp_rc" -eq 0 ] && [ -s "$WORK/out/jp436/reachables.json" ] &&
+  grep -qF '"flows":[{"' "$WORK/out/jp436/reachables.json" &&
+  grep -q '"file":"src/demo/Deep.java"' "$WORK/out/jp436/parse.json" &&
+  ! grep -q '"file":"src/demo/CompactRec.java"' "$WORK/out/jp436/parse.json"; then
+  echo "ok   java-436-ast-nodes-and-deep-expr"
+else
+  echo "FAIL java-436-ast-nodes-and-deep-expr: exit $jp_rc"
+  grep -v '^WARNING' "$WORK/out/jp436/log.txt" | head -20
+  cat "$WORK/out/jp436/parse.json" 2>/dev/null | head -5 || true
+  failures=$((failures + 1))
+fi
+
+# The graph exporters name their format through overflowdb's Enumeration values, which Scala reads
+# by reflection when a value has no name of its own, and write the GraphSON documents through case
+# classes that circe reaches by name. Every format has to write at least one file.
+mkdir -p "$WORK/out/export"
+for fmt in dot graphml gexf graphson neo4jcsv gnn; do
+  export_rc=0
+  "$ATOM_BIN" export -l java --format "$fmt" --out "$WORK/out/export/$fmt" "$WORK/src" \
+    > "$WORK/out/export/$fmt.log" 2>&1 || export_rc=$?
+  if [ "$export_rc" -eq 0 ] && [ -n "$(find "$WORK/out/export/$fmt" -type f 2> /dev/null | head -1)" ]; then
+    echo "ok   export-$fmt"
+  else
+    echo "FAIL export-$fmt: exit $export_rc"
+    grep -v '^WARNING' "$WORK/out/export/$fmt.log" | head -20
+    failures=$((failures + 1))
+  fi
+done
 
 # Each astgen node type becomes its Babel object by name: a type alias, a namespace, a dotted
 # type reference and a non-null assertion before a member access each lost this file before.
