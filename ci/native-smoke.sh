@@ -223,13 +223,10 @@ public record CompactRec(int a, long b) {
     }
 }
 EOF
-python3 - "$WORK/jp436/src/demo/Deep.java" <<'EOF' 2>/dev/null || \
-  awk 'BEGIN{printf "package demo;\npublic class Deep { int x = "; for(i=0;i<25000;i++) printf "("; printf "1"; for(i=0;i<25000;i++) printf ")"; printf "; }\n"}' > "$WORK/jp436/src/demo/Deep.java"
-import sys
-d = 25000
-with open(sys.argv[1], "w") as f:
-    f.write("package demo;\npublic class Deep { int x = " + "(" * d + "1" + ")" * d + "; }\n")
-EOF
+# 25,000 nested parentheses overflow JavaParser's stack: the file is reported, the run goes on
+awk 'BEGIN { d = 25000; printf "package demo;\npublic class Deep { int x = "
+  for (i = 0; i < d; i++) printf "("; printf "1"; for (i = 0; i < d; i++) printf ")"
+  printf "; }\n" }' > "$WORK/jp436/src/demo/Deep.java"
 mkdir -p "$WORK/out/jp436"
 jp_rc=0
 "$ATOM_BIN" reachables --include-crypto -l java \
