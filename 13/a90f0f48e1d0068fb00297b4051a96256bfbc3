@@ -1,0 +1,19 @@
+ci/Dockerfile
+  s_fb5ff8f82cb445::t_c51f81003928c7 116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "13a90f0f48e1d0068fb00297b4051a96256bfbc3",
+  "prompts": {},
+  "sessions": {
+    "s_fb5ff8f82cb445": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_d2c2af69-5672-4426-84ff-5d947e19ced4",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
