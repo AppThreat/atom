@@ -1,6 +1,6 @@
 {
   "name": "@appthreat/atom",
-  "version": "4.0.5",
+  "version": "4.0.6",
   "description": "Create atom (\u269b) representation for your application, packages and libraries",
   "exports": "./index.js",
   "type": "module",
