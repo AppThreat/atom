@@ -1,0 +1,31 @@
+ci/Dockerfile-alpine-ruby3
+  s_aa3993ea51ff96::t_7c82f585e8f858 20
+ci/Dockerfile
+  s_aa3993ea51ff96::t_7c82f585e8f858 116
+ci/Dockerfile-sle
+  s_aa3993ea51ff96::t_7c82f585e8f858 93
+ci/Dockerfile-ruby3
+  s_aa3993ea51ff96::t_7c82f585e8f858 55
+build.sbt
+  s_aa3993ea51ff96::t_8dfd3b9a110cad 3,6
+ci/Dockerfile-ruby
+  s_aa3993ea51ff96::t_7c82f585e8f858 55
+ci/Dockerfile-alpine-ruby
+  s_aa3993ea51ff96::t_7c82f585e8f858 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5b5365b1e63273b02570a151dd4555ee515cd236",
+  "prompts": {},
+  "sessions": {
+    "s_aa3993ea51ff96": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_cd334150-4a8c-4090-aa7e-68db985ce59f",
+        "model": "GLM-5.3"
+      },
+      "human_author": null
+    }
+  }
+}
