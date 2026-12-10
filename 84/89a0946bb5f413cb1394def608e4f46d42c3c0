@@ -1,0 +1,24 @@
+wrapper/nodejs/packages/atom/package.json
+  s_aa3993ea51ff96::t_561f3efa7e82e0 4
+  s_aa3993ea51ff96::t_630ea5300c3720 3,40-48
+wrapper/nodejs/packages/atom/README.md
+  s_aa3993ea51ff96::t_561f3efa7e82e0 3,5,136
+wrapper/nodejs/package-lock.json
+  s_aa3993ea51ff96::t_b61d4e1dae7185 1294,1303-1311,1316,1327,1338,1343,1357,1371,1385,1399,1410
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8489a0946bb5f413cb1394def608e4f46d42c3c0",
+  "prompts": {},
+  "sessions": {
+    "s_aa3993ea51ff96": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_cd334150-4a8c-4090-aa7e-68db985ce59f",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
