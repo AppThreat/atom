@@ -615,7 +615,6 @@ final class JvmBytecodeCallSiteSource(atom: Cpg, appPrefixes: Option[Seq[String]
                           DeclarationRefs.parentOf(l).flatMap { p =>
                             val pos = p match
                               case e: Expression => e.lineNumber
-                              case r: Return     => r.lineNumber
                               case _             => None
                             pos.map(l2 =>
                                 (l2, p.columnNumber.getOrElse(Integer.valueOf(-1)), p)
