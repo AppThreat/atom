@@ -1,0 +1,19 @@
+build.sbt
+  s_aa3993ea51ff96::t_8dfd3b9a110cad 3,6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b6764309c3c14435137fff863b6df5fbb80c18a1",
+  "prompts": {},
+  "sessions": {
+    "s_aa3993ea51ff96": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_cd334150-4a8c-4090-aa7e-68db985ce59f",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
