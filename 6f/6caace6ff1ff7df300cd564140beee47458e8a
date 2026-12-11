@@ -1,0 +1,26 @@
+README.md
+  h_6a4cc5cdf68def 129-135,472-476
+src/main/scala/io/appthreat/atom/Atom.scala
+  h_6a4cc5cdf68def 415-417,1900-1903,1983-1986,2438-2440
+src/main/scala/io/appthreat/atom/LanguageAliases.scala
+  h_6a4cc5cdf68def 1-117
+src/test/scala/io/appthreat/atom/FrontendArgsApplierTests.scala
+  h_6a4cc5cdf68def 350-352
+src/test/scala/io/appthreat/atom/LanguageAliasesTests.scala
+  h_6a4cc5cdf68def 1-118
+src/test/scala/io/appthreat/atom/ParseReportTests.scala
+  h_6a4cc5cdf68def 78-79
+src/test/scala/io/appthreat/atom/ParseReportUnitsSectionTests.scala
+  h_6a4cc5cdf68def 114-115
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6f6caace6ff1ff7df300cd564140beee47458e8a",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
