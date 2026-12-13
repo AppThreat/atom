@@ -1,0 +1,16 @@
+src/main/scala/io/appthreat/atom/slicing/ReachableSlicing.scala
+  h_0926447d100ad2 801-814,819-823,827,830-846
+src/test/scala/io/appthreat/atom/ReachablesCrossLanguageWorkflowTests.scala
+  h_0926447d100ad2 483-540
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a93da5c0da78a73b29977168a3e9e3ddb3580df8",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
