@@ -1,0 +1,18 @@
+build.sbt
+  h_0926447d100ad2 3,6
+wrapper/nodejs/package-lock.json
+  h_0926447d100ad2 1294,1303-1311,1316,1327,1338,1343,1357,1371,1385,1399,1410
+wrapper/nodejs/packages/atom/package.json
+  h_0926447d100ad2 3,40-48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d3fe1f9acdfa1041283e85c63ca3ab25437e362f",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
