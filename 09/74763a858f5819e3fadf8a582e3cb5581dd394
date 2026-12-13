@@ -1,0 +1,14 @@
+.github/workflows/release.yml
+  h_0926447d100ad2 439-443,486,511,550,552,556,560-561,563,567,575,582
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0974763a858f5819e3fadf8a582e3cb5581dd394",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
