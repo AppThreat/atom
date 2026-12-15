@@ -1,0 +1,27 @@
+.github/workflows/release.yml
+  s_d49dfe48ad23c4::t_5c2622d41980e1 437-441,493-494,500,546-547,550,558-559,562-575,578,580,583,585-586,588
+  h_0926447d100ad2 442,485,490,495-499,501-509,552,556,577,584,587,589,595
+  s_d49dfe48ad23c4::t_880de8cc59a7c6 622-624,626
+  s_d49dfe48ad23c4::t_afccf4dc8c9fe6 590
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c17ee20c9e2be757008e1a6f9a959c71cb563d59",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  },
+  "sessions": {
+    "s_d49dfe48ad23c4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dc5fa8ed-87b0-4097-b958-abb69606932d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
