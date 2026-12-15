@@ -296,6 +296,7 @@ class TemplateInstanceGroupingTests extends AnyWordSpec with Matchers:
       }
 
       "write the instances list into SARIF as a result property" in {
+          assume(EdgaRunner.locate().isDefined, "edga is not installed")
           File.usingTemporaryDirectory("atom-tmpl-group") { dir =>
             writeSource(dir, "template_bugs.cpp", source)
             val out = dir / "findings.sarif"
