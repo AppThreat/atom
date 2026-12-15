@@ -1,0 +1,30 @@
+wrapper/nodejs/packages/atom/package.json
+  h_0926447d100ad2 3,40-48
+ci/Dockerfile
+  h_0926447d100ad2 20
+ci/Dockerfile-sle
+  h_0926447d100ad2 20
+ci/Dockerfile-ruby3
+  h_0926447d100ad2 7
+wrapper/nodejs/package-lock.json
+  h_0926447d100ad2 1294,1303-1311,1316,1327,1338,1343,1357,1371,1385,1399,1410
+ci/Dockerfile-alpine-ruby
+  h_0926447d100ad2 7
+ci/Dockerfile-ruby
+  h_0926447d100ad2 7
+ci/Dockerfile-alpine-ruby3
+  h_0926447d100ad2 7
+build.sbt
+  h_0926447d100ad2 3,6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6b8e16f4bda77b19ea7aad4cfa071094f8ef16e9",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
