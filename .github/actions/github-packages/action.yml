@@ -37,7 +37,7 @@ runs:
       with:
         distribution: 'temurin'
         java-version: '25'
-    - uses: sbt/setup-sbt@67d461eba2c4753196c230e02da850757ba4775e  # v1.5.14
+    - uses: sbt/setup-sbt@95665340d6dfc3a033181b5434050fc8f64a0fa3  # v1.6.0
       if: inputs.chen-ref != '' && inputs.setup-jdk == 'true'
     - name: Publish the chen branch locally
       if: inputs.chen-ref != '' && runner.os != 'Windows'
