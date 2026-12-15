@@ -10,7 +10,7 @@ inputs:
       The atom-parsetools branch to install. Set to a feature branch while atom needs an
       atom-parsetools change that is not on main yet.
     required: false
-    default: 'fix/webdevred-triage'
+    default: 'main'
 outputs:
   version:
     description: What `astgen --version` prints.
