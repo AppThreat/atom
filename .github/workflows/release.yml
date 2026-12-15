@@ -434,6 +434,12 @@ jobs:
   npm-publish:
     name: Publish NPM Packages
     runs-on: ubuntu-24.04
+    # Runs when a platform job failed too, so one platform cannot hold back every package. The
+    # packages of a platform whose binary is missing are not published, because an empty package
+    # would take the version for good; the rest publish and the job then fails, naming the missing
+    # platforms. release-mac is skipped on pull requests and every platform job on forks, and
+    # then nothing runs here.
+    if: ${{ !cancelled() && needs.release-mac.result != 'skipped' }}
     needs: [release-win, release, release-arm64, release-mac, release-linux-musl-amd64]
     permissions:
       contents: read
@@ -476,18 +482,31 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Download Native Binaries
+        continue-on-error: true
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
         with:
           path: wrapper/nodejs/downloaded-binaries
       - name: Assemble native packages
+        id: assemble
         run: |
           cd wrapper/nodejs
-          # Assemble native packages using downloaded per-arch binaries
-          node scripts/assemble.mjs @appthreat/atom-linux-amd64 downloaded-binaries/atom-linux-amd64/atom-amd64
-          node scripts/assemble.mjs @appthreat/atom-linux-arm64 downloaded-binaries/atom-linux-arm64/atom-arm64
-          node scripts/assemble.mjs @appthreat/atom-linux-amd64-musl downloaded-binaries/atom-linux-amd64-musl/atom-linux-musl-amd64
-          node scripts/assemble.mjs @appthreat/atom-darwin-arm64 downloaded-binaries/atom-darwin-arm64/atom-darwin-arm64
-          node scripts/assemble.mjs @appthreat/atom-windows-amd64 downloaded-binaries/atom-windows-amd64/atom.exe
+          # A platform whose job failed leaves no artifact: its package is recorded as missing
+          # and skipped by the publish steps, and the last step fails the job.
+          missing=""
+          assemble() {
+            if [ -f "$2" ]; then
+              node scripts/assemble.mjs "$1" "$2"
+            else
+              echo "::warning::no native binary for $1 ($2): its platform job failed, so the package is not published"
+              missing="$missing $1"
+            fi
+          }
+          assemble @appthreat/atom-linux-amd64 downloaded-binaries/atom-linux-amd64/atom-amd64
+          assemble @appthreat/atom-linux-arm64 downloaded-binaries/atom-linux-arm64/atom-arm64
+          assemble @appthreat/atom-linux-amd64-musl downloaded-binaries/atom-linux-amd64-musl/atom-linux-musl-amd64
+          assemble @appthreat/atom-darwin-arm64 downloaded-binaries/atom-darwin-arm64/atom-darwin-arm64
+          assemble @appthreat/atom-windows-amd64 downloaded-binaries/atom-windows-amd64/atom.exe
+          if [ -n "$missing" ]; then echo "missing-platforms=${missing# }" >> "$GITHUB_OUTPUT"; fi
           
       - name: Run unit tests
         run: |
@@ -524,31 +543,56 @@ jobs:
           '
 
       - name: NPM Dry-run Publish (Verify packaging checks)
+        env:
+          MISSING: ${{ steps.assemble.outputs.missing-platforms }}
         run: |
           cd wrapper/nodejs
+          missing="$MISSING"
           for dir in packages/atom-jar packages/atom-linux-amd64 packages/atom-linux-arm64 packages/atom-linux-amd64-musl packages/atom-darwin-arm64 packages/atom-windows-amd64 packages/atom-darwin-amd64 packages/atom-windows-arm64 packages/atom-linux-arm64-musl packages/atom; do
+            case " $missing " in *" @appthreat/$(basename "$dir") "*) echo "Skipping $dir: native binary missing (not assembled, not published)"; continue;; esac
             echo "Dry-run publishing $dir..."
             (cd "$dir" && npm publish --dry-run)
           done
-          
+
       - name: Publish all Packages (Sub-packages first, parent last)
+        env:
+          MISSING: ${{ steps.assemble.outputs.missing-platforms }}
         run: |
           cd wrapper/nodejs
-          
+          missing="$MISSING"
+          # Re-running this job after a failed platform job is rebuilt publishes only what is not
+          # on the registry yet: npm refuses to publish a version twice.
+          publish() {
+            local name version
+            name=$(node -p "require('./$1/package.json').name")
+            version=$(node -p "require('./$1/package.json').version")
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "$name@$version is already published"
+              return 0
+            fi
+            echo "Publishing $name@$version..."
+            (cd "$1" && npm publish --provenance --access=public)
+          }
           for dir in packages/atom-jar packages/atom-linux-amd64 packages/atom-linux-arm64 packages/atom-linux-amd64-musl packages/atom-darwin-arm64 packages/atom-windows-amd64 packages/atom-darwin-amd64 packages/atom-windows-arm64 packages/atom-linux-arm64-musl; do
-            echo "Publishing $dir..."
-            (cd "$dir" && npm publish --provenance --access=public)
+            case " $missing " in *" @appthreat/$(basename "$dir") "*) echo "Skipping $dir: native binary missing (not assembled, not published)"; continue;; esac
+            publish "$dir"
           done
-          
-          echo "Publishing parent @appthreat/atom..."
-          (cd packages/atom && npm publish --provenance --access=public)
+          publish packages/atom
         if: startsWith(github.ref, 'refs/tags/')
+
+      - name: Fail on missing platform binaries
+        if: steps.assemble.outputs.missing-platforms != ''
+        env:
+          MISSING: ${{ steps.assemble.outputs.missing-platforms }}
+        run: |
+          echo "::error::No native binary for: $MISSING. The platform jobs that build them failed, so these packages were not published. Re-run the failed jobs: this job then publishes only what is missing."
+          exit 1
 
   npm-release-tests:
     name: Post-publish smoke test
     runs-on: ${{ matrix.os }}
     needs: npm-publish
-    if: startsWith(github.ref, 'refs/tags/')
+    if: ${{ !cancelled() && startsWith(github.ref, 'refs/tags/') }}
     strategy:
       fail-fast: false
       matrix:
@@ -575,9 +619,11 @@ jobs:
       - name: Install atom from npm and verify
         shell: bash
         run: |
-          # Allow a short window for registry propagation of the freshly published tag.
+          # Allow a short window for registry propagation of the freshly published tag. The exact
+          # version: this job also runs when the publish job failed, and must not pass on the
+          # previous release.
           sleep 30
-          npm install -g @appthreat/atom @appthreat/atom-parsetools
+          npm install -g "@appthreat/atom@${GITHUB_REF_NAME#v}" @appthreat/atom-parsetools
           atom --help
           astgen --version
           rbastgen --help
