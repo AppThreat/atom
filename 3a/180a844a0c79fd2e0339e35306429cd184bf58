@@ -1,0 +1,82 @@
+docs/docs/atom-tools/cli.md
+  s_3a1c600159f7de::t_e2834b899eed7a 18
+docs/docs/specification/atomproto.md
+  s_3a1c600159f7de::t_bc0c8ea836ff63 870-871,884-891,938-954,957-958,980-981,983,985,987,989,991,993,1032-1033,1035-1037
+docs/docs/lessons/crypto.md
+  s_3a1c600159f7de::t_b8e2cae85ca210 1-23,32-86,88-96,98-100,110-111,115-131
+  s_3a1c600159f7de::t_171c40b7599250 24-31,87,97,101-107
+  s_3a1c600159f7de::t_45cd301a0b77da 108-109,112-114
+docs/docs/gen-atom.md
+  s_3a1c600159f7de::t_81a671be666135 8
+docs/docs/cli.md
+  s_3a1c600159f7de::t_171c40b7599250 137-143,457-465,616-623,645,650-672,674-690,731-750,782-787,843-845,847-852,866-893,972
+  s_3a1c600159f7de::t_331b2403d64686 636-644,646-647
+  s_3a1c600159f7de::t_e22cd3cffebbf6 777-781,788
+  s_3a1c600159f7de::t_3ea7110fae2b0c 697-698,700
+docs/docs/lessons/usages.md
+  s_3a1c600159f7de::t_3ea7110fae2b0c 15,17-19
+  s_3a1c600159f7de::t_ef67b4a5e969f5 5
+docs/docs/lessons/compilation.md
+  s_3a1c600159f7de::t_6d97adba670f21 77-78
+  s_3a1c600159f7de::t_52bf48b46ee911 28,34
+  s_3a1c600159f7de::t_171c40b7599250 23-27,29-32
+  s_3a1c600159f7de::t_6cd332f4205e1f 13
+docs/docs/lessons/dataflow.md
+  s_3a1c600159f7de::t_23ad4a3d869011 15,25,29
+  s_3a1c600159f7de::t_78407dc46ba021 30
+  s_3a1c600159f7de::t_081fa0afa18b1c 71
+specification/docs/slices.md
+  s_3a1c600159f7de::t_171c40b7599250 154-178
+  s_3a1c600159f7de::t_e27bc4990b33ec 207-215
+  s_3a1c600159f7de::t_bef06acabc9ae6 10-11
+  s_3a1c600159f7de::t_4a83199a8cfcb1 101
+docs/docs/atom-spec.md
+  s_3a1c600159f7de::t_142b3fc40acdc3 8
+docs/docs/lessons/enrichment.md
+  s_3a1c600159f7de::t_ce49cc233fc700 17-18,20,24-30,32,34-41
+  s_3a1c600159f7de::t_dbe3a67bd1b2c2 68-73,75-78,80-82,85-90,93,98
+docs/docs/whats-new-4.md
+  s_3a1c600159f7de::t_9b9ad8c1287da7 107-117
+  s_3a1c600159f7de::t_171c40b7599250 70
+  s_3a1c600159f7de::t_74865a94e22ca3 128-141
+  s_3a1c600159f7de::t_acfd62bb4f4673 30-35
+  s_3a1c600159f7de::t_f9c5274500cc9a 145-146
+  s_3a1c600159f7de::t_6a6cff1ace30e7 40,43-45
+docs/docs/lessons/export.md
+  s_3a1c600159f7de::t_3ea7110fae2b0c 30-31
+docs/docs/lessons/algorithms.md
+  s_3a1c600159f7de::t_3a0696b864d80e 110-119,128-131
+  s_3a1c600159f7de::t_411b423e005120 5,17-26
+docs/docs/lessons/reachability.md
+  s_3a1c600159f7de::t_fcbcbf404c4612 10,17-19,25-26,28-30,34-70,72-77
+  s_3a1c600159f7de::t_01b42649fcdc4a 78
+  s_3a1c600159f7de::t_2ff26c1c2628ee 185-188
+  s_3a1c600159f7de::t_171c40b7599250 71,139-150,155-183,205,207,214,225
+  s_3a1c600159f7de::t_8f841706bd4d00 130-138,151-154,184,189
+.prettierignore
+  s_3a1c600159f7de::t_819f49e86f9b60 1-5
+docs/docs/samples.md
+  s_3a1c600159f7de::t_ee568f0fb46c5e 55
+docs/sidebars.ts
+  s_3a1c600159f7de::t_9b1ad1b6d7ef7f 70
+docs/docs/slicing.md
+  s_3a1c600159f7de::t_1671475dd30dbd 15-16,156,196
+  s_3a1c600159f7de::t_171c40b7599250 253-257
+  s_3a1c600159f7de::t_a498e9e74511a2 301-310
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3a180a844a0c79fd2e0339e35306429cd184bf58",
+  "prompts": {},
+  "sessions": {
+    "s_3a1c600159f7de": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_2c2d26db-ffd1-4269-bc69-db64106d3d2f",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
