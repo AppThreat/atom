@@ -1,0 +1,90 @@
+name: container-pr
+# Builds the container images whose definitions a pull request changes, without pushing them.
+# The required checks skip the sbt build and tests for such pull requests (see
+# .github/actions/changes), so this is where a broken Dockerfile shows up before it reaches main.
+# It is not a required check: a slow image build does not hold up the merge queue.
+on:
+  pull_request:
+    paths:
+      - 'ci/Dockerfile*'
+      - '.github/workflows/container-pr.yml'
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+
+env:
+  COURSIER_REPOSITORIES: "ivy2Local|https://maven-central.storage-download.googleapis.com/maven2|https://repo1.maven.org/maven2|https://maven.google.com|https://oss.sonatype.org/content/repositories/public|https://packages.atlassian.com/mvn/maven-atlassian-external|https://repo.gradle.org/gradle/libs-releases|https://maven.pkg.github.com/appthreat/chen"
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      files: ${{ steps.files.outputs.files }}
+    steps:
+      - id: files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          changed=$(gh api --paginate "repos/$REPO/pulls/$PR/files" \
+            --jq '.[] | select(.status != "removed") | .filename')
+          files=$(grep -E '^ci/Dockerfile' <<<"$changed" || true)
+          # a change to this workflow alone still builds the main image
+          [ -n "$files" ] || files=ci/Dockerfile
+          echo "files=$(jq -cR '[., inputs]' <<<"$files")" >> "$GITHUB_OUTPUT"
+          echo "Images to build: $files" >> "$GITHUB_STEP_SUMMARY"
+
+  build:
+    needs: images
+    if: github.repository_owner == 'appthreat'
+    strategy:
+      fail-fast: false
+      matrix:
+        file: ${{ fromJSON(needs.images.outputs.files) }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/maven-central-mirror
+      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78  # v6.2.0
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+      - uses: sbt/setup-sbt@95665340d6dfc3a033181b5434050fc8f64a0fa3  # v1.6.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: '26.x'
+          package-manager-cache: false
+      - name: Free disk space
+        run: rm -rf /home/runner/.rustup /home/runner/.cargo
+      - uses: ./.github/actions/github-packages
+      - run: sbt --server "stage; createDistribution"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build ${{ matrix.file }}
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
+        with:
+          file: ${{ matrix.file }}
+          context: .
+          platforms: linux/amd64
+          push: false
+          provenance: false
+          sbom: false

@@ -4,10 +4,16 @@ on:
     tags:
       - 'v*'
   pull_request:
-    # a change to the documentation alone builds nothing
+    # documentation and container definitions build nothing here (see .github/actions/changes)
     paths-ignore:
       - 'docs/**'
       - '**.md'
+      - 'LICENSE'
+      - 'ci/Dockerfile*'
+      - '.github/workflows/containers.yml'
+      - '.github/workflows/container-pr.yml'
+      - '.github/workflows/container-tests.yml'
+      - '.github/workflows/project-sync.yml'
   workflow_dispatch:
 permissions:
   contents: read
