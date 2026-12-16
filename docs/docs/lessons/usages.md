@@ -2,7 +2,7 @@
 
 ### Learning Objective
 
-Extract per-object usage traces — how each variable, parameter, or allocation is defined, what methods are invoked on it, and where it is passed as an argument — and optionally derive HTTP endpoints as an OpenAPI spec.
+Extract per-object usage traces (how each variable, parameter, or allocation is defined, what methods are invoked on it, and where it is passed as an argument) and optionally derive HTTP endpoints as an OpenAPI spec.
 
 ### Pre-requisites
 
@@ -12,11 +12,11 @@ Extract per-object usage traces — how each variable, parameter, or allocation 
 
 ### Conceptual Background
 
-Usage slicing tracks each object from its definition to its uses within method scope — ideal for profiling how library objects, crypto contexts, or HTTP request objects are handled. [`UsageSlicing`](https://github.com/AppThreat/atom/blob/main/src/main/scala/io/appthreat/atom/slicing/UsageSlicing.scala) collects, for each tracked declaration:
+Usage slicing tracks each object from its definition to its uses within method scope: ideal for profiling how library objects, crypto contexts, or HTTP request objects are handled. [`UsageSlicing`](https://github.com/AppThreat/atom/blob/main/src/main/scala/io/appthreat/atom/slicing/UsageSlicing.scala) collects, for each tracked declaration:
 
-- **definedBy** — the `DefComponent` describing where the object originated (local assignment, call result, or parameter).
-- **invokedCalls** — calls the object is passed to as a regular argument (index 1 and up).
-- **argToCalls** — calls on the object, with its `position`: `0` when it is the receiver argument (`obj.method()`), the parameter name for named arguments, and `-1` when the object, or a member chain rooted at it, is the callee itself (`createDebug("x")`, `process.stdout.write(...)`).
+- **definedBy**: the `DefComponent` describing where the object originated (local assignment, call result, or parameter).
+- **invokedCalls**: calls the object is passed to as a regular argument (index 1 and up).
+- **argToCalls**: calls on the object, with its `position`: `0` when it is the receiver argument (`obj.method()`), the parameter name for named arguments, and `-1` when the object, or a member chain rooted at it, is the callee itself (`createDebug("x")`, `process.stdout.write(...)`).
 
 For JavaScript and TypeScript, every call entry (`definedBy`, `targetObj`, `invokedCalls`, `argToCalls`) keeps the resolved callee name in `resolvedMethod` (absent when the frontend could not resolve it) and adds:
 

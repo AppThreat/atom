@@ -1,0 +1,5 @@
+# Generated documentation: regenerated from atom.proto by gen-jsonschema.sh and
+# protoc-gen-doc, so prettier must not reformat it (the next regeneration would
+# revert the formatting and make every regeneration look like a diff).
+specification/schemas/
+specification/docs/spec.md

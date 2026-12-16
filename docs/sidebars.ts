@@ -67,6 +67,7 @@ const sidebars: SidebarsConfig = {
         'lessons/callsites',
         'lessons/dataflow',
         'lessons/reachability',
+        'lessons/crypto',
         'lessons/export',
         'lessons/algorithms'
       ]

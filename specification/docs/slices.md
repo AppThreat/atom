@@ -7,8 +7,8 @@ static opinionated data flow slicer optimized for application and dependency ana
 
 - **Precise** - With static analysis, atom can generate precise slices with verifiable location information from the
   application source code.
-- **Non-deterministic** - The slicing operation is optimized for constant-time generation performance and therefore
-  non-deterministic. Repeated runs could yield slightly varying results depending on code complexity.
+- **Deterministic** - The same input, atom build and options produce byte-identical slice output on every run, so a
+  finding can be reproduced and diffed across runs.
 - **Secure** - It is not possible to reverse-engineer and obtain the application source code from the atom slices alone.
 
 All slices produce machine-readable json output that can be parsed using atom [proto specification](../atom.proto).
@@ -98,7 +98,7 @@ The mind map below offers an overview.
 ### Data flow slice
 
 Data flow slices represent the data-dependency information computed statically from the source code using Reverse-Reachability Algorithm. The full list of `nodes` and `edges` from the
-Data Dependency Graph (DDG) is also made available for custom visualization and traversal purposes. Up to 50 reachable
+Data Dependency Graph (DDG) is also made available for custom visualization and traversal purposes. Up to 100 reachable
 paths are precomputed and made available via the `paths` attribute in the json by the atom cli tool for convenience.
 
 <img src="./Data%20Flows.png" alt="Data Flow slice" width="512">
@@ -151,31 +151,31 @@ Reachables take package URLs and component tags from the project's CycloneDX SBO
 
 ```json
 [
-    {
-      "flows": [
-        {
-          "id": 44,
-          "label": "METHOD_PARAMETER_IN",
-          "name": "this",
-          "fullName": "",
-          "signature": "",
-          "isExternal": false,
-          "code": "this",
-          "typeFullName": "com.example.SpringKafkaDemo.config.KafkaConsumerConfig",
-          "parentMethodName": "consumerFactory",
-          "parentMethodSignature": "org.springframework.kafka.core.ConsumerFactory()",
-          "parentFileName": "src/main/java/com/example/SpringKafkaDemo/config/KafkaConsumerConfig.java",
-          "parentPackageName": "com.example.SpringKafkaDemo.config",
-          "parentClassName": "com.example.SpringKafkaDemo.config.KafkaConsumerConfig",
-          "lineNumber": 36,
-          "columnNumber": null,
-          "tags": "framework-input"
-        }
-      ],
-      "purls": [
-        "pkg:maven/org.springframework.kafka/spring-kafka@2.8.11?type=jar"
-      ]
-    }
+  {
+    "flows": [
+      {
+        "id": 44,
+        "label": "METHOD_PARAMETER_IN",
+        "name": "this",
+        "fullName": "",
+        "signature": "",
+        "isExternal": false,
+        "code": "this",
+        "typeFullName": "com.example.SpringKafkaDemo.config.KafkaConsumerConfig",
+        "parentMethodName": "consumerFactory",
+        "parentMethodSignature": "org.springframework.kafka.core.ConsumerFactory()",
+        "parentFileName": "src/main/java/com/example/SpringKafkaDemo/config/KafkaConsumerConfig.java",
+        "parentPackageName": "com.example.SpringKafkaDemo.config",
+        "parentClassName": "com.example.SpringKafkaDemo.config.KafkaConsumerConfig",
+        "lineNumber": 36,
+        "columnNumber": null,
+        "tags": "framework-input"
+      }
+    ],
+    "purls": [
+      "pkg:maven/org.springframework.kafka/spring-kafka@2.8.11?type=jar"
+    ]
+  }
 ]
 ```
 
@@ -204,4 +204,12 @@ atom usages -o app.atom --slice-outfile usages.json -l java .
 
 ## Develop a custom slicer
 
-Planned for 2.0.0 release
+Every command above is a `ProgramSlice` implementation in
+[atom's slicing package](https://github.com/AppThreat/atom/tree/main/src/main/scala/io/appthreat/atom/slicing):
+it selects nodes from the enhanced CPG, shapes them into the slice records of the
+[atom specification](https://github.com/AppThreat/atom/blob/main/specification/docs/spec.md), and writes
+them as JSON. To add one, implement the slice for your selection criterion, register a subcommand in
+`Atom.scala` that accepts the same `-o`/`--slice-outfile` options, and publish the record shape as a
+JSON Schema next to the existing ones under
+[specification/schemas](https://github.com/AppThreat/atom/tree/main/specification/schemas) so consumers
+can validate it.

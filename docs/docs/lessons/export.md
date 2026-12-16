@@ -27,8 +27,8 @@ The atom graph can be serialised for third-party tools. Export delegates to `ove
 
 **Supported scopes** (`supportedScopes`):
 
-- `whole` — the entire CPG as a single graph.
-- `methods` — one file per internal method (its AST, CFG, DDG subgraph).
+- `whole`: the entire CPG as a single graph.
+- `methods`: one file per internal method (its AST, CFG, DDG subgraph).
 
 ### Real Commands
 

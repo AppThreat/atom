@@ -27,15 +27,22 @@ read atom's output need to know.
   with the same output as running the two commands.
 - **`memory-safety`** runs chen's memory-safety overlay on C and C++ and writes findings with a rule
   id, CWE, confidence and flow, as JSON or SARIF 2.1.0 (`--format sarif`). `--min-confidence`
-  filters them, and `--memory-api-config` declares in-house allocation and copy wrappers.
+  filters them, and `--memory-api-config` declares in-house allocation and copy wrappers. Later
+  4.0.x releases added `--memory-api-profiles` for the library allocation styles large projects
+  use, `--include-system-headers`, findings limited to the analysed directory, and a stable
+  `fingerprint` on every finding (carried into SARIF `partialFingerprints`), next to the matching
+  `function` and `purl` fields. The schema of a finding is published under
+  `specification/schemas/MemorySafetyFinding.json`.
 
 ## C and C++
 
 - **`--c-frontend cdt|edg|edg-fallback`** chooses the parser. `cdt`, the Eclipse CDT parser, is the
-  default. `edg` uses the EDG front end through [edga](https://github.com/AppThreat/edga) 0.2.0,
+  default. `edg` uses the EDG front end through [edga](https://github.com/AppThreat/edga) 0.4.0,
   which resolves overloads, templates, implicit conversions and object lifetimes as a compiler
   does; `edg-fallback` parses with CDT the units edga cannot export. `--edga-path` or `EDGA_PATH`
-  name the binary. See [C/C++ frontends](c-frontends.md).
+  name the binary. Later 4.0.x releases added `--c-build-contexts` for translation units a
+  compilation database compiles more than once, `--c-isolate` for per-unit worker processes, and
+  grouping of the template instances the EDG front end reports. See [C/C++ frontends](c-frontends.md).
 - **`--compile-commands <file|dir>`** parses each translation unit of a compilation database with
   its own flags, and `--compile-commands-only` limits the run to them.
 - **`--auto-defines`** and **`--suggest-defines <file>`** run a census of the configuration macros
@@ -60,8 +67,7 @@ read atom's output need to know.
   the build declares and Lombok without delombok, and Ruby constants and calls from outside the
   project.
 - JavaScript and TypeScript use atom-parsetools 2.x, which writes type maps with `parsa`, its
-  native TypeScript 7 engine, when installed. `--frontend-args astgen-types=ts6` selects TypeScript
-  6. atom-parsetools 1.x still works.
+  native TypeScript 7 engine, when installed. `--frontend-args astgen-types=ts6` selects TypeScript 6. atom-parsetools 1.x still works.
 - JavaScript reachables find flows without an SBOM for Angular, DOM APIs, Next.js server actions
   and SvelteKit.
 - The native images read JDK classes for the bytecode languages from an installed JDK
@@ -98,10 +104,17 @@ changes:
   `isSystem` and `importedSymbols`.
 - **Usages:** an optional top-level `sourceIntegrity` array reports Unicode look-alike
   identifiers, bidirectional controls and hidden code.
-- **Reachables:** the default source tags include `ai-model-artifact` and the default sink tags
-  `sandbox-render`. A tagged library call also carries the package URLs of its callee. JavaScript
-  flows without a sink and similar noise are dropped. Flows that pass through forwarded headers are
-  opt-in: `--source-tag proxy-derived`.
+- **Reachables:** the default source tags include `ai-model-artifact`, `mcp-input` and
+  `service-ingress`, and the default sink tags `sandbox-render`, `ai-prompt`, `ai-invoke` and
+  `service-egress`. A tagged library call also carries the package URLs of its callee. JavaScript
+  flows without a sink and similar noise are dropped: a flow from a response, WebSocket message or
+  stored value into nothing but the URL of the next request is an API walk, not a finding, whether
+  the client is `fetch`, axios or Angular's `HttpClient`. A response that reaches markup, or a
+  route parameter that decides a request's URL, stays reported. Flows that pass through forwarded
+  headers are opt-in: `--source-tag proxy-derived`. `--profile appsec` applies a post-filter for
+  application-security reviews (web-facing sources only, validators and ORM reads act as
+  barriers), and `--include-crypto` computes the algorithm-to-operation flows of the crypto
+  taggers, which cover every language (Lesson 10).
 - **Reachables files:** stale `<base>_N.json` chunks are removed before writing, and files are
   written through a temporary sibling, so a reader never sees half a file.
 - **Analysis scope:** the C and C++ ignore pattern works on path segments, and PHP `vendor/` is not
@@ -112,8 +125,22 @@ changes:
 
 No command or option of atom 3.2.1 was removed.
 
+## Later 4.0.x releases
+
+The point releases after 4.0.0 changed behavior tools that drive atom should know about:
+
+- atom resolves the helper programs it starts (`atom-tools`, `scalasem`, the frontend runners)
+  through the absolute entries of the `PATH` outside the scanned project, and fails with a named
+  error instead of executing a program the project directory happens to contain. The `--version`
+  lookup excludes tools found inside the analysed input for the same reason.
+- A fatal JavaParser error while parsing Java is recorded as an unparsed file in the parse report
+  (`--parse-report`) instead of stopping the run, and the parse report's `units` section names
+  every file a frontend left out or only partly read, with the stage and the parser's reason.
+- The memory-safety command fingerprints every finding stably, so a finding keeps its identity
+  across runs; consumers can deduplicate on the SARIF `partialFingerprints` value.
+
 ## Requirements
 
 atom 4.0 needs Java 23 or later (the native images need none), and atom-parsetools 2.x for
-JavaScript, TypeScript, PHP and Ruby. The container images include atom-parsetools 2.0.0 and, in
-`atom` and `atom-sle`, edga 0.2.0.
+JavaScript, TypeScript, PHP and Ruby. The container images include atom-parsetools 2.0.6 and, in
+`atom` and `atom-sle`, edga 0.4.0.
