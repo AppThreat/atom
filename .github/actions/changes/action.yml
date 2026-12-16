@@ -1,0 +1,37 @@
+name: Changed files
+description: >-
+  Whether a pull request or merge-group build changes anything the sbt build and its tests
+  read. Documentation, Markdown and the container image definitions do not; the images are
+  built by containers.yml when a change reaches main.
+outputs:
+  code:
+    description: "'true' when the change needs the build and tests, 'false' otherwise."
+    value: ${{ steps.files.outputs.code }}
+runs:
+  using: composite
+  steps:
+    - id: files
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        REPO: ${{ github.repository }}
+        EVENT: ${{ github.event_name }}
+        PR: ${{ github.event.pull_request.number }}
+        BASE: ${{ github.event.merge_group.base_sha }}
+        HEAD: ${{ github.event.merge_group.head_sha }}
+      run: |
+        set -euo pipefail
+        files=""
+        case "$EVENT" in
+          pull_request) files=$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[].filename') ;;
+          # the compare API lists at most 300 files: more counts as code
+          merge_group) files=$(gh api "repos/$REPO/compare/$BASE...$HEAD" \
+            --jq 'if (.files | length) < 300 then .files[].filename else "more" end') ;;
+        esac
+        # Paths that neither sbt nor the test suites read. The workflows listed here only build
+        # or publish container images, or sync the project board.
+        skip='^docs/|\.md$|^LICENSE$|^ci/Dockerfile|^\.github/workflows/(containers|container-tests|project-sync)\.yml$'
+        code=true
+        if [ -n "$files" ] && ! grep -qvE "$skip" <<<"$files"; then code=false; fi
+        echo "code=$code" >> "$GITHUB_OUTPUT"
+        echo "Code changed: $code" >> "$GITHUB_STEP_SUMMARY"

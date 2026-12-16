@@ -1,7 +1,7 @@
 name: pull_request
 # testing, the pr-tests legs and js-parsetools-main are required status checks on main, so this workflow must
 # trigger on every pull request and on merge-group builds; the heavy language and repo-test
-# matrices skip merge-group builds via their own if:. A change to the documentation alone still
+# matrices skip merge-group builds via their own if:. A change that the build does not read
 # reports the required checks, but builds nothing (see `changes`).
 on:
   pull_request:
@@ -22,9 +22,8 @@ env:
   COURSIER_REPOSITORIES: "ivy2Local|https://maven-central.storage-download.googleapis.com/maven2|https://repo1.maven.org/maven2|https://maven.google.com|https://oss.sonatype.org/content/repositories/public|https://packages.atlassian.com/mvn/maven-atlassian-external|https://repo.gradle.org/gradle/libs-releases|https://maven.pkg.github.com/appthreat/chen"
 
 jobs:
-  # Whether anything but documentation (docs/, Markdown) changed. The other workflows skip such
-  # pull requests with paths-ignore, but a workflow that does not run never reports its required
-  # checks, so this one runs and its jobs pass without building.
+  # Whether anything the build reads changed (see .github/actions/changes). A workflow that does
+  # not run never reports its required checks, so this one runs and its jobs pass without building.
   changes:
     runs-on: ubuntu-latest
     permissions:
@@ -33,27 +32,12 @@ jobs:
     outputs:
       code: ${{ steps.files.outputs.code }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          sparse-checkout: .github/actions/changes
+          persist-credentials: false
       - id: files
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          EVENT: ${{ github.event_name }}
-          PR: ${{ github.event.pull_request.number }}
-          BASE: ${{ github.event.merge_group.base_sha }}
-          HEAD: ${{ github.event.merge_group.head_sha }}
-        run: |
-          set -euo pipefail
-          files=""
-          case "$EVENT" in
-            pull_request) files=$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[].filename') ;;
-            # the compare API lists at most 300 files: more counts as code
-            merge_group) files=$(gh api "repos/$REPO/compare/$BASE...$HEAD" \
-              --jq 'if (.files | length) < 300 then .files[].filename else "more" end') ;;
-          esac
-          code=true
-          if [ -n "$files" ] && ! grep -qvE '^docs/|\.md$' <<<"$files"; then code=false; fi
-          echo "code=$code" >> "$GITHUB_OUTPUT"
-          echo "Code changed: $code" >> "$GITHUB_STEP_SUMMARY"
+        uses: ./.github/actions/changes
 
   # The unit tests and distribution build on the other operating systems, so a merge cannot
   # land while Windows or macOS is failing. Ubuntu is covered by `testing` below, which also
@@ -71,9 +55,9 @@ jobs:
     env:
       CODE: ${{ needs.changes.outputs.code }}
     steps:
-      - name: Documentation only
+      - name: Nothing to build
         if: env.CODE != 'true'
-        run: echo "Only documentation changed - nothing to build."
+        run: echo "Only documentation or container definitions changed - nothing to build."
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         if: env.CODE == 'true'
         with:
