@@ -4,6 +4,13 @@ description: >-
   parsa, the type map binary that main publishes to ghcr.io/appthreat/parsa:<platform>-main, at
   ASTGEN_NATIVE_BIN. A job that uses it tests what the next atom-parsetools release ships (native
   type maps by default) instead of the version on npm. Needs Node.js set up first.
+inputs:
+  ref:
+    description: >-
+      The atom-parsetools branch to install. Set to a feature branch while atom needs an
+      atom-parsetools change that is not on main yet.
+    required: false
+    default: 'main'
 outputs:
   version:
     description: What `astgen --version` prints.
@@ -18,6 +25,7 @@ runs:
       env:
         SRC: ${{ runner.temp }}/atom-parsetools-main
         BIN: ${{ runner.temp }}/parsa-main
+        REF: ${{ inputs.ref }}
       run: |
         set -euo pipefail
         case "$RUNNER_OS-$RUNNER_ARCH" in
@@ -27,8 +35,8 @@ runs:
           macOS-X64) platform=darwin-amd64 ;;
           *) echo "parsa: no build for $RUNNER_OS-$RUNNER_ARCH" >&2; exit 1 ;;
         esac
-        git clone --depth 1 https://github.com/AppThreat/atom-parsetools.git "$SRC"
-        echo "atom-parsetools main at $(git -C "$SRC" rev-parse HEAD)"
+        git clone --depth 1 --branch "$REF" https://github.com/AppThreat/atom-parsetools.git "$SRC"
+        echo "atom-parsetools $REF at $(git -C "$SRC" rev-parse HEAD)"
         (cd "$SRC" && npm ci --no-audit --no-fund)
         npm install -g "$SRC" --no-audit --no-fund
         mkdir -p "$BIN"

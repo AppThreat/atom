@@ -480,6 +480,94 @@ class ReachablesCrossLanguageWorkflowTests extends AnyWordSpec with Matchers wit
           endsIn("lib/items.ts") shouldBe empty
           endsIn("raw/+server.ts") should not be empty
       }
+
+      // The same API walk through HttpClient, a `tap`ped response feeding the next request's URL
+      // or an `await firstValueFrom(...)` chain, is API chaining too. The response reaching
+      // markup stays a finding, and so does a route parameter that decides a request's URL.
+      "not report an HttpClient response chained into the next request" in {
+          requireAstgen()
+          val flows = runReachables(
+            "ts",
+            "angular-chains",
+            dir =>
+              (dir / "src" / "app").createDirectories()
+              (dir / "package.json").write(
+                """{ "dependencies": { "@angular/common": "^22.0.0", "@angular/core": "^22.0.0", "@angular/platform-browser": "^22.0.0", "@angular/router": "^22.0.0", "rxjs": "^7.8.0" } }"""
+              )
+              (dir / "src" / "app" / "after.component.ts").write(
+                """import { HttpClient } from '@angular/common/http';
+                    |import { Component, inject } from '@angular/core';
+                    |import { tap } from 'rxjs';
+                    |interface Page { next: string; }
+                    |@Component({ selector: 'app-after', template: '' })
+                    |export class AfterComponent {
+                    |  private readonly http = inject(HttpClient);
+                    |  load(): void {
+                    |    this.http.get<Page>('/api/pages/first').pipe(
+                    |      tap((page) => {
+                    |        document.body.innerHTML = page.next;
+                    |        this.http.get(page.next).subscribe();
+                    |      })
+                    |    ).subscribe();
+                    |  }
+                    |}
+                    |""".stripMargin
+              )
+              (dir / "src" / "app" / "await.component.ts").write(
+                """import { HttpClient } from '@angular/common/http';
+                    |import { Component, inject } from '@angular/core';
+                    |import { firstValueFrom } from 'rxjs';
+                    |interface Page { next: string; }
+                    |@Component({ selector: 'app-await', template: '' })
+                    |export class AwaitComponent {
+                    |  private readonly http = inject(HttpClient);
+                    |  async load(): Promise<void> {
+                    |    const first = await firstValueFrom(this.http.get<Page>('/api/pages/first'));
+                    |    const second = await firstValueFrom(this.http.get(first.next));
+                    |    document.body.innerHTML = second.next;
+                    |  }
+                    |}
+                    |""".stripMargin
+              )
+              (dir / "src" / "app" / "route.component.ts").write(
+                """import { HttpClient } from '@angular/common/http';
+                    |import { Component, inject } from '@angular/core';
+                    |import { ActivatedRoute } from '@angular/router';
+                    |@Component({ selector: 'app-route', template: '' })
+                    |export class RouteComponent {
+                    |  private readonly http = inject(HttpClient);
+                    |  private readonly route = inject(ActivatedRoute);
+                    |  load(): void {
+                    |    const id = this.route.snapshot.paramMap.get('id');
+                    |    this.http.get('/api/items/' + id).subscribe();
+                    |  }
+                    |}
+                    |""".stripMargin
+              )
+          )
+          def endsWithCode(code: String) = flows.filter(f =>
+              nodesOf(f).lastOption.exists(_.obj("code").str.contains(code))
+          )
+          endsWithCode("this.http.get(page.next)") shouldBe empty
+          endsWithCode("this.http.get(first.next)") shouldBe empty
+          endsWithCode("firstValueFrom(this.http.get(first.next))") shouldBe empty
+          endsWithCode("first.next") shouldBe empty
+          endsWithCode("document.body.innerHTML = page.next") should not be empty
+          // a value the user chose in the URL of a request is not API chaining
+          endsWithCode("this.http.get('/api/items/' + id)") should not be empty
+          // besides the route parameter's flows (to the request and to its URL argument), exactly
+          // the two markup flows survive
+          flows.count(f =>
+              !nodesOf(f).headOption.exists(_.obj("code").str.startsWith("this.route"))
+          ) shouldBe 2
+          assertSourceToSinkFlow(
+            flows,
+            "ts",
+            "firstValueFrom",
+            "document.body.innerHTML = second.next",
+            "xss"
+          )
+      }
   }
 
   "usages for javascript" should {

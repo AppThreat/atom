@@ -798,19 +798,56 @@ object ReachableSlicing:
   // The sink tags of a request whose URL a value decides: client-side path traversal or forgery.
   private val REQUEST_SINK_TAGS = Set("http-client", "http", "ssrf")
 
+  /** The tags a slice node is judged by: its own, or - when it carries none of its own - its
+    * enclosing call's. An untagged argument of a tagged call (`this` passed to `firstValueFrom`,
+    * the identifier a URL field access is printed from) is part of that call's slice identity:
+    * `createSliceNode` prints it with the call's tags, so the chaining judgement must read them the
+    * same way.
+    */
+  private def effectiveTags(node: AstNode): Set[String] =
+    val own = node.tag.name.toSet
+    if own.nonEmpty then own
+    else
+      node match
+        case expr: Expression =>
+            // through operator lowering (`first.next`'s call is a fieldAccess): the call the
+            // node is shown with, exactly as createSliceNode displays it
+            expr.inCall.headOption.map(c => displayedCall(c).tag.name.toSet).getOrElse(own)
+        case _ => own
+
   /** JavaScript only: a flow from data the application received or stored itself - a response, a
     * WebSocket message, Web Storage, all tagged `service-ingress` - into nothing but the URL of
     * another request. An id from one response in the path of the next request is how an API is
     * walked, not a URL the attacker chose. The same data reaching markup or code stays a finding.
+    *
+    * Judged on effective tags at both ends: the head may be the untagged `this` argument of a
+    * producer call (`await firstValueFrom(this.http.get(...))`), and the tail the URL part of a
+    * request wrapped in such a call - the tags of the last node, not of the last tagged call on the
+    * path, which would be the wrapper's `library-call`.
     */
   private def isApiChaining(path: Path, sinkTagPattern: Pattern): Boolean =
       path.elements.headOption.exists { head =>
-        val sourceTags = head.tag.name.toSet
+        val sourceTags = effectiveTags(head)
         sourceTags.contains(INGRESS_SOURCE_TAG) && !sourceTags.contains(FRAMEWORK_INPUT_TAG)
       } && {
-          val sinkTags = flowSinkCategories(path, sinkTagPattern)
-              .filter(sinkTagPattern.matcher(_).matches)
-              .filterNot(_.startsWith("pkg:"))
+          def requestTags(tags: Set[String]): Set[String] =
+              tags.filter(sinkTagPattern.matcher(_).matches).filterNot(_.startsWith("pkg:"))
+          // the sink is the last element judged by its effective tags - unless that element is a
+          // producer wrapper (`await firstValueFrom(this.http.get(url))` ends on the wrapper,
+          // tagged service-ingress): then the request inside it is the sink, and the innermost
+          // request sink on the path decides.
+          val relevant = path.elements.reverseIterator.map(effectiveTags)
+              .dropWhile(tags =>
+                  tags.contains(INGRESS_SOURCE_TAG) &&
+                      !tags.exists(REQUEST_SINK_TAGS.contains)
+              )
+              .nextOption()
+              .getOrElse(Set.empty)
+          val fromRelevant = requestTags(relevant)
+          val sinkTags =
+              if relevant.filterNot(_.startsWith("pkg:")).exists(sinkTagPattern.matcher(_).matches)
+              then fromRelevant
+              else requestTags(flowSinkCategories(path, sinkTagPattern))
           sinkTags.nonEmpty && sinkTags.subsetOf(REQUEST_SINK_TAGS)
       }
 
