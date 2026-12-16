@@ -623,12 +623,54 @@ jobs:
           bundler-cache: false
       - name: Install atom from npm and verify
         shell: bash
+        # Polling (up to 30 minutes) plus the install and verification below.
+        timeout-minutes: 60
         run: |
-          # Allow a short window for registry propagation of the freshly published tag. The exact
-          # version: this job also runs when the publish job failed, and must not pass on the
-          # previous release.
-          sleep 30
-          npm install -g "@appthreat/atom@${GITHUB_REF_NAME#v}" @appthreat/atom-parsetools
+          version="${GITHUB_REF_NAME#v}"
+          # Freshly published packages take several minutes to become installable while npm
+          # runs its enhanced scans, so poll the registry until every package the install
+          # below fetches shows up at this exact version instead of sleeping a fixed window
+          # and hoping. The list is the parent published last plus its optional sub-packages
+          # (see the publish job). The exact version matters: this job also runs when the
+          # publish job failed, and must not pass on the previous release. atom-parsetools is
+          # installed unpinned and published separately, so any visible version of it counts.
+          # Give up after 30 minutes so a publish that never landed fails here, naming what
+          # is missing, instead of hanging to the job timeout; re-running this job later
+          # then tests the release once the scans have cleared.
+          names=(
+            atom
+            atom-jar
+            atom-linux-amd64
+            atom-linux-arm64
+            atom-linux-amd64-musl
+            atom-darwin-arm64
+            atom-darwin-amd64
+            atom-windows-amd64
+            atom-windows-arm64
+            atom-linux-arm64-musl
+          )
+          poll_interval=20
+          deadline=$((SECONDS + 30 * 60))
+          while :; do
+            missing=()
+            for name in "${names[@]}"; do
+              seen=$(npm view "@appthreat/$name@$version" version --prefer-online 2>/dev/null) || seen=""
+              [ "$seen" = "$version" ] || missing+=("@appthreat/$name@$version")
+            done
+            seen=$(npm view @appthreat/atom-parsetools version --prefer-online 2>/dev/null) || seen=""
+            [ -n "$seen" ] || missing+=("@appthreat/atom-parsetools")
+            if [ "${#missing[@]}" -eq 0 ]; then
+              echo "All packages are visible on the registry at version $version."
+              break
+            fi
+            if [ "$SECONDS" -ge "$deadline" ]; then
+              echo "::error::Timed out after 30 minutes waiting for the registry to show: ${missing[*]}. The publish job may have failed, or the npm scans are still running; re-run this job to test the release once they clear. Not testing a previous release."
+              exit 1
+            fi
+            echo "Waiting for ${missing[*]} ..."
+            sleep "$poll_interval"
+          done
+          npm install -g "@appthreat/atom@$version" @appthreat/atom-parsetools
           atom --help
           astgen --version
           rbastgen --help
