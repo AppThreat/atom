@@ -20,15 +20,15 @@ Both write the same graph shapes, so every command - `usages`, `reachables`, `me
 atom -l c --c-frontend edg-fallback -o app.atom .
 ```
 
-| Option | Meaning |
-|---|---|
-| `--c-frontend cdt` | The CDT frontend (default). |
-| `--c-frontend edg` | The EDG frontend. A file edga cannot export is left out. |
-| `--c-frontend edg-fallback` | The EDG frontend, with CDT for the files edga cannot export. |
-| `--edga-path <file>` | The edga binary. Otherwise `EDGA_PATH`, then the `PATH`. |
-| `--compile-commands <file\|dir>` | A JSON compilation database (`compile_commands.json`, or a directory holding one), for either frontend. |
+| Option                            | Meaning                                                                                                                                              |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--c-frontend cdt`                | The CDT frontend (default).                                                                                                                          |
+| `--c-frontend edg`                | The EDG frontend. A file edga cannot export is left out.                                                                                             |
+| `--c-frontend edg-fallback`       | The EDG frontend, with CDT for the files edga cannot export.                                                                                         |
+| `--edga-path <file>`              | The edga binary. Otherwise `EDGA_PATH`, then the `PATH`.                                                                                             |
+| `--compile-commands <file\|dir>`  | A JSON compilation database (`compile_commands.json`, or a directory holding one), for either frontend.                                              |
 | `--c-build-contexts <first\|all>` | With a database that compiles one file more than once: analyse the first entry's build context (`first`, the default) or every distinct one (`all`). |
-| `--c-isolate` | Parse each translation unit in a worker process of its own (CDT frontend). |
+| `--c-isolate`                     | Parse each translation unit in a worker process of its own (CDT frontend).                                                                           |
 
 The same keys work as `--frontend-args c-frontend=edg-fallback,edga-path=/opt/edga`.
 
@@ -43,7 +43,7 @@ The same keys work as `--frontend-args c-frontend=edg-fallback,edga-path=/opt/ed
 - **Lifetimes.** Destructor calls where a scope ends, before a `return`, `break` or `goto`
   that leaves it, and `__attribute__((cleanup(f)))` calls.
 - **Facts as tags.** Implicit arithmetic conversions (`implicit-conversion=int->unsigned
-  short:narrowing`), virtual calls (`virtual-call`), default arguments (`default-argument`),
+short:narrowing`), virtual calls (`virtual-call`), default arguments (`default-argument`),
   variable length array sizes (`vla-size`), compiler-generated nodes (`compiler-generated`,
   `lifetime-end=<variable>`), constant values (`const-value`), pointer arithmetic
   (`ptr-arith`) and macro expansions (`macro-invocation`, `macro-origin`). The memory-safety
