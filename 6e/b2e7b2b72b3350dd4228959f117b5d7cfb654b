@@ -1,0 +1,29 @@
+ci/Dockerfile-alpine-ruby3
+  s_d49dfe48ad23c4::t_388551cd439bf4 20
+ci/Dockerfile
+  s_d49dfe48ad23c4::t_388551cd439bf4 116
+ci/Dockerfile-ruby
+  s_d49dfe48ad23c4::t_388551cd439bf4 55
+ci/Dockerfile-ruby3
+  s_d49dfe48ad23c4::t_388551cd439bf4 55
+ci/Dockerfile-sle
+  s_d49dfe48ad23c4::t_388551cd439bf4 93
+ci/Dockerfile-alpine-ruby
+  s_d49dfe48ad23c4::t_388551cd439bf4 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6eb2e7b2b72b3350dd4228959f117b5d7cfb654b",
+  "prompts": {},
+  "sessions": {
+    "s_d49dfe48ad23c4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dc5fa8ed-87b0-4097-b958-abb69606932d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
