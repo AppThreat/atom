@@ -1,0 +1,27 @@
+wrapper/nodejs/packages/atom/README.md
+  s_3a1c600159f7de::t_171c40b7599250 112-133,135-151
+wrapper/nodejs/README.md
+  s_3a1c600159f7de::t_171c40b7599250 112-133,135-151
+README.md
+  s_3a1c600159f7de::t_171c40b7599250 27-37,44-54,300-302,596-610,612-643,664-681,689-691
+docs/docs/c-frontends.md
+  s_3a1c600159f7de::t_171c40b7599250 23-29,31,46
+docs/docs/lessons/callsites.md
+  s_3a1c600159f7de::t_171c40b7599250 32-44,46,140,147,168,175,194,201,222,229,247,254,282,292,303,310,341,348,378,385
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4fbb240439a21705106728f38f7e1802c579b1a4",
+  "prompts": {},
+  "sessions": {
+    "s_3a1c600159f7de": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_2c2d26db-ffd1-4269-bc69-db64106d3d2f",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
