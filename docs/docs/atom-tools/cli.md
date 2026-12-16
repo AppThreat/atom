@@ -15,7 +15,7 @@ e.g. `atom-tools help
 convert`).
 
 ```
-Atom Tools (version 0.6.0)
+Atom Tools (version <your installed version; check with `atom-tools --version`>)
 
 Usage:
   command [options] [arguments]

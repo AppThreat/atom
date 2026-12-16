@@ -2,7 +2,7 @@
 
 ### Learning Objective
 
-Apply graph-theoretic algorithms — strongly connected components, topological sort, dominators, PageRank centrality, and call paths — directly over the compiled atom.
+Apply graph-theoretic algorithms: strongly connected components, topological sort, dominators, PageRank centrality, call paths, and five more, directly over the compiled atom.
 
 ### Pre-requisites
 
@@ -14,16 +14,16 @@ Apply graph-theoretic algorithms — strongly connected components, topological 
 
 The `algorithms` command runs algorithms over the **call graph** (method nodes linked by `CALL` edges) or, for dominators/traversals, over each method's CFG/AST. Routing is in [`runAlgorithms`](https://github.com/AppThreat/atom/blob/main/src/main/scala/io/appthreat/atom/GraphCommands.scala) and the supported set includes:
 
-- **scc** — Strongly Connected Components: clusters of mutually recursive methods. Useful to identify cyclic calls.
-- **toposort** — Callee-before-caller ordering; recursive components are collapsed into single nodes to form an acyclic condensation before sorting.
-- **dominators** — Per-method immediate-dominator tree over `CFG` out-edges. Used to analyze control dependencies.
-- **paths** — Breadth-First search call paths between the first method matching `--source` and the first matching `--target`, up to `--max-depth`.
-- **centrality** — PageRank plus in-degree centrality, ranking methods by call frequency and reference weight.
-- **lowest-common-ancestors** — Computes lowest common caller method(s) that can reach all methods matching `--source`. Useful for identifying common entry points or routing hubs in security audits.
-- **dependency-sequencer** — Partitions components of the call graph DAG into parallel execution stages. Useful to determine concurrent task scheduling/processing orders.
-- **union-find** — Disjoint Set Union to cluster methods into completely disconnected/independent subgraphs. Useful to find code boundaries and isolated subsystems.
-- **heap-walker** — Traverses the AST of a method matching `--source` in stack-safe Depth-First Search order using heap memory. Useful to prevent stack overflows when inspecting deeply nested syntax trees.
-- **context-sensitive-paths** — Uses matching parentheses (call/return site IDs) to compute valid call paths from `--source` to `--target`. Useful to eliminate false positives/unreachable call paths that cross call-sites incorrectly.
+- **scc**: Strongly Connected Components: clusters of mutually recursive methods. Useful to identify cyclic calls.
+- **toposort**: Callee-before-caller ordering; recursive components are collapsed into single nodes to form an acyclic condensation before sorting.
+- **dominators**: Per-method immediate-dominator tree over `CFG` out-edges. Used to analyze control dependencies.
+- **paths**: Breadth-First search call paths between the first method matching `--source` and the first matching `--target`, up to `--max-depth`.
+- **centrality**: PageRank plus in-degree centrality, ranking methods by call frequency and reference weight.
+- **lowest-common-ancestors**: Computes lowest common caller method(s) that can reach all methods matching `--source`. Useful for identifying common entry points or routing hubs in security audits.
+- **dependency-sequencer**: Partitions components of the call graph DAG into parallel execution stages. Useful to determine concurrent task scheduling/processing orders.
+- **union-find**: Disjoint Set Union to cluster methods into completely disconnected/independent subgraphs. Useful to find code boundaries and isolated subsystems.
+- **heap-walker**: Traverses the AST of a method matching `--source` in stack-safe Depth-First Search order using heap memory. Useful to prevent stack overflows when inspecting deeply nested syntax trees.
+- **context-sensitive-paths**: Uses matching parentheses (call/return site IDs) to compute valid call paths from `--source` to `--target`. Useful to eliminate false positives/unreachable call paths that cross call-sites incorrectly.
 
 Results are written as JSON to `--slice-outfile`.
 
@@ -107,11 +107,16 @@ def runAlgorithms(cpg: Cpg, config: AtomAlgorithmsConfig): Either[String, String
     Left(s"Unsupported algorithm '$algo'. Supported: ${supportedAlgorithms.toSeq.sorted.mkString(", ")}")
   else
     val resultJson = algo match
-      case "scc"        => Right(sccReport(cpg))
-      case "toposort"   => toposortReport(cpg)
-      case "centrality" => Right(centralityReport(cpg))
-      case "dominators" => Right(dominatorsReport(cpg))
-      case "paths"      => pathsReport(cpg, config)
+      case "scc"                     => Right(sccReport(cpg))
+      case "toposort"                => toposortReport(cpg)
+      case "centrality"              => Right(centralityReport(cpg))
+      case "dominators"              => Right(dominatorsReport(cpg))
+      case "paths"                   => pathsReport(cpg, config)
+      case "lowest-common-ancestors" => lowestCommonAncestorsReport(cpg, config)
+      case "dependency-sequencer"    => dependencySequencerReport(cpg)
+      case "union-find"              => Right(unionFindReport(cpg))
+      case "heap-walker"             => heapWalkerReport(cpg, config)
+      case "context-sensitive-paths" => contextSensitivePathsReport(cpg, config)
     resultJson.map { json =>
       val outFile = File(config.outputSliceFile.pathAsString)
         .createFileIfNotExists(createParents = true)
@@ -120,4 +125,7 @@ def runAlgorithms(cpg: Cpg, config: AtomAlgorithmsConfig): Either[String, String
     }
 ```
 
-`toposort` and `paths` return `Either` (they can fail, e.g. when a source/target regex matches no method), whereas `scc`, `centrality`, and `dominators` always produce a report.
+Every algorithm writes its report through the same `resultJson.map` writer, so the output file is
+produced identically no matter which algorithm ran. The report functions that take a `config`
+(`paths`, `lowest-common-ancestors`, `heap-walker`, `context-sensitive-paths`) can fail when a
+`--source` or `--target` regex matches no method, and the failure is returned as the `Left` side.

@@ -24,34 +24,34 @@ know.
 
 ## What atom does
 
-| Command | What it writes |
-| --- | --- |
-| `atom` (no command) | An atom file (`app.atom`): the code property graph, optionally with data dependencies. |
-| `usages` | The usages slice: how each object, call and type is used inside every method. cdxgen's evidence of library use. |
-| `callsites` | One record per use of an imported module, class or header, at the position of the use, with the package it belongs to. |
-| `reachables` | Flows from tagged sources (framework inputs, environment, files) to tagged sinks (SQL, commands, network, crypto), with the packages they pass through. |
-| `data-flow` | Data-flow slices between definitions and uses. |
-| `memory-safety` | Memory-safety findings for C and C++ (bounds, lifetimes, integer widths, allocation state) as JSON or SARIF. |
-| `parsedeps` | The dependencies a project declares, from its build files and imports. |
-| `export` | The graph as GraphML, GraphSON, GEXF, DOT, Neo4j CSV, or JSON arrays for graph neural networks. |
-| `algorithms` | Graph algorithms over the call graph: centrality, cycles, dominators, paths and more. |
+| Command             | What it writes                                                                                                                                          |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `atom` (no command) | An atom file (`app.atom`): the code property graph, optionally with data dependencies.                                                                  |
+| `usages`            | The usages slice: how each object, call and type is used inside every method. cdxgen's evidence of library use.                                         |
+| `callsites`         | One record per use of an imported module, class or header, at the position of the use, with the package it belongs to.                                  |
+| `reachables`        | Flows from tagged sources (framework inputs, environment, files) to tagged sinks (SQL, commands, network, crypto), with the packages they pass through. |
+| `data-flow`         | Data-flow slices between definitions and uses.                                                                                                          |
+| `memory-safety`     | Memory-safety findings for C and C++ (bounds, lifetimes, integer widths, allocation state) as JSON or SARIF.                                            |
+| `parsedeps`         | The dependencies a project declares, from its build files and imports.                                                                                  |
+| `export`            | The graph as GraphML, GraphSON, GEXF, DOT, Neo4j CSV, or JSON arrays for graph neural networks.                                                         |
+| `algorithms`        | Graph algorithms over the call graph: centrality, cycles, dominators, paths and more.                                                                   |
 
 The [slices specification](./specification/docs/slices.md) and the
 [lessons](./docs/docs/lessons) describe each output in detail.
 
 ## Languages
 
-| Language | `-l` | Notes |
-| --- | --- | --- |
-| C and C++ | `c`, `cpp` | With the Eclipse CDT parser (default) or the EDG front end (`--c-frontend edg`, needs [edga](https://github.com/AppThreat/edga) 0.4.0). Compilation databases, headers and preprocessed `.i` files (`h`, `i`). See [C/C++ frontends](./docs/docs/c-frontends.md). |
-| Java | `java` | Java 8 to Java 26 syntax, Lombok, and the encoding the build declares. Spring, JAX-RS, Micronaut, servlets, Vert.x, gRPC, JDBC/JPA/MyBatis, AI SDKs, MCP tools, cloud SDKs, messaging and JNI/FFM boundaries are tagged automatically. |
-| JVM bytecode | `jar`, `jimple` | JARs and class directories. Reads JDK classes from an installed JDK 8 or later. |
-| Android | `apk`, `dex` | APKs and split bundles (`.apkm`, `.apks`, `.xapk`). Needs the Android SDK (`ANDROID_HOME` or `--android-sdk`) or the container image. |
-| JavaScript and TypeScript | `js`, `ts` | JavaScript, TypeScript and Flow, Vue, Svelte and SvelteKit, and Astro components. Needs `astgen` from [atom-parsetools](https://github.com/AppThreat/atom-parsetools) 2.x (1.x also works). |
-| Python | `python` | Python 3 up to 3.15. |
-| PHP | `php` | PHP 7.0 to 8.5, limited 5.x. Needs PHP 7.4 or later and `phpastgen` from atom-parsetools. |
-| Ruby | `ruby` | Ruby 1.8 to 4.0 syntax. Needs `rbastgen` from atom-parsetools and a Ruby 3.4 or 4.0 runtime. |
-| Scala | `scala` | Work in progress. |
+| Language                  | `-l`            | Notes                                                                                                                                                                                                                                                             |
+| ------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| C and C++                 | `c`, `cpp`      | With the Eclipse CDT parser (default) or the EDG front end (`--c-frontend edg`, needs [edga](https://github.com/AppThreat/edga) 0.4.0). Compilation databases, headers and preprocessed `.i` files (`h`, `i`). See [C/C++ frontends](./docs/docs/c-frontends.md). |
+| Java                      | `java`          | Java 8 to Java 26 syntax, Lombok, and the encoding the build declares. Spring, JAX-RS, Micronaut, servlets, Vert.x, gRPC, JDBC/JPA/MyBatis, AI SDKs, MCP tools, cloud SDKs, messaging and JNI/FFM boundaries are tagged automatically.                            |
+| JVM bytecode              | `jar`, `jimple` | JARs and class directories. Reads JDK classes from an installed JDK 8 or later.                                                                                                                                                                                   |
+| Android                   | `apk`, `dex`    | APKs and split bundles (`.apkm`, `.apks`, `.xapk`). Needs the Android SDK (`ANDROID_HOME` or `--android-sdk`) or the container image.                                                                                                                             |
+| JavaScript and TypeScript | `js`, `ts`      | JavaScript, TypeScript and Flow, Vue, Svelte and SvelteKit, and Astro components. Needs `astgen` from [atom-parsetools](https://github.com/AppThreat/atom-parsetools) 2.x (1.x also works).                                                                       |
+| Python                    | `python`        | Python 3 up to 3.15.                                                                                                                                                                                                                                              |
+| PHP                       | `php`           | PHP 7.0 to 8.5, limited 5.x. Needs PHP 7.4 or later and `phpastgen` from atom-parsetools.                                                                                                                                                                         |
+| Ruby                      | `ruby`          | Ruby 1.8 to 4.0 syntax. Needs `rbastgen` from atom-parsetools and a Ruby 3.4 or 4.0 runtime.                                                                                                                                                                      |
+| Scala                     | `scala`         | Work in progress.                                                                                                                                                                                                                                                 |
 
 ## Installation
 
@@ -125,7 +125,6 @@ atom reachables --profile appsec -l python -o app.atom -s reachables.json .
 # memory-safety findings for C, using the build's compilation database
 atom memory-safety -l c --compile-commands build --format sarif -o app.atom -s findings.sarif .
 ```
-
 
 ## CLI usage
 
@@ -280,7 +279,6 @@ findings, and `--memory-api-config` declares in-house allocation and copy wrappe
 frontends work; the EDG frontend gives the overlay more resolved facts. See
 [C/C++ frontends](./docs/docs/c-frontends.md).
 
-
 ## Reachability profiles
 
 The default reachables run is deliberately broad: it reports every flow from a tagged source to a
@@ -299,9 +297,9 @@ Profiles do two things:
 - **Source restriction**: a profile may narrow the source tags considered. An explicit
   `--source-tag` always overrides this.
 
-| Profile             | Behaviour                                                                                                                                                                                                                                                                      |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `generic` (default) | No additional filtering.                                                                                                                                                                                                                                                       |
+| Profile             | Behaviour                                                                                                                                                                                                                                                                           |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `generic` (default) | No additional filtering.                                                                                                                                                                                                                                                            |
 | `appsec`            | Web/API review. Drops flows neutralised by `validation`, `sanitization`, `sanitizer`, `encode` or `db-read` (ORM reads), and restricts sources to web-facing inputs (`framework-input`, `framework-route`, `framework`, `service-ingress`), so CLI and driver sources are excluded. |
 
 The `db-read` barrier is what removes the bulk of object-identity false positives: when a request only
@@ -595,54 +593,54 @@ atom -o app.atom -l java --export-atom --export-dir <export dir> --with-data-dep
 
 ## Environment variables
 
-| Variable                                | Description                                                                                                                                                |
-| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **CHEN_IGNORE_DIRS**                    | Comma-separated list of directories to ignore for every language frontend.                                                                                 |
-| **CHEN_IGNORE_TEST_DIRS**               | Set to true to ignore common test directories (`test`, `tests`, `mocks`) for every language frontend.                                                      |
-| **CHEN_C_IGNORE_DIRS**                  | Comma-separated list of additional directories to ignore for the C/C++ and header frontends.                                                               |
-| **CHEN_CPP_IGNORE_DIRS**                | Comma-separated list of additional directories to ignore for the C++ frontend.                                                                             |
-| **CHEN_JAVA_IGNORE_DIRS**               | Comma-separated list of additional directories to ignore for the Java source frontend.                                                                     |
-| **CHEN_JIMPLE_IGNORE_DIRS**             | Comma-separated list of directories to ignore for the Jimple/JAR/Android/APK/DEX frontend.                                                                 |
-| **CHEN_SCALA_IGNORE_DIRS**              | Comma-separated list of directories to ignore for the Scala frontend.                                                                                      |
-| **CHEN_JAVASCRIPT_IGNORE_DIRS**         | Comma-separated list of directories to ignore for the JavaScript, TypeScript, and Flow frontend.                                                           |
-| **CHEN_JS_IGNORE_DIRS**                 | Alias for JavaScript, TypeScript, and Flow ignored directories.                                                                                            |
-| **CHEN_TYPESCRIPT_IGNORE_DIRS**         | Alias for TypeScript and Flow ignored directories.                                                                                                         |
-| **CHEN_PYTHON_IGNORE_DIRS**             | Comma-separated list of directories to ignore for Python. If unset, Atom uses Python's default ignored directories.                                        |
-| **CHEN_PHP_IGNORE_DIRS**                | Comma-separated list of additional directories to ignore for the PHP frontend.                                                                             |
-| **CHEN_RUBY_IGNORE_DIRS**               | Comma-separated list of additional directories to ignore for the Ruby frontend.                                                                            |
+| Variable                                | Description                                                                                                                                                                                                                                      |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **CHEN_IGNORE_DIRS**                    | Comma-separated list of directories to ignore for every language frontend.                                                                                                                                                                       |
+| **CHEN_IGNORE_TEST_DIRS**               | Set to true to ignore common test directories (`test`, `tests`, `mocks`) for every language frontend.                                                                                                                                            |
+| **CHEN_C_IGNORE_DIRS**                  | Comma-separated list of additional directories to ignore for the C/C++ and header frontends.                                                                                                                                                     |
+| **CHEN_CPP_IGNORE_DIRS**                | Comma-separated list of additional directories to ignore for the C++ frontend.                                                                                                                                                                   |
+| **CHEN_JAVA_IGNORE_DIRS**               | Comma-separated list of additional directories to ignore for the Java source frontend.                                                                                                                                                           |
+| **CHEN_JIMPLE_IGNORE_DIRS**             | Comma-separated list of directories to ignore for the Jimple/JAR/Android/APK/DEX frontend.                                                                                                                                                       |
+| **CHEN_SCALA_IGNORE_DIRS**              | Comma-separated list of directories to ignore for the Scala frontend.                                                                                                                                                                            |
+| **CHEN_JAVASCRIPT_IGNORE_DIRS**         | Comma-separated list of directories to ignore for the JavaScript, TypeScript, and Flow frontend.                                                                                                                                                 |
+| **CHEN_JS_IGNORE_DIRS**                 | Alias for JavaScript, TypeScript, and Flow ignored directories.                                                                                                                                                                                  |
+| **CHEN_TYPESCRIPT_IGNORE_DIRS**         | Alias for TypeScript and Flow ignored directories.                                                                                                                                                                                               |
+| **CHEN_PYTHON_IGNORE_DIRS**             | Comma-separated list of directories to ignore for Python. If unset, Atom uses Python's default ignored directories.                                                                                                                              |
+| **CHEN_PHP_IGNORE_DIRS**                | Comma-separated list of additional directories to ignore for the PHP frontend.                                                                                                                                                                   |
+| **CHEN_RUBY_IGNORE_DIRS**               | Comma-separated list of additional directories to ignore for the Ruby frontend.                                                                                                                                                                  |
 | **CHEN_JIMPLE_JDK_CLASSES**             | Where the JVM bytecode frontends read JDK classes from: `auto` (default: the running JVM, or an installed JDK in the native image), `image` (always an installed JDK), `platform` (the running JVM) or `none`. Also `-Dchen.jimple.jdk-classes`. |
-| **CHEN_DELOMBOK_MODE**                  | Delombok mode for the Java frontend (`no-delombok`, `default`, `types-only`, `run-delombok`).                                                              |
-| **CHEN_INCLUDE_PATH**                   | Include directories for the C frontend. Separate paths with `:` or `;` (only `;` on Windows).                                                              |
-| **CHEN_ASTGEN_OUT**                     | Existing astgen output directory. Improves performance for JavaScript, TypeScript, and Flow during repeated invocations by reusing existing AST json data. |
-| **EDGA_PATH**                           | The edga binary for `--c-frontend edg` and `edg-fallback`, when `--edga-path` is not given. Otherwise edga is looked up on `PATH`.                          |
-| **ASTGEN_TYPES**                        | Type map engine for astgen 2.x: `native` (parsa, the TypeScript 7 engine) or `ts6`. The `astgen-types` frontend argument sets it for a run.              |
-| **ASTGEN_NATIVE_BIN**                   | Path to `parsa`, the native type map writer of atom-parsetools 2.x, when it is not found next to astgen.                                                    |
-| **ANDROID_HOME**                        | Android SDK directory, used to find `android.jar` for APK, DEX and split-bundle inputs when `--android-sdk` is not given.                                   |
-| **GEM_HOME**, **BUNDLE_PATH**           | Where installed gems are found, for package URLs in the Ruby callsites slice.                                                                              |
-| **GRADLE_USER_HOME**                    | Gradle cache used, with the local Maven repository, to attribute JVM bytecode callsites to packages. Nothing is downloaded.                                 |
-| **ATOM_CONFIG_FILE**                    | JSON config file for frontend options and the export and algorithms commands, when `--config` is not given.                                                |
-| **ATOM_TOOLS_OPENAPI_FORMAT**           | OpenAPI format for atom-tools. Default: `openapi3.1.0`; alternative: `openapi3.0.1`.                                                                       |
-| **ATOM_TOOLS_WORK_DIR**                 | Working directory for atom-tools. Defaults to atom input path.                                                                                             |
-| **ATOM_SCALASEM_WORK_DIR**              | Working directory for scalasem. Defaults to atom input path.                                                                                               |
-| **ATOM_SCALASEM_REUSE**                 | Set to `true` to reuse an existing scalasem version 2 report of the same project instead of running scalasem again.                                        |
-| **ATOM_SCALASEM_SLICES_FILE**           | scalasem report path; a relative path resolves against the scalasem work directory. When unset, the report is written beside the `-s` slices file, else beside the `-o` atom file, else into the input path. |
-| **ATOM_JVM_ARGS**                       | Overrides the JVM arguments, including heap memory values, constructed by the atom Node.js wrapper.                                                        |
-| **ATOM_JAVA_HOME**                      | Java 23 or above to be used by atom.                                                                                                                       |
-| **ATOM_TIMEOUT**                        | Maximum run time in milliseconds, enforced by the atom Node.js wrapper: atom is stopped with SIGTERM, then SIGKILL, and the wrapper exits with status 124. |
-| **ATOM_KILL_GRACE_MS**                  | How long the wrapper waits after SIGTERM before it kills atom with SIGKILL. Default: `10000`.                                                              |
-| **ATOM_PARENT_PID**                     | Supervising process id; cdxgen sets its own. The wrapper stops atom when it exits, and passes its own id on, so atom exits if the wrapper is killed.       |
-| **PHP_CMD**                             | Overrides the PHP command used by the PHP frontend.                                                                                                        |
-| **PHP_PARSER_BIN**                      | Overrides the php-parse command used by the PHP frontend.                                                                                                  |
-| **SCALA_CMD**                           | Overrides the scala command.                                                                                                                               |
-| **SCALAC_CMD**                          | Overrides the scalac command used by the scala frontend.                                                                                                   |
-| **ASTGEN_IGNORE_DIRS**                  | Comma-separated list of directories to ignore by the JavaScript astgen pre-processor command.                                                              |
-| **ASTGEN_IGNORE_FILE_PATTERN**          | File pattern to ignore by the JavaScript astgen pre-processor command.                                                                                     |
-| **ASTGEN_INCLUDE_NODE_MODULES_BUNDLES** | Also include source code from node_modules directory. Makes the flows more complete at the cost of increased memory use.                                   |
-| **JAVA_CMD**                            | Overrides the java command.                                                                                                                                |
-| **RUBY_CMD**                            | Overrides the Ruby command used by the `rbastgen` wrapper.                                                                                                 |
-| **ATOM_RUBY_HOME**                      | Ruby installation directory for the `rbastgen` wrapper, when Ruby is not on `PATH`.                                                                        |
-| **RUBY_ASTGEN_BIN**                     | Path to the `ruby_ast_gen` script that the `rbastgen` wrapper runs. The simplest way to test a generator build.                                            |
-| **RBASTGEN_PATH**                       | Path to the `rbastgen` executable itself, overriding the one on `PATH`; the `rbastgen.path` system property takes precedence.                              |
+| **CHEN_DELOMBOK_MODE**                  | Delombok mode for the Java frontend (`no-delombok`, `default`, `types-only`, `run-delombok`).                                                                                                                                                    |
+| **CHEN_INCLUDE_PATH**                   | Include directories for the C frontend. Separate paths with `:` or `;` (only `;` on Windows).                                                                                                                                                    |
+| **CHEN_ASTGEN_OUT**                     | Existing astgen output directory. Improves performance for JavaScript, TypeScript, and Flow during repeated invocations by reusing existing AST json data.                                                                                       |
+| **EDGA_PATH**                           | The edga binary for `--c-frontend edg` and `edg-fallback`, when `--edga-path` is not given. Otherwise edga is looked up on `PATH`.                                                                                                               |
+| **ASTGEN_TYPES**                        | Type map engine for astgen 2.x: `native` (parsa, the TypeScript 7 engine) or `ts6`. The `astgen-types` frontend argument sets it for a run.                                                                                                      |
+| **ASTGEN_NATIVE_BIN**                   | Path to `parsa`, the native type map writer of atom-parsetools 2.x, when it is not found next to astgen.                                                                                                                                         |
+| **ANDROID_HOME**                        | Android SDK directory, used to find `android.jar` for APK, DEX and split-bundle inputs when `--android-sdk` is not given.                                                                                                                        |
+| **GEM_HOME**, **BUNDLE_PATH**           | Where installed gems are found, for package URLs in the Ruby callsites slice.                                                                                                                                                                    |
+| **GRADLE_USER_HOME**                    | Gradle cache used, with the local Maven repository, to attribute JVM bytecode callsites to packages. Nothing is downloaded.                                                                                                                      |
+| **ATOM_CONFIG_FILE**                    | JSON config file for frontend options and the export and algorithms commands, when `--config` is not given.                                                                                                                                      |
+| **ATOM_TOOLS_OPENAPI_FORMAT**           | OpenAPI format for atom-tools. Default: `openapi3.1.0`; alternative: `openapi3.0.1`.                                                                                                                                                             |
+| **ATOM_TOOLS_WORK_DIR**                 | Working directory for atom-tools. Defaults to atom input path.                                                                                                                                                                                   |
+| **ATOM_SCALASEM_WORK_DIR**              | Working directory for scalasem. Defaults to atom input path.                                                                                                                                                                                     |
+| **ATOM_SCALASEM_REUSE**                 | Set to `true` to reuse an existing scalasem version 2 report of the same project instead of running scalasem again.                                                                                                                              |
+| **ATOM_SCALASEM_SLICES_FILE**           | scalasem report path; a relative path resolves against the scalasem work directory. When unset, the report is written beside the `-s` slices file, else beside the `-o` atom file, else into the input path.                                     |
+| **ATOM_JVM_ARGS**                       | Overrides the JVM arguments, including heap memory values, constructed by the atom Node.js wrapper.                                                                                                                                              |
+| **ATOM_JAVA_HOME**                      | Java 23 or above to be used by atom.                                                                                                                                                                                                             |
+| **ATOM_TIMEOUT**                        | Maximum run time in milliseconds, enforced by the atom Node.js wrapper: atom is stopped with SIGTERM, then SIGKILL, and the wrapper exits with status 124.                                                                                       |
+| **ATOM_KILL_GRACE_MS**                  | How long the wrapper waits after SIGTERM before it kills atom with SIGKILL. Default: `10000`.                                                                                                                                                    |
+| **ATOM_PARENT_PID**                     | Supervising process id; cdxgen sets its own. The wrapper stops atom when it exits, and passes its own id on, so atom exits if the wrapper is killed.                                                                                             |
+| **PHP_CMD**                             | Overrides the PHP command used by the PHP frontend.                                                                                                                                                                                              |
+| **PHP_PARSER_BIN**                      | Overrides the php-parse command used by the PHP frontend.                                                                                                                                                                                        |
+| **SCALA_CMD**                           | Overrides the scala command.                                                                                                                                                                                                                     |
+| **SCALAC_CMD**                          | Overrides the scalac command used by the scala frontend.                                                                                                                                                                                         |
+| **ASTGEN_IGNORE_DIRS**                  | Comma-separated list of directories to ignore by the JavaScript astgen pre-processor command.                                                                                                                                                    |
+| **ASTGEN_IGNORE_FILE_PATTERN**          | File pattern to ignore by the JavaScript astgen pre-processor command.                                                                                                                                                                           |
+| **ASTGEN_INCLUDE_NODE_MODULES_BUNDLES** | Also include source code from node_modules directory. Makes the flows more complete at the cost of increased memory use.                                                                                                                         |
+| **JAVA_CMD**                            | Overrides the java command.                                                                                                                                                                                                                      |
+| **RUBY_CMD**                            | Overrides the Ruby command used by the `rbastgen` wrapper.                                                                                                                                                                                       |
+| **ATOM_RUBY_HOME**                      | Ruby installation directory for the `rbastgen` wrapper, when Ruby is not on `PATH`.                                                                                                                                                              |
+| **RUBY_ASTGEN_BIN**                     | Path to the `ruby_ast_gen` script that the `rbastgen` wrapper runs. The simplest way to test a generator build.                                                                                                                                  |
+| **RBASTGEN_PATH**                       | Path to the `rbastgen` executable itself, overriding the one on `PATH`; the `rbastgen.path` system property takes precedence.                                                                                                                    |
 
 ## Advanced Configuration
 
@@ -663,24 +661,24 @@ The following arguments are supported when `--language` is `c`, `cpp` or `c++`, 
 header-only modes `h`, `hpp` and `i`. `atom -l c --frontend-args-keys` lists every key with its
 default.
 
-| Key                      | Type    | Description                                                                               | Example                           |
-| :----------------------- | :------ | :---------------------------------------------------------------------------------------- | :-------------------------------- |
-| `defines`                | List    | Preprocessor definitions.                                                                 | `defines=DEBUG,VERSION=2`         |
-| `includes`               | List    | Additional header include paths (alias: `include-paths`).                                 | `includes=/opt/a/include,/opt/b`  |
-| `include-files`          | List    | Header files to include in every translation unit.                                        | `include-files=config.h`          |
-| `macro-files`            | List    | Files whose macro definitions apply to every translation unit.                            | `macro-files=build/defs.h`        |
-| `cpp-standard`           | String  | The C++ standard version to use.                                                          | `cpp-standard=c++17`              |
-| `compile-commands`       | String  | A JSON compilation database (or a directory holding `compile_commands.json`): each translation unit is parsed with its own flags, and only its units and the project's headers are parsed. | `compile-commands=build`          |
-| `compile-commands-only`  | Boolean | With `compile-commands`, parse only the database's translation units.                     | `compile-commands-only=true`      |
-| `auto-defines`           | Boolean | Run the macro census and define the build-option macros it finds before parsing.          | `auto-defines=true`               |
-| `macro-census`           | String  | Write the macro census to `<file>.json` and `<file>.h`.                                   | `macro-census=/tmp/census`        |
-| `include-auto-discovery` | Boolean | Ask `gcc` and `clang` for the system include paths and guess the project's include dirs.  | `include-auto-discovery=true`     |
-| `function-bodies`        | Boolean | Parse function bodies (default `true`).                                                   | `function-bodies=false`           |
-| `parse-inactive-code`    | Boolean | Parse code within disabled preprocessor blocks (e.g., inside `#if 0`).                    | `parse-inactive-code=true`        |
-| `with-image-locations`   | Boolean | Create image locations (explains how a name made it into the translation unit).           | `with-image-locations=true`       |
-| `enable-ast-cache`       | Boolean | Cache parsed ASTs to disk to speed up later runs on unchanged files (default `true`).     | `enable-ast-cache=false`          |
-| `ast-cache-dir`          | String  | Directory to store cached AST files. Defaults to `.chen` in the input directory.          | `ast-cache-dir=/tmp/cache`        |
-| `only-ast-cache`         | Boolean | Only generate AST cache files and exit. Useful for large projects to avoid OOM.           | `only-ast-cache=true`             |
+| Key                      | Type    | Description                                                                                                                                                                                | Example                          |
+| :----------------------- | :------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------- |
+| `defines`                | List    | Preprocessor definitions.                                                                                                                                                                  | `defines=DEBUG,VERSION=2`        |
+| `includes`               | List    | Additional header include paths (alias: `include-paths`).                                                                                                                                  | `includes=/opt/a/include,/opt/b` |
+| `include-files`          | List    | Header files to include in every translation unit.                                                                                                                                         | `include-files=config.h`         |
+| `macro-files`            | List    | Files whose macro definitions apply to every translation unit.                                                                                                                             | `macro-files=build/defs.h`       |
+| `cpp-standard`           | String  | The C++ standard version to use.                                                                                                                                                           | `cpp-standard=c++17`             |
+| `compile-commands`       | String  | A JSON compilation database (or a directory holding `compile_commands.json`): each translation unit is parsed with its own flags, and only its units and the project's headers are parsed. | `compile-commands=build`         |
+| `compile-commands-only`  | Boolean | With `compile-commands`, parse only the database's translation units.                                                                                                                      | `compile-commands-only=true`     |
+| `auto-defines`           | Boolean | Run the macro census and define the build-option macros it finds before parsing.                                                                                                           | `auto-defines=true`              |
+| `macro-census`           | String  | Write the macro census to `<file>.json` and `<file>.h`.                                                                                                                                    | `macro-census=/tmp/census`       |
+| `include-auto-discovery` | Boolean | Ask `gcc` and `clang` for the system include paths and guess the project's include dirs.                                                                                                   | `include-auto-discovery=true`    |
+| `function-bodies`        | Boolean | Parse function bodies (default `true`).                                                                                                                                                    | `function-bodies=false`          |
+| `parse-inactive-code`    | Boolean | Parse code within disabled preprocessor blocks (e.g., inside `#if 0`).                                                                                                                     | `parse-inactive-code=true`       |
+| `with-image-locations`   | Boolean | Create image locations (explains how a name made it into the translation unit).                                                                                                            | `with-image-locations=true`      |
+| `enable-ast-cache`       | Boolean | Cache parsed ASTs to disk to speed up later runs on unchanged files (default `true`).                                                                                                      | `enable-ast-cache=false`         |
+| `ast-cache-dir`          | String  | Directory to store cached AST files. Defaults to `.chen` in the input directory.                                                                                                           | `ast-cache-dir=/tmp/cache`       |
+| `only-ast-cache`         | Boolean | Only generate AST cache files and exit. Useful for large projects to avoid OOM.                                                                                                            | `only-ast-cache=true`            |
 
 > **Note:** Boolean values must be passed as the strings `true` or `false`. A list value keeps its
 > own commas: `--frontend-args includes=/a,/b,cpp-standard=c++17` sets two include paths and the
@@ -688,9 +686,9 @@ default.
 
 ### Supported Arguments (JavaScript and TypeScript)
 
-| Key            | Type   | Description                                                                                                                                   | Example              |
-| :------------- | :----- | :-------------------------------------------------------------------------------------------------------------------------------------------- | :------------------- |
-| `astgen-types` | Enum   | Type map engine for astgen 2.x: `native` (parsa, the TypeScript 7 engine) or `ts6`. An unknown value is reported and ignored.                 | `astgen-types=ts6`   |
+| Key            | Type | Description                                                                                                                   | Example            |
+| :------------- | :--- | :---------------------------------------------------------------------------------------------------------------------------- | :----------------- |
+| `astgen-types` | Enum | Type map engine for astgen 2.x: `native` (parsa, the TypeScript 7 engine) or `ts6`. An unknown value is reported and ignored. | `astgen-types=ts6` |
 
 `atom -l js --frontend-args-keys` lists every key for the language with its default.
 
@@ -806,7 +804,6 @@ bash build.sh && sudo npm install -g .
 Tests that need an external tool cancel themselves without it: astgen, phpastgen and rbastgen from
 atom-parsetools, PHP, and edga (`EDGA_PATH`) for the EDG frontend.
 
-
 ### Testing Ruby against a specific rbastgen
 
 Ruby support depends on the external [ruby_ast_gen](https://github.com/AppThreat/ruby_ast_gen)
@@ -854,7 +851,6 @@ chennai> importAtom("/home/almalinux/work/sandbox/apollo/app.atom")
 [atom-tools](https://github.com/AppThreat/atom-tools) works with atom's slices: it converts usages
 slices to OpenAPI, and filters, queries and validates slices.
 
-
 ## Troubleshooting
 
 ### atom file is incomplete for large JS/TS projects
@@ -877,7 +873,6 @@ export ASTGEN_IGNORE_DIRS=""
 ## Enterprise support
 
 Enterprise support including custom language development and integration services is available via AppThreat Ltd.
-
 
 ## Sponsors
 

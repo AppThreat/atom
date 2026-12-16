@@ -29,21 +29,21 @@ frontend gave it a position; the console reports the uses it had to skip
 
 Every record has these fields:
 
-| field             | meaning                                                                                       |
-|-------------------|-----------------------------------------------------------------------------------------------|
-| `file`            | file of the use, relative to the input (for bytecode, the source file the class names)         |
-| `line`, `col`     | position of the use itself; `col` is `-1` where the frontend has no column                      |
-| `method`          | the enclosing method's full name, empty where the use sits outside any method                  |
-| `module`          | what the use belongs to: an npm package, a Python module, a Java class, a PHP class, a Ruby constant, a C header |
-| `path`            | what is used inside the module: an export, a member, a method, a macro, a field (empty for a use of the module itself) |
-| `kind`            | what the use is (per language below)                                                          |
-| `via`             | how the module was found: `binding`, `type`, `name` or `macro`                                |
-| `resolvedMethod`  | the callee's full name when the frontend resolved one, else empty; its spelling is the frontend's, so do not parse it |
-| `builtin`         | `true` for the language's standard library (see "Builtin" below)                              |
-| `declaringModule` | the class that declares a called method when it differs from the receiver's static type; Java source only |
-| `purl`            | the package URL of the distribution the module belongs to, when atom knows one; left out while empty |
+| field             | meaning                                                                                                                                        |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `file`            | file of the use, relative to the input (for bytecode, the source file the class names)                                                         |
+| `line`, `col`     | position of the use itself; `col` is `-1` where the frontend has no column                                                                     |
+| `method`          | the enclosing method's full name, empty where the use sits outside any method                                                                  |
+| `module`          | what the use belongs to: an npm package, a Python module, a Java class, a PHP class, a Ruby constant, a C header                               |
+| `path`            | what is used inside the module: an export, a member, a method, a macro, a field (empty for a use of the module itself)                         |
+| `kind`            | what the use is (per language below)                                                                                                           |
+| `via`             | how the module was found: `binding`, `type`, `name` or `macro`                                                                                 |
+| `resolvedMethod`  | the callee's full name when the frontend resolved one, else empty; its spelling is the frontend's, so do not parse it                          |
+| `builtin`         | `true` for the language's standard library (see "Builtin" below)                                                                               |
+| `declaringModule` | the class that declares a called method when it differs from the receiver's static type; Java source only                                      |
+| `purl`            | the package URL of the distribution the module belongs to, when atom knows one; left out while empty                                           |
 | `resolvedPath`    | C and C++ only: the file the include of the record's header resolved to; left out when the record's own file did not include the header itself |
-| `isSystem`        | C and C++ only: `true` when that include was written as a system include (`<...>`); present only when true |
+| `isSystem`        | C and C++ only: `true` when that include was written as a system include (`<...>`); present only when true                                     |
 
 The field list is published as a
 [JSON Schema](https://github.com/AppThreat/atom/blob/main/specification/schemas/CallSitesRecord.json).
@@ -137,12 +137,14 @@ the project's own code unless they lead into vendored code. The sources are the 
    global (`Promise`) give none.
 
 <!-- command: javascript -->
+
 ```bash
 cp -R src/test/resources/js-usages/callsites /tmp/ex-javascript
 atom callsites --cache none -l javascript -o /tmp/ex-javascript.atom -s /tmp/ex-javascript.json /tmp/ex-javascript
 ```
 
 <!-- output: javascript -->
+
 ```json
 {"file":"src/app.js","line":12,"col":21,"method":"src/app.js::program:list","module":"@aws-sdk/client-s3","path":"S3Client","kind":"new","via":"binding","resolvedMethod":"","builtin":false,"declaringModule":""}
 {"file":"src/app.js","line":13,"col":21,"method":"src/app.js::program:list","module":"jsonwebtoken","path":"sign","kind":"call","via":"binding","resolvedMethod":"jsonwebtoken:jwt:sign","builtin":false,"declaringModule":""}
@@ -163,12 +165,14 @@ imports the frontend resolved to a project file are project code and give no rec
 is assigned more than once gets no origin.
 
 <!-- command: python -->
+
 ```bash
 cp -R src/test/resources/py-usages/callsites /tmp/ex-python
 atom callsites --cache none -l python -o /tmp/ex-python.atom -s /tmp/ex-python.json /tmp/ex-python
 ```
 
 <!-- output: python -->
+
 ```json
 {"file":"exceptions.py","line":6,"col":16,"method":"exceptions.guarded","module":"requests","path":"get","kind":"call","via":"binding","resolvedMethod":"requests.get","builtin":false,"declaringModule":""}
 {"file":"heritage.py","line":4,"col":-1,"method":"heritage","module":"click","path":"Command","kind":"extends","via":"name","resolvedMethod":"click.Command","builtin":false,"declaringModule":""}
@@ -187,12 +191,14 @@ and every other kind are `via` `binding`. Lombok-generated members count. The pu
 jars the frontend recorded in `java-classpath.json`.
 
 <!-- command: java -->
+
 ```bash
 cp -R src/test/resources/java-callsites/src /tmp/ex-java
 atom callsites --cache none -l java -o /tmp/ex-java.atom -s /tmp/ex-java.json /tmp/ex-java
 ```
 
 <!-- output: java -->
+
 ```json
 {"file":"proj/Calls.java","line":9,"col":9,"method":"proj.Calls.call:void()","module":"web.Security","path":"login","kind":"call","via":"type","resolvedMethod":"web.Security.login:<unresolvedSignature>(1)","builtin":false,"declaringModule":""}
 {"file":"proj/Annotations.java","line":13,"col":15,"method":"proj.Annotations.handle:void(java.lang.String)","module":"web.RequestParam","path":"","kind":"annotation","via":"binding","resolvedMethod":"web.RequestParam","builtin":false,"declaringModule":""}
@@ -213,12 +219,14 @@ what is external and gives the purl; without it, every class the project does no
 as external.
 
 <!-- command: php -->
+
 ```bash
 cp -R src/test/resources/php-callsites /tmp/ex-php
 atom callsites --cache none -l php -o /tmp/ex-php.atom -s /tmp/ex-php.json /tmp/ex-php
 ```
 
 <!-- output: php -->
+
 ```json
 {"file":"src/Shapes.php","line":15,"col":21,"method":"src/Shapes.php:<global>","module":"Acme\\Widgets\\Widget","path":"","kind":"extends","via":"binding","resolvedMethod":"Acme\\Widgets\\Widget","builtin":false,"declaringModule":"","purl":"pkg:composer/acme/widgets@1.2.0"}
 {"file":"src/Shapes.php","line":15,"col":39,"method":"src/Shapes.php:<global>","module":"Countable","path":"","kind":"extends","via":"binding","resolvedMethod":"Countable","builtin":true,"declaringModule":""}
@@ -236,12 +244,14 @@ first candidate that core Ruby or an installed gem defines wins. A local bound o
 typed calls on gem objects give no record.
 
 <!-- command: ruby -->
+
 ```bash
 cp -R src/test/resources/ruby-callsites /tmp/ex-ruby
 atom callsites --cache none -l ruby -o /tmp/ex-ruby.atom -s /tmp/ex-ruby.json /tmp/ex-ruby
 ```
 
 <!-- output: ruby -->
+
 ```json
 {"file":"lib/shapes.rb","line":7,"col":19,"method":"lib/shapes.rb:<main>","module":"Faraday::Middleware","path":"","kind":"extends","via":"binding","resolvedMethod":"Faraday.Middleware","builtin":false,"declaringModule":"","purl":"pkg:gem/faraday@2.9.0"}
 {"file":"lib/reopened.rb","line":9,"col":17,"method":"lib/reopened.rb:<main>","module":"ActiveRecord::Migration","path":"[]","kind":"call","via":"binding","resolvedMethod":"ActiveRecord.Migration","builtin":false,"declaringModule":""}
@@ -269,6 +279,7 @@ it needs `--app-prefix`. Sibling packages outside the boundary are dependencies.
 the fixture sources:
 
 <!-- command: jar -->
+
 ```bash
 javac -d /tmp/ex-jar-classes $(find src/test/resources/jvm-callsites/src -name '*.java')
 cp -R src/test/resources/jvm-callsites/meta/* /tmp/ex-jar-classes/
@@ -278,6 +289,7 @@ atom callsites --cache none -l jar --jdk-path $JAVA_HOME -o /tmp/ex-jar.atom -s 
 ```
 
 <!-- output: jar -->
+
 ```json
 {"file":"me/app/App.java","line":11,"col":-1,"method":"me.app.App.<init>:void()","module":"me.lib.Lib","path":"<init>","kind":"new","via":"binding","resolvedMethod":"me.lib.Lib.<init>:void(java.lang.String)","builtin":false,"declaringModule":"","purl":"pkg:maven/me.lib/lib-lib@0.1.0"}
 {"file":"me/app/App.java","line":14,"col":-1,"method":"me.app.App.viaLib:java.lang.String()","module":"me.lib.Lib","path":"label","kind":"call","via":"type","resolvedMethod":"me.lib.Lib.label:java.lang.String()","builtin":false,"declaringModule":"","purl":"pkg:maven/me.lib/lib-lib@0.1.0"}
@@ -288,12 +300,14 @@ atom callsites --cache none -l jar --jdk-path $JAVA_HOME -o /tmp/ex-jar.atom -s 
 The committed dex fixture has no manifest, so the boundary is the prefix you give:
 
 <!-- command: dex -->
+
 ```bash
 cp src/test/resources/jvm-callsites/dex/classes.dex /tmp/ex-dex.dex
 atom callsites --cache none -l dex --jdk-path $JAVA_HOME --app-prefix dexy.app -o /tmp/ex-dex.atom -s /tmp/ex-dex.json /tmp/ex-dex.dex
 ```
 
 <!-- output: dex -->
+
 ```json
 {"file":"dexy/app/Dexy.java","line":3,"col":-1,"method":"dexy.app.Dexy.<init>:void()","module":"java.lang.Object","path":"<init>","kind":"ref","via":"binding","resolvedMethod":"java.lang.Object.<init>:void()","builtin":true,"declaringModule":""}
 {"file":"dexy/app/Dexy.java","line":6,"col":-1,"method":"dexy.app.Dexy.check:boolean(java.lang.String)","module":"java.lang.String","path":"isEmpty","kind":"call","via":"type","resolvedMethod":"java.lang.String.isEmpty:boolean()","builtin":true,"declaringModule":""}
@@ -324,12 +338,14 @@ header's place decides, not its name. Both frontends work (`--c-frontend cdt|edg
 the macro uses from the IL.
 
 <!-- command: c -->
+
 ```bash
 cp -R src/test/resources/c-callsites /tmp/ex-c
 atom callsites --cache none -l c --include-path /tmp/ex-c/externlib -o /tmp/ex-c.atom -s /tmp/ex-c.json /tmp/ex-c/proj
 ```
 
 <!-- output: c -->
+
 ```json
 {"file":"main.c","line":18,"col":11,"method":"use_all","module":"lib.h","path":"lib_func","kind":"call","via":"binding","resolvedMethod":"lib_func","builtin":false,"declaringModule":""}
 {"file":"main.c","line":14,"col":3,"method":"use_all","module":"lib.h","path":"field_a","kind":"type","via":"type","resolvedMethod":"<operator>.fieldAccess","builtin":false,"declaringModule":""}
@@ -359,12 +375,14 @@ components are stored in the atom (`callsites-vendored.json`, and `callsites-c-l
 so a later `callsites` run on the atom needs no option.
 
 <!-- command: vendored-javascript -->
+
 ```bash
 cp -R src/test/resources/vendored/javascript /tmp/ex-vendored-javascript
 atom callsites --cache none -l javascript --external-paths third_party -o /tmp/ex-vendored-javascript.atom -s /tmp/ex-vendored-javascript.json /tmp/ex-vendored-javascript
 ```
 
 <!-- output: vendored-javascript -->
+
 ```json
 {"file":"main.js","line":6,"col":0,"method":"main.js::program:Child","module":"third_party","path":"Base","kind":"extends","via":"binding","resolvedMethod":"","builtin":false,"declaringModule":""}
 {"file":"main.js","line":8,"col":0,"method":"main.js::program","module":"third_party","path":"run","kind":"call","via":"binding","resolvedMethod":"third_party/lib/index.js::program:run","builtin":false,"declaringModule":""}

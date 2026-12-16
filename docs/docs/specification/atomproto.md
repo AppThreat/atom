@@ -867,6 +867,8 @@ message UsageSlice {
     }
 
     // Packages the object usage slices along with location and an optional method source code.
+    // For a C/C++ #include, fullName is the header as written, fileName the including file, and
+    // resolvedPath and isSystem say where the include resolved and whether it named a system header.
     message MethodUsageSlice {
         // Raw source code of the method
         string code = 1;
@@ -879,6 +881,14 @@ message UsageSlice {
         // Column number
         uint32 columnNumber = 5;
         repeated ObjectUsageSlice usages = 6;
+        // Method signature
+        string signature = 7;
+        // C/C++ include only: the file the include resolved to
+        string resolvedPath = 8;
+        // C/C++ include only: true for a system include (<...>)
+        bool isSystem = 9;
+        // C/C++ include only: the functions the including file calls that the header declares
+        repeated string importedSymbols = 10;
     }
 
     // Represents a local transfer of data via aliasing. The data defined is via some alias.
@@ -925,8 +935,27 @@ message UsageSlice {
         uint32 columnNumber = 6;
     }
 
+    // Unicode in the source that hides what the code does
+    message SourceIntegrityFinding {
+        // unicode-confusable: a name that looks like another name of its file, or that the file
+        // spells differently from what it means;
+        // unicode-bidi-control: bidirectional formatting characters in a string or comment;
+        // unicode-hidden-code: a Java Unicode escape that ends a line, comment or literal
+        string kind = 1;
+        // File name
+        string fileName = 2;
+        // Line number
+        uint32 lineNumber = 3;
+        // The name, the literal, or "comment"
+        string name = 4;
+        // The look-alike names, or the code points (U+202E)
+        string detail = 5;
+    }
+
     repeated MethodUsageSlice objectSlices = 1;
     repeated UserDefinedTypes userDefinedTypes = 2;
+    // Present only when there are findings
+    repeated SourceIntegrityFinding sourceIntegrity = 3;
 }
 
 message Nodes {
@@ -948,18 +977,20 @@ message Nodes {
         string typeFullName = 8;
         // Parent method name
         string parentMethodName = 9;
+        // Parent method signature
+        string parentMethodSignature = 10;
         // Parent filename
-        string parentFileName = 10;
+        string parentFileName = 11;
         // Parent package name
-        string parentPackageName = 11;
+        string parentPackageName = 12;
         // Parent class name
-        string parentClassName = 12;
+        string parentClassName = 13;
         // Line number
-        uint32 lineNumber = 13;
+        uint32 lineNumber = 14;
         // Column number
-        uint32 columnNumber = 14;
+        uint32 columnNumber = 15;
         // Tags. Can contain simple names including package url
-        string tags = 15;
+        string tags = 16;
 }
 
 /**
@@ -998,11 +1029,12 @@ message DataFlowSlice {
 }
 
 /**
-* Reachables slices offers a list of reachable nodes based on automated tags exported from data dependency graph
-*/
+ * Reachables slices offers a list of reachable nodes based on automated tags exported from data dependency graph
+ */
 message ReachableSlice {
-  repeated Nodes flows = 1;
-  repeated string purls = 2;
+
+    repeated Nodes flows = 1;
+    repeated string purls = 2;
 }
 
 message ReachableSliceList {
