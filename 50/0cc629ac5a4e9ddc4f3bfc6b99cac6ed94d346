@@ -1,0 +1,30 @@
+.github/workflows/nodejstests.yml
+  s_d49dfe48ad23c4::t_c44b0df7c10e16 21,31-34,36
+.github/workflows/pr.yml
+  s_d49dfe48ad23c4::t_94f911f004e02a 4,25-26,58,60
+  s_d49dfe48ad23c4::t_c44b0df7c10e16 35-38,40
+.github/workflows/repotests.yml
+  s_d49dfe48ad23c4::t_c44b0df7c10e16 21,31-34,36
+.github/workflows/release.yml
+  s_d49dfe48ad23c4::t_94f911f004e02a 7,11-16
+.github/workflows/container-pr.yml
+  s_d49dfe48ad23c4::t_72f795644e272e 1-90
+.github/actions/changes/action.yml
+  s_d49dfe48ad23c4::t_c44b0df7c10e16 1-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "500cc629ac5a4e9ddc4f3bfc6b99cac6ed94d346",
+  "prompts": {},
+  "sessions": {
+    "s_d49dfe48ad23c4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dc5fa8ed-87b0-4097-b958-abb69606932d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

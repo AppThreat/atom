@@ -1,0 +1,19 @@
+src/main/scala/io/appthreat/atom/slicing/ReachableSlicing.scala
+  s_d49dfe48ad23c4::t_399a14c3f01147 804-805,808-816,825-826
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3dae60387141611be916bd9cabb03ec2d0489a4b",
+  "prompts": {},
+  "sessions": {
+    "s_d49dfe48ad23c4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dc5fa8ed-87b0-4097-b958-abb69606932d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+src/test/scala/io/appthreat/atom/ReachablesCrossLanguageWorkflowTests.scala
+  s_d49dfe48ad23c4::t_ab5c8b779261b9 484-486,528-546,556-557
+  s_d49dfe48ad23c4::t_4aaa0a33cac6be 558-562
+  h_0926447d100ad2 483,487-527,547-555,563-570
+src/main/scala/io/appthreat/atom/slicing/ReachableSlicing.scala
+  h_0926447d100ad2 801-817,822-826,830,833-843,846-850
+  s_d49dfe48ad23c4::t_ab5c8b779261b9 844-845
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "47a79c9f826dc078886c0bfd1c231f3bd1686b8f",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  },
+  "sessions": {
+    "s_d49dfe48ad23c4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dc5fa8ed-87b0-4097-b958-abb69606932d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

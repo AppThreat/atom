@@ -1,0 +1,28 @@
+ci/Dockerfile
+  h_0926447d100ad2 20
+ci/Dockerfile-alpine-ruby
+  h_0926447d100ad2 7
+ci/Dockerfile-alpine-ruby3
+  h_0926447d100ad2 7
+ci/Dockerfile-ruby
+  h_0926447d100ad2 7
+ci/Dockerfile-ruby3
+  h_0926447d100ad2 7
+ci/Dockerfile-sle
+  h_0926447d100ad2 20
+src/main/scala/io/appthreat/atom/slicing/ReachableSlicing.scala
+  h_0926447d100ad2 812-816,844,847-848
+src/test/scala/io/appthreat/atom/ReachablesCrossLanguageWorkflowTests.scala
+  h_0926447d100ad2 526-527,541-550
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3714bee50fc4b428f44bb42fbdaef09059b804dc",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
