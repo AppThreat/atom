@@ -82,6 +82,20 @@ object PythonDependencyParser extends XDependencyParser:
           .headOption
           .map(l => X2Cpg.stripQuotes(l.code))
 
+  private val parenthesisedRequirement = """^(\s*[\[\]/.\w_-]+\s*)\(([^()]*)\)(.*)$""".r
+
+  /** PEP 508 also allows the older form `name (>=1.0, <2)`. Drop the parentheses so the specifier
+    * set is read like `name>=1.0, <2`; an environment marker after them is kept as written.
+    */
+  private def unwrapParenthesisedSpecifiers(requirement: String): String =
+      requirement match
+        case parenthesisedRequirement(name, specifiers, rest) =>
+            s"${name.trim}${specifiers.trim}$rest"
+        case other => other
+
+  private def exactPinClause(versionSpecifiers: String): Option[String] =
+      versionSpecifiers.split(',').find(isExactPin)
+
   private def parseSetupPy(cpg: Cpg): Set[ModuleWithVersion] =
     val dataFlowEnabled     = cpg.metaData.overlays.contains(OssDataFlow.overlayName)
     val requirementsPattern = """([\[\]/.\w_-]+)\s?((=>|<=|==|>=|=<|<|>|!=|~=).*)""".r
@@ -120,17 +134,18 @@ object PythonDependencyParser extends XDependencyParser:
     val initialTraversal = if dataFlowEnabled then setupCall.reachableBy(dataSourcesToRequires)
     else dataSourcesToRequires ++ installOrExtraRequires
     findOriginalDeclaration(initialTraversal)
-        .map(x => X2Cpg.stripQuotes(x.code))
+        .map(x => unwrapParenthesisedSpecifiers(X2Cpg.stripQuotes(x.code)))
         .map {
 
             case requirementsPattern(name, versionSpecifiers, _)
-                if versionSpecifiers.contains("==") =>
+                if exactPinClause(versionSpecifiers).isDefined =>
                 val versions     = versionSpecifiers.split(',').toSeq
-                val exactVersion = versions.find(_.startsWith("==")).get
+                val exactIndex   = versions.indexWhere(isExactPin)
+                val exactVersion = versions(exactIndex).trim.stripPrefix("==").trim
                 ModuleWithVersion(
                   name,
-                  exactVersion.stripPrefix("=="),
-                  versions.diff(Seq(exactVersion)).mkString(",")
+                  exactVersion,
+                  versions.patch(exactIndex, Nil, 1).mkString(",")
                 )
             case requirementsPattern(name, versionSpecifiers, _) =>
                 ModuleWithVersion(name, versionSpecifiers = versionSpecifiers)

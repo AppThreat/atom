@@ -621,4 +621,50 @@ class PythonDependencyScannerTests extends PySrc2CpgFixture(withOssDataflow = fa
           )
       }
   }
+
+  "exact pins in setup.py install_requires" should {
+      lazy val cpg = code(
+        """
+        |from setuptools import setup
+        |
+        |setup(
+        |    name="pins",
+        |    install_requires=[
+        |        "werkzeug!=3.0.0,==3.0.3",
+        |        "spaced>=1, ==2",
+        |        "arbitrary===2",
+        |        "wildcard==1.*",
+        |        "marked==1.0; python_version>='3.8'",
+        |        "lone==4.1",
+        |        "paren (==1.0)",
+        |        "ranged (>=1.0, <2)",
+        |    ],
+        |)
+        |""".stripMargin,
+        "setup.py"
+      )
+
+      "keep the version and the remaining clauses" in {
+          val scanResult = PythonDependencyParser.parse(cpg)
+          scanResult.modules shouldBe List(
+            ModuleWithVersion("arbitrary", "", "===2", ""),
+            ModuleWithVersion("lone", "4.1", "", ""),
+            ModuleWithVersion("marked", "", "==1.0; python_version>='3.8'", ""),
+            ModuleWithVersion("paren", "1.0", "", ""),
+            ModuleWithVersion("ranged", "", ">=1.0, <2", ""),
+            ModuleWithVersion("spaced", "2", ">=1", ""),
+            ModuleWithVersion("werkzeug", "3.0.3", "!=3.0.0", ""),
+            ModuleWithVersion("wildcard", "", "==1.*", "")
+          )
+      }
+
+      "keep arbitrary equality and spaced pins apart when modules merge" in {
+          ModuleWithVersion("b", versionSpecifiers = "===2").merge(
+            ModuleWithVersion("b", importedSymbols = "b")
+          ) shouldBe ModuleWithVersion("b", "", "===2", "b")
+          ModuleWithVersion("c", versionSpecifiers = " ==2").merge(
+            ModuleWithVersion("c", importedSymbols = "c")
+          ) shouldBe ModuleWithVersion("c", "2", "", "c")
+      }
+  }
 end PythonDependencyScannerTests
