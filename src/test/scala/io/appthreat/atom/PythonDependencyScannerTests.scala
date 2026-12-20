@@ -636,6 +636,8 @@ class PythonDependencyScannerTests extends PySrc2CpgFixture(withOssDataflow = fa
         |        "wildcard==1.*",
         |        "marked==1.0; python_version>='3.8'",
         |        "lone==4.1",
+        |        "paren (==1.0)",
+        |        "ranged (>=1.0, <2)",
         |    ],
         |)
         |""".stripMargin,
@@ -648,6 +650,8 @@ class PythonDependencyScannerTests extends PySrc2CpgFixture(withOssDataflow = fa
             ModuleWithVersion("arbitrary", "", "===2", ""),
             ModuleWithVersion("lone", "4.1", "", ""),
             ModuleWithVersion("marked", "", "==1.0; python_version>='3.8'", ""),
+            ModuleWithVersion("paren", "1.0", "", ""),
+            ModuleWithVersion("ranged", "", ">=1.0, <2", ""),
             ModuleWithVersion("spaced", "2", ">=1", ""),
             ModuleWithVersion("werkzeug", "3.0.3", "!=3.0.0", ""),
             ModuleWithVersion("wildcard", "", "==1.*", "")
