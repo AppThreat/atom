@@ -54,6 +54,15 @@ package object parsedeps:
       extends AtomSlice:
     override def toJson: String = this.asJson.noSpaces
 
+  /** Whether one clause of a PEP 440 specifier set pins a single exact version, such as `==2.0` or
+    * ` ==2.0` after a comma. Arbitrary equality (`===`), prefix matches (`==1.*`) and clauses
+    * followed by an environment marker are not exact pins.
+    */
+  def isExactPin(clause: String): Boolean =
+    val c = clause.trim
+    c.startsWith("==") && !c.startsWith("===") && !c.contains('*') && !c.contains(';') &&
+    c.stripPrefix("==").trim.nonEmpty
+
   case class ModuleWithVersion(
     name: String,
     version: String = "",
@@ -63,14 +72,12 @@ package object parsedeps:
 
     def merge(x: ModuleWithVersion): ModuleWithVersion =
       val vs = this.versions ++ x.versions
-      val is = if x.importedSymbols.nonEmpty then
-        this.importedSymbols + "," + x.importedSymbols
-      else this.importedSymbols
-      vs.find(_.startsWith("==")) match
+      val is = Seq(this.importedSymbols, x.importedSymbols).filter(_.nonEmpty).mkString(",")
+      vs.find(isExactPin) match
         case Some(exactVersion) =>
             ModuleWithVersion(
               name,
-              exactVersion.stripPrefix("=="),
+              exactVersion.trim.stripPrefix("==").trim,
               vs.diff(Set(exactVersion)).mkString(","),
               importedSymbols = is
             )

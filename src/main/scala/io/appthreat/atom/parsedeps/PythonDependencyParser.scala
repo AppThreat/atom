@@ -82,6 +82,9 @@ object PythonDependencyParser extends XDependencyParser:
           .headOption
           .map(l => X2Cpg.stripQuotes(l.code))
 
+  private def exactPinClause(versionSpecifiers: String): Option[String] =
+      versionSpecifiers.split(',').find(isExactPin)
+
   private def parseSetupPy(cpg: Cpg): Set[ModuleWithVersion] =
     val dataFlowEnabled     = cpg.metaData.overlays.contains(OssDataFlow.overlayName)
     val requirementsPattern = """([\[\]/.\w_-]+)\s?((=>|<=|==|>=|=<|<|>|!=|~=).*)""".r
@@ -124,13 +127,14 @@ object PythonDependencyParser extends XDependencyParser:
         .map {
 
             case requirementsPattern(name, versionSpecifiers, _)
-                if versionSpecifiers.contains("==") =>
+                if exactPinClause(versionSpecifiers).isDefined =>
                 val versions     = versionSpecifiers.split(',').toSeq
-                val exactVersion = versions.find(_.startsWith("==")).get
+                val exactIndex   = versions.indexWhere(isExactPin)
+                val exactVersion = versions(exactIndex).trim.stripPrefix("==").trim
                 ModuleWithVersion(
                   name,
-                  exactVersion.stripPrefix("=="),
-                  versions.diff(Seq(exactVersion)).mkString(",")
+                  exactVersion,
+                  versions.patch(exactIndex, Nil, 1).mkString(",")
                 )
             case requirementsPattern(name, versionSpecifiers, _) =>
                 ModuleWithVersion(name, versionSpecifiers = versionSpecifiers)
