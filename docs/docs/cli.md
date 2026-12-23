@@ -100,7 +100,7 @@ Extract reachable data-flow slices based on automated framework tags
   --source-tag <value>     source tag - defaults to framework-input. Comma-separated values allowed.
   --sink-tag <value>       sink tag - defaults to framework-output. Comma-separated values allowed.
   --slice-depth <value>    the max depth to traverse the DDG during reverse reachability - defaults to 7.
-  --include-crypto         includes crypto library flows - defaults to false.
+  --include-crypto         includes crypto library flows, and writes the TLS settings of the code as records to <slices file without .json>.crypto.json - defaults to false.
   --profile <value>        reduce false positives with a flow-filtering profile: appsec, generic. Defaults to generic (no extra filtering).
 Command: memory-safety [options]
 Run the memory-safety overlay and write findings (rule, cwe, kind, confidence, flow) as JSON or SARIF. With --reuse-atom the overlay runs over the loaded graph when the reused atom carries no overlay tags; the atom file itself is not changed.

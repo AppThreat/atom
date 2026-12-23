@@ -1041,7 +1041,9 @@ object Atom:
                     case _ => c
               ),
           opt[Unit]("include-crypto")
-              .text(s"includes crypto library flows - defaults to false.")
+              .text(
+                "includes crypto library flows, and writes the TLS settings of the code as records to <slices file without .json>.crypto.json - defaults to false."
+              )
               .action((_, c) =>
                   c match
                     case c: AtomReachablesConfig =>
@@ -1644,6 +1646,7 @@ object Atom:
               baseOutputPath,
               chunkSize
             )
+            if reachablesConfig.includeCryptoFlows then writeCryptoRecords(ag, baseOutputPath)
             Right("Reachables slices generated and persisted successfully to multiple files.")
         case _ =>
             Left("Invalid configuration for reachables slicing.")
@@ -1652,6 +1655,19 @@ object Atom:
           Left(s"Failed to generate or persist reachables slices: ${ex.getMessage}")
     end try
   end generateReachablesSlice
+
+  /** The structured crypto records, beside the reachables slices: `<slices stem>.crypto.json`. The
+    * file is written whenever the crypto flows are asked for, so an empty list says there is no
+    * setting rather than that the run did not look.
+    */
+  private def writeCryptoRecords(ag: Cpg, baseOutputPath: String): Unit =
+      PerfReporter.stage("slicing.crypto-records", "slicing") {
+          val target = File(s"$baseOutputPath.crypto.json")
+          SliceFiles.writeAtomically(target)(
+            _.write(CryptoRecords.toJson(CryptoRecords.collect(ag)))
+          )
+          println(s"Crypto records have been written to ${target.pathAsString}")
+      }
 
   private def generateParseDepsSlice(
     config: AtomConfig,

@@ -251,6 +251,50 @@ instantiation, so they print as one entry. Its `instances` list names the `templ
 every instantiation that produced an entry in its group; an entry no template grouping produced
 carries no `instances` field.
 
+### Crypto records
+
+`atom reachables --include-crypto` also writes `<slices file without .json>.crypto.json`, so
+`-s java-reachables.slices.json` gives `java-reachables.slices.crypto.json`. The file is written
+even when it holds no record. It states what the source fixes about each use of cryptography, so a
+consumer does not have to read code text. This version writes records for TLS settings in Java,
+Python, C, C++, PHP and Ruby:
+
+```json
+{
+  "version": 1,
+  "records": [
+    {
+      "type": "tls-setting",
+      "language": "PYTHONSRC",
+      "file": "app.py",
+      "line": 11,
+      "column": 4,
+      "call": "ssl.SSLContext.minimum_version",
+      "setting": "min-version",
+      "values": [{ "value": "ssl.TLSVersion.TLSv1", "kind": "constant" }],
+      "objectId": "app.py:10:4",
+      "parentMethod": "app.py:<module>.legacy",
+      "purls": []
+    }
+  ]
+}
+```
+
+`type`, `language`, `file`, `line`, `column`, `call`, `objectId`, `parentMethod` and `purls` are
+common to every record type, so records of other uses can join the same list. A reader ignores a
+`type` or `setting` it does not know.
+
+`setting` is one of `protocol`, `protocols`, `min-version`, `max-version`, `cipher-suites`,
+`cipher-suites-tls13`, `groups`, `options`, `context`, `context-use` or `conf-command`. The values
+are spelled as the program states them: a list in one string stays one string. The `kind` of a
+value is `literal` (written at the site), `constant` (a TLS constant, a constant or a variable
+assigned once), `parameter` (a parameter of the enclosing method) or `unknown` (the source does not
+fix it, and `value` is the expression as written).
+
+`objectId` is the `file:line:column` where the object the setting is made on is defined, so settings
+made on one SSL context can be put together. Records are sorted and have no duplicates, so the file
+is the same from run to run.
+
 ## Forwarded-header tags
 
 Three tag pairs mark request values a client can choose through the `Forwarded` and

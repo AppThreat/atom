@@ -9,6 +9,7 @@ import io.appthreat.dataflowengineoss.language.*
 import io.appthreat.dataflowengineoss.queryengine.{EngineConfig, EngineContext}
 import io.appthreat.dataflowengineoss.queryengine.summaries.{FlowSummaryComputer, FlowSummaryTags}
 import io.appthreat.dataflowengineoss.semanticsloader.Semantics
+import io.appthreat.x2cpg.passes.taggers.TlsConfigTags
 import io.shiftleft.codepropertygraph.Cpg
 import io.shiftleft.codepropertygraph.generated.Languages
 import io.shiftleft.codepropertygraph.generated.nodes.*
@@ -1202,7 +1203,11 @@ object ReachableSlicing:
         if nodeTags.isEmpty && fallback.isDefined then fallback.get.tag.toList else nodeTags
 
     val tagStr = if effectiveTags.nonEmpty then
-      effectiveTags.map(_.name).filterNot(v => v.toUpperCase == v && v.contains("_")).mkString(", ")
+      effectiveTags.map(_.name)
+          // TLS settings are reported as crypto records; a consumer of the flows reads any tag
+          // naming crypto as an algorithm use
+          .filterNot(v => v == TlsConfigTags.TagName || v.toUpperCase == v && v.contains("_"))
+          .mkString(", ")
     else ""
 
     val purls = effectiveTags.map(_.name).filter(_.startsWith("pkg:")).toSet

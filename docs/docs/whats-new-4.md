@@ -138,6 +138,11 @@ The point releases after 4.0.0 changed behavior tools that drive atom should kno
   every file a frontend left out or only partly read, with the stage and the parser's reason.
 - The memory-safety command fingerprints every finding stably, so a finding keeps its identity
   across runs; consumers can deduplicate on the SARIF `partialFingerprints` value.
+- atom 4.0.12, built on chen 4.0.15, writes the TLS settings of Java, Python, C, C++, PHP and Ruby
+  code as records when `reachables` runs with `--include-crypto`. The records are in a new file
+  beside the slices, `<slices file without .json>.crypto.json`, described under
+  [Crypto records](slicing.md#crypto-records). The reachables slices keep their format and do not
+  carry the `crypto-tls-config` tag that marks these sites in the atom.
 
 ## Requirements
 
