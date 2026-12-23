@@ -1,7 +1,7 @@
 name                     := "atom"
 ThisBuild / organization := "io.appthreat"
 ThisBuild / version      := "4.0.10"
-ThisBuild / scalaVersion := "3.10.0"
+ThisBuild / scalaVersion := "3.10.1"
 
 val chenVersion = "4.0.12"
 
@@ -54,7 +54,11 @@ Compile / doc / scalacOptions ++= Seq("-doc-title", "atom apidocs", "-doc-versio
 ThisBuild / scalacOptions ++= Seq(
   "-deprecation", // Emit warning and location for usages of deprecated APIs.
   "--release",
-  "23"
+  "23",
+  // Scala 3.10.1 reports E235 on every `case e: Throwable`, although the check belongs to
+  // -Wunreasonable-catch, which is off (a precedence slip in TryCatchPatterns). The catches here
+  // are deliberate: a StackOverflowError from a deep graph is reported, not fatal
+  "-Wconf:id=E235:s"
 )
 
 ThisBuild / compile / javacOptions ++= Seq(
