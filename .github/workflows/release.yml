@@ -289,7 +289,11 @@ jobs:
   release-mac:
     if: github.repository_owner == 'appthreat' && github.event_name != 'pull_request'
     concurrency: release-mac
-    runs-on: macos-15
+    # GitHub-hosted Apple silicon runners are scarce, and a job that waits too long for one is
+    # cancelled, so this runs on appthreat-mac, the self-hosted runner registered for this
+    # repository. That machine is kept between jobs, so code from a fork must not run on it: the
+    # condition above leaves out pull requests and forks.
+    runs-on: [self-hosted, appthreat-mac]
     permissions:
       contents: write
       packages: write
@@ -320,7 +324,7 @@ jobs:
       - uses: oras-project/setup-oras@7aaaa39a92a58d993bf61fb110ec1fe52ce4b965  # v2.0.5
       - uses: ./.github/actions/github-packages
       - run: |
-          # macOS runner images ship no PHP, which the PHP case of ci/native-smoke.sh needs
+          # ci/native-smoke.sh needs PHP for its PHP case
           brew install coreutils php
           sbt --server "stage; createDistribution"
           bash ci/native-image.sh
@@ -330,6 +334,10 @@ jobs:
           sha512sum target/graalvm-native-image/atom-darwin-arm64 > target/graalvm-native-image/atom-darwin-arm64.sha512
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # other repositories' jobs use the same Homebrew, so leave its installed versions alone
+          HOMEBREW_NO_AUTO_UPDATE: 1
+          HOMEBREW_NO_INSTALL_UPGRADE: 1
+          HOMEBREW_NO_INSTALL_CLEANUP: 1
       - name: Upload atom to ghcr
         run: |
           cd target
@@ -610,7 +618,8 @@ jobs:
 
   npm-release-tests:
     name: Post-publish smoke test
-    runs-on: ${{ matrix.os }}
+    # macOS runs on the self-hosted runner that release-mac uses; the check keeps its name
+    runs-on: ${{ matrix.os == 'macos-15' && fromJSON('["self-hosted", "appthreat-mac"]') || matrix.os }}
     needs: npm-publish
     if: ${{ !cancelled() && startsWith(github.ref, 'refs/tags/') }}
     strategy:
