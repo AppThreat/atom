@@ -59,4 +59,30 @@ class IncludeUsageSliceTests extends CCodeToCpgSuite:
           method.as[MethodUsageSlice].toOption shouldBe slices.find(_.fullName == "main")
       }
   }
+
+  "the usages slice of code outside any function" should {
+      val globals = code(
+        """
+          |#include <curl/curl.h>
+          |static CURL *handle = curl_easy_init();
+          |static int table[] = {1, 2, 3};
+          |int main() { curl_easy_cleanup(handle); return 0; }
+          |""".stripMargin,
+        "init.cpp"
+      ).moreCode("int counter;\nint read_counter() { return counter; }\n", "plain.cpp")
+
+      lazy val entries =
+          UsageSlicing.calculateUsageSlice(globals, UsagesConfig()).asInstanceOf[ProgramUsageSlice]
+              .objectSlices.filter(_.fullName.endsWith("<global>"))
+
+      "list the calls of a namespace-scope initialiser" in {
+          val init = entries.find(_.fullName == "init.cpp:<global>").get
+          init.slices.flatMap(_.definedBy).map(_.name) should contain("curl_easy_init")
+          init.slices.map(_.targetObj.name) should not contain "<global>"
+      }
+
+      "have no entry for a file with no call outside its functions, nor for the includes" in {
+          entries.map(_.fullName) shouldBe List("init.cpp:<global>")
+      }
+  }
 end IncludeUsageSliceTests

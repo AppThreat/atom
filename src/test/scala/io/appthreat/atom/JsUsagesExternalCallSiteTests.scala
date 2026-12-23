@@ -27,7 +27,8 @@ class JsUsagesExternalCallSiteTests extends AnyWordSpec with Matchers with Befor
     "issue240-same-file",
     "multiplicity",
     "binding-uses",
-    "decorators"
+    "decorators",
+    "static-init"
   )
 
   private var workspace: BFile                    = scala.compiletime.uninitialized
@@ -232,6 +233,19 @@ class JsUsagesExternalCallSiteTests extends AnyWordSpec with Matchers with Befor
                 if e.field != "definedBy" then
                   e.name should not be "require"
                   (e.resolvedMethod should not).endWith(":require")
+      }
+  }
+
+  "usage slices of static initialisers" should {
+
+      "list the calls of static fields and static blocks, and nothing for a class without any" in {
+          requireAstgen()
+          val entries = entriesOf("static-init")
+              .filter(e => e.sliceFullName.endsWith("<clinit>") && e.field == "targetObj")
+          entries.map(e => (e.sliceFullName, e.resolvedMethod, e.line)).toSet shouldBe Set(
+            ("src/a.js::program:Settings:<clinit>", "lodash:merge", Some(4)),
+            ("src/a.js::program:Settings:<clinit>", "lodash:debounce", Some(6))
+          )
       }
   }
 

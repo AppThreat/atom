@@ -1,8 +1,12 @@
 package io.appthreat.atom
 
 import io.appthreat.atom.slicing.*
+import io.appthreat.javasrc2cpg.JavaSrc2Cpg
+import io.appthreat.x2cpg.X2Cpg
 import io.appthreat.pysrc2cpg.PySrc2CpgFixture
 import io.shiftleft.semanticcpg.language.*
+
+import java.nio.file.Files
 
 /** Tests for four usage-slice improvements:
   *
@@ -134,4 +138,50 @@ class UsageSlicingImprovementsTests extends PySrc2CpgFixture(withOssDataflow = f
           (runProc.get.returnType should not).include("Processor")
       }
   }
+
+  // ---------------------------------------------------------------------------
+  // Java static fields and `static {}` blocks run in `<clinit>`
+  // ---------------------------------------------------------------------------
+
+  "usage slices of Java static initialisers" should {
+      val dir = Files.createTempDirectory("atomStaticInit")
+      Files.writeString(
+        dir.resolve("A.java"),
+        """import com.fasterxml.jackson.databind.ObjectMapper;
+          |import org.slf4j.LoggerFactory;
+          |
+          |class A {
+          |  static final ObjectMapper MAPPER = new ObjectMapper();
+          |  static final org.slf4j.Logger LOG = LoggerFactory.getLogger(A.class);
+          |  static {
+          |    System.loadLibrary("x");
+          |  }
+          |}
+          |""".stripMargin
+      )
+      Files.writeString(
+        dir.resolve("B.java"),
+        "class B { static final int N = 1 + 2; static final String[] S = {\"a\"}; }\n"
+      )
+      val java = new JavaSrc2Cpg().createCpg(
+        io.appthreat.javasrc2cpg.Config().withInputPath(dir.toString)
+      ).get
+      X2Cpg.applyDefaultOverlays(java)
+      val entries = UsageSlicing.calculateUsageSlice(java, UsagesConfig())
+          .asInstanceOf[ProgramUsageSlice].objectSlices.filter(_.fullName.contains("<clinit>"))
+
+      "list the calls of static fields and static blocks, and nothing for a class without any" in {
+          entries.map(_.fullName.takeWhile(_ != ':')) shouldBe List("A.<clinit>")
+          val resolved = entries.flatMap(_.slices).flatMap(_.targetObj match
+            case c: CallDef => c.resolvedMethod
+            case _          => None
+          ).map(_.takeWhile(_ != ':'))
+          resolved.toSet shouldBe Set(
+            "com.fasterxml.jackson.databind.ObjectMapper.<init>",
+            "org.slf4j.LoggerFactory.getLogger",
+            "java.lang.System.loadLibrary"
+          )
+      }
+  }
+
 end UsageSlicingImprovementsTests
