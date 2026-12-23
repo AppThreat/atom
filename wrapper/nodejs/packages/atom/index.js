@@ -2,7 +2,7 @@
 
 import { platform as _platform } from "node:os";
 import { dirname, join, delimiter } from "node:path";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { locateAtomBinary, describeAtomSearch } from "./resolve.js";
@@ -45,16 +45,20 @@ const provider = locateAtomBinary();
 if (provider) {
   if (provider.kind === "native") {
     ATOM_HOME = dirname(dirname(provider.binPath));
-    PHP_PARSER_BIN = join(ATOM_HOME, "bin", "php-parse");
   } else {
     ATOM_HOME = provider.pluginsDir;
     APP_LIB_DIR = join(ATOM_HOME, "lib");
-    PHP_PARSER_BIN = join(ATOM_HOME, "bin", "php-parse");
     LOG4J_CONFIG = join(ATOM_HOME, "log4j2.xml");
     APP_CLASSPATH = join(
       APP_LIB_DIR,
       `io.appthreat.atom-${ATOM_VERSION}-classpath.jar`
     );
+  }
+  // The published packages hold no php-parse. phpastgen reads the variable as well, so naming a
+  // missing file would keep it from using its own parser, and no PHP file would be parsed.
+  const phpParser = join(ATOM_HOME, "bin", "php-parse");
+  if (existsSync(phpParser)) {
+    PHP_PARSER_BIN = phpParser;
   }
 }
 
@@ -100,13 +104,11 @@ export const executeAtom = (atomArgs) => {
   }
 
   const cwd = process.env.ATOM_CWD || process.cwd();
-  // A caller-supplied PHP_PARSER_BIN wins: the default below does not exist for the native
-  // packages, which do not ship php-parse.
-  const env = {
-    ...process.env,
-    ATOM_HOME,
-    PHP_PARSER_BIN: process.env.PHP_PARSER_BIN || PHP_PARSER_BIN
-  };
+  const env = { ...process.env, ATOM_HOME };
+  // A caller-supplied PHP_PARSER_BIN wins.
+  if (!env.PHP_PARSER_BIN && PHP_PARSER_BIN) {
+    env.PHP_PARSER_BIN = PHP_PARSER_BIN;
+  }
 
   if (provider.kind === "native") {
     superviseRuntime(provider.binPath, atomArgs, env, cwd);
