@@ -1,9 +1,9 @@
 name                     := "atom"
 ThisBuild / organization := "io.appthreat"
-ThisBuild / version      := "4.0.10"
-ThisBuild / scalaVersion := "3.10.0"
+ThisBuild / version      := "4.0.11"
+ThisBuild / scalaVersion := "3.10.1"
 
-val chenVersion = "4.0.12"
+val chenVersion = "4.0.13"
 
 lazy val atom = Projects.atom
 resolvers ++= Seq(
@@ -14,8 +14,8 @@ resolvers ++= Seq(
 )
 libraryDependencies ++= Seq(
   "com.github.pathikrit" %% "better-files" % "3.9.2",
-  "com.github.scopt"     %% "scopt"        % "4.1.0",
-  "org.slf4j"             % "slf4j-nop"    % "2.0.18" % Optional,
+  "com.github.scopt"     %% "scopt"        % "4.2.0",
+  "org.slf4j"             % "slf4j-nop"    % "2.0.20" % Optional,
   ("io.appthreat"        %% "c2cpg"        % Versions.chen).excludeAll(
     ExclusionRule(organization = "com.ibm.icu", name = "icu4j"),
     ExclusionRule(organization = "org.jline", name = "jline"),
@@ -54,7 +54,11 @@ Compile / doc / scalacOptions ++= Seq("-doc-title", "atom apidocs", "-doc-versio
 ThisBuild / scalacOptions ++= Seq(
   "-deprecation", // Emit warning and location for usages of deprecated APIs.
   "--release",
-  "23"
+  "23",
+  // Scala 3.10.1 reports E235 on every `case e: Throwable`, although the check belongs to
+  // -Wunreasonable-catch, which is off (a precedence slip in TryCatchPatterns). The catches here
+  // are deliberate: a StackOverflowError from a deep graph is reported, not fatal
+  "-Wconf:id=E235:s"
 )
 
 ThisBuild / compile / javacOptions ++= Seq(

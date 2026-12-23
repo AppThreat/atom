@@ -39,12 +39,12 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/maven-central-mirror
-      - uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199  # v1.338.0
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973  # v1.349.0
         with:
           ruby-version: '4.0.5'
           bundler-cache: false
       - name: Set up JDK
-        uses: graalvm/setup-graalvm@f70bc8032f90a104502824a54bcb94b6f01715bc  # v1.6.8
+        uses: graalvm/setup-graalvm@aa9f8f0403ea5923f3136e7d965d41f98c28ac37  # v1.6.11
         with:
           distribution: 'graalvm-community'
           java-version: '25'
@@ -72,7 +72,7 @@ jobs:
           path: target/graalvm-native-image/atom.exe
       - name: Create Release
         if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3  # v3.0.4
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3  # v3.1.0
         with:
           files: |
             target/graalvm-native-image/atom.exe
@@ -106,7 +106,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/maven-central-mirror
       - name: Set up JDK
-        uses: graalvm/setup-graalvm@f70bc8032f90a104502824a54bcb94b6f01715bc  # v1.6.8
+        uses: graalvm/setup-graalvm@aa9f8f0403ea5923f3136e7d965d41f98c28ac37  # v1.6.11
         with:
           distribution: 'graalvm-community'
           java-version: '25'
@@ -115,15 +115,15 @@ jobs:
           cache: ''
       # astgen for the TypeScript case of the native smoke test
       - name: Use Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version: '26.x'
           package-manager-cache: false
-      - uses: sbt/setup-sbt@95665340d6dfc3a033181b5434050fc8f64a0fa3  # v1.6.0
-      - uses: coursier/setup-action@d5a17f9aaeb260f9ba336a5b582fb49f79c64ac4  # v3.1.0
+      - uses: sbt/setup-sbt@9491e4c02f17d1c7117b88ca1d882a6eb61c1895  # v1.6.1
+      - uses: coursier/setup-action@6eefb29fad2c9de9f52a5f2cef1154195c9d4609  # v3.1.1
         with:
           apps: scala3 scalac
-      - uses: oras-project/setup-oras@5e2f2482b30b0cb3e14e67f89a80c88c659a7c63  # v2.0.3
+      - uses: oras-project/setup-oras@7aaaa39a92a58d993bf61fb110ec1fe52ce4b965  # v2.0.5
       - uses: ./.github/actions/github-packages
       - run: |
           wget https://github.com/upx/upx/releases/download/v5.0.1/upx-5.0.1-amd64_linux.tar.xz
@@ -174,7 +174,7 @@ jobs:
           path: target/graalvm-native-image/atom-amd64
       - name: Create Release
         if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3  # v3.0.4
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3  # v3.1.0
         with:
           files: |
             bom.json
@@ -211,7 +211,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/maven-central-mirror
       - name: Set up JDK
-        uses: graalvm/setup-graalvm@f70bc8032f90a104502824a54bcb94b6f01715bc  # v1.6.8
+        uses: graalvm/setup-graalvm@aa9f8f0403ea5923f3136e7d965d41f98c28ac37  # v1.6.11
         with:
           distribution: 'graalvm-community'
           java-version: '25'
@@ -220,15 +220,15 @@ jobs:
           cache: ''
       # astgen for the TypeScript case of the native smoke test
       - name: Use Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version: '26.x'
           package-manager-cache: false
-      - uses: sbt/setup-sbt@95665340d6dfc3a033181b5434050fc8f64a0fa3  # v1.6.0
-      - uses: coursier/setup-action@d5a17f9aaeb260f9ba336a5b582fb49f79c64ac4  # v3.1.0
+      - uses: sbt/setup-sbt@9491e4c02f17d1c7117b88ca1d882a6eb61c1895  # v1.6.1
+      - uses: coursier/setup-action@6eefb29fad2c9de9f52a5f2cef1154195c9d4609  # v3.1.1
         with:
           apps: scala3 scalac
-      - uses: oras-project/setup-oras@5e2f2482b30b0cb3e14e67f89a80c88c659a7c63  # v2.0.3
+      - uses: oras-project/setup-oras@7aaaa39a92a58d993bf61fb110ec1fe52ce4b965  # v2.0.5
       - uses: ./.github/actions/github-packages
       - run: |
           wget https://github.com/upx/upx/releases/download/v5.0.1/upx-5.0.1-arm64_linux.tar.xz
@@ -264,7 +264,7 @@ jobs:
           path: target/graalvm-native-image/atom-arm64
       - name: Create Release
         if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3  # v3.0.4
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3  # v3.1.0
         with:
           files: |
             target/graalvm-native-image/atom-arm64
@@ -300,7 +300,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/maven-central-mirror
       - name: Set up JDK
-        uses: graalvm/setup-graalvm@f70bc8032f90a104502824a54bcb94b6f01715bc  # v1.6.8
+        uses: graalvm/setup-graalvm@aa9f8f0403ea5923f3136e7d965d41f98c28ac37  # v1.6.11
         with:
           distribution: 'graalvm-community'
           java-version: '25'
@@ -309,15 +309,15 @@ jobs:
           cache: ''
       # astgen for the TypeScript case of the native smoke test
       - name: Use Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version: '26.x'
           package-manager-cache: false
-      - uses: sbt/setup-sbt@95665340d6dfc3a033181b5434050fc8f64a0fa3  # v1.6.0
-      - uses: coursier/setup-action@d5a17f9aaeb260f9ba336a5b582fb49f79c64ac4  # v3.1.0
+      - uses: sbt/setup-sbt@9491e4c02f17d1c7117b88ca1d882a6eb61c1895  # v1.6.1
+      - uses: coursier/setup-action@6eefb29fad2c9de9f52a5f2cef1154195c9d4609  # v3.1.1
         with:
           apps: scala3 scalac
-      - uses: oras-project/setup-oras@5e2f2482b30b0cb3e14e67f89a80c88c659a7c63  # v2.0.3
+      - uses: oras-project/setup-oras@7aaaa39a92a58d993bf61fb110ec1fe52ce4b965  # v2.0.5
       - uses: ./.github/actions/github-packages
       - run: |
           # macOS runner images ship no PHP, which the PHP case of ci/native-smoke.sh needs
@@ -349,7 +349,7 @@ jobs:
           path: target/graalvm-native-image/atom-darwin-arm64
       - name: Create Release
         if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3  # v3.0.4
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3  # v3.1.0
         with:
           files: |
             target/graalvm-native-image/atom-darwin-arm64
@@ -382,7 +382,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/maven-central-mirror
-      - uses: oras-project/setup-oras@5e2f2482b30b0cb3e14e67f89a80c88c659a7c63  # v2.0.3
+      - uses: oras-project/setup-oras@7aaaa39a92a58d993bf61fb110ec1fe52ce4b965  # v2.0.5
       - uses: ./.github/actions/github-packages
         with:
           setup-jdk: 'true'
@@ -416,7 +416,7 @@ jobs:
           path: target/graalvm-native-image/atom-linux-musl-amd64
       - name: Create Release
         if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3  # v3.0.4
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3  # v3.1.0
         with:
           files: |
             target/graalvm-native-image/atom-linux-musl-amd64
@@ -461,18 +461,18 @@ jobs:
           path: 'repotests/shiftleft-java-example'
           persist-credentials: false
       - name: Use Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version: '26.x'
           package-manager-cache: false
           scope: '@appthreat'
           registry-url: 'https://registry.npmjs.org'
       - name: Set up JDK
-        uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78  # v6.2.0
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
         with:
           distribution: 'temurin'
           java-version: '23'
-      - uses: sbt/setup-sbt@95665340d6dfc3a033181b5434050fc8f64a0fa3  # v1.6.0
+      - uses: sbt/setup-sbt@9491e4c02f17d1c7117b88ca1d882a6eb61c1895  # v1.6.1
       - uses: ./.github/actions/github-packages
       - name: Install deps
         run: |
@@ -606,18 +606,18 @@ jobs:
       contents: read
     steps:
       - name: Use Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version: '26.x'
           package-manager-cache: false
       - name: Set up JDK
-        uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78  # v6.2.0
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
         with:
           distribution: 'temurin'
           java-version: '23'
       # rbastgen exits with an error when it finds no supported Ruby (3.4.x or 4.0.x), and the
       # runner images ship none.
-      - uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199  # v1.338.0
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973  # v1.349.0
         with:
           ruby-version: '4.0.5'
           bundler-cache: false

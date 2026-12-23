@@ -1,6 +1,6 @@
 {
   "name": "@appthreat/atom",
-  "version": "4.0.10",
+  "version": "4.0.11",
   "description": "Create atom (⚛) representation for your application, packages and libraries",
   "exports": "./index.js",
   "type": "module",
@@ -37,14 +37,14 @@
     "LICENSE"
   ],
   "optionalDependencies": {
-    "@appthreat/atom-darwin-amd64": "4.0.10",
-    "@appthreat/atom-darwin-arm64": "4.0.10",
-    "@appthreat/atom-jar": "4.0.10",
-    "@appthreat/atom-linux-amd64": "4.0.10",
-    "@appthreat/atom-linux-amd64-musl": "4.0.10",
-    "@appthreat/atom-linux-arm64": "4.0.10",
-    "@appthreat/atom-linux-arm64-musl": "4.0.10",
-    "@appthreat/atom-windows-amd64": "4.0.10",
-    "@appthreat/atom-windows-arm64": "4.0.10"
+    "@appthreat/atom-darwin-amd64": "4.0.11",
+    "@appthreat/atom-darwin-arm64": "4.0.11",
+    "@appthreat/atom-jar": "4.0.11",
+    "@appthreat/atom-linux-amd64": "4.0.11",
+    "@appthreat/atom-linux-amd64-musl": "4.0.11",
+    "@appthreat/atom-linux-arm64": "4.0.11",
+    "@appthreat/atom-linux-arm64-musl": "4.0.11",
+    "@appthreat/atom-windows-amd64": "4.0.11",
+    "@appthreat/atom-windows-arm64": "4.0.11"
   }
 }
