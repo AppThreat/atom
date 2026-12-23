@@ -36,6 +36,13 @@ The mind map below offers an overview.
 1. Parse the usages json.
 2. Iterate over the `objectSlices` array. For each slice store its fileName and lineNumber.
 
+Code outside any function has entries of its own: the `<global>` method of a file (PHP file-level
+code, C++ namespace-scope initialisers) and the `<clinit>` method of a class (Java static fields and
+`static {}` blocks, JavaScript static fields and static blocks). Such an entry is listed only when
+one of its usages is a call. Operators, JavaScript array literals and PHP language constructs such
+as `echo`, `include` or `isset` are not calls here, so a PHP file that only imports a class has no
+`<global>` entry. The calls of a function nested in the file are in the function's own entry.
+
 For C and C++, each `#include` also appears in `objectSlices`, with no usages: `fullName` is the
 header as written, `fileName` the file that includes it, `resolvedPath` the file the include
 resolved to (absent when it did not resolve), `isSystem` `true` for a system include (`<...>`), and

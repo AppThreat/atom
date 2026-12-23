@@ -2,6 +2,8 @@ package io.appthreat.atom.slicing
 
 import scala.util.chaining.scalaUtilChainingOps
 import better.files.File
+import io.appthreat.atom.slicing.callsites.PhpCallSiteSource
+import io.appthreat.jssrc2cpg.passes.EcmaBuiltins
 import io.shiftleft.codepropertygraph.Cpg
 import io.shiftleft.codepropertygraph.generated.nodes.*
 import io.shiftleft.codepropertygraph.generated.{Languages, Operators, PropertyNames}
@@ -54,6 +56,12 @@ object UsageSlicing:
     val filteredDecls = declarations
         .to(LazyList)
         .filterNot(_.name == "*")
+        // A file's or a static initialiser's method has no entry describing itself: its
+        // entry exists for the calls made in it (see the filter on the entries below).
+        .filterNot {
+            case m: Method => isScopeInitialiser(m) && !isExternalStub(m)
+            case _         => false
+        }
         .filter(d =>
             !d.name.startsWith("_tmp_") && atLeastNCalls(
               d,
@@ -103,6 +111,12 @@ object UsageSlicing:
         .view
         .filterKeys(m => !isExcludedMethod(m))
         .toList
+        // Every C/C++ and PHP file has a `<global>` method, so it, like a static initialiser,
+        // is listed only when something in it is a call.
+        .filter((method, sliceList) =>
+            !isScopeInitialiser(method) ||
+                sliceList.exists((_, usage) => refersToCall(usage, language))
+        )
         .sortBy(_._1.fullName)
         // The instances of one template carry the same template tag value and
         // the same position, so the entries they would fill are one entry for
@@ -226,7 +240,7 @@ object UsageSlicing:
       // reach them. One entry per call, in the slice of the method containing the call and at the
       // call's own position. Deriving a single entry's position from an arbitrary `callIn` element
       // placed it in a random caller's file (atom#240).
-      case m: Method if m.isExternal || m.filename == "<empty>" =>
+      case m: Method if isExternalStub(m) =>
           externalStubCallSiteSlices(m, jsNames)
       case _ =>
           val defNode = getDefNode(tgt)
@@ -1144,9 +1158,34 @@ object UsageSlicing:
       ).filter(u => u.fields.nonEmpty || u.procedures.nonEmpty).l
 
   private def isExcludedMethod(m: Method): Boolean =
-      m.fullName.startsWith("<operator") || m.fullName.startsWith("__builtin") || m.name.startsWith(
-        "<global>"
-      ) || m.name.startsWith("<clinit>")
+      m.fullName.startsWith("<operator") || m.fullName.startsWith("__builtin")
+
+  private def isExternalStub(m: Method): Boolean = m.isExternal || m.filename == "<empty>"
+
+  /** The method holding the code outside any function (`<global>`: PHP file-level code, C/C++
+    * namespace-scope initialisers) or a class's static initialisation (`<clinit>`).
+    */
+  private def isScopeInitialiser(m: Method): Boolean =
+      m.name.startsWith("<global>") || m.name.startsWith("<clinit>")
+
+  /** Whether a usage names a call. Operators are no calls, and neither are the call a JavaScript
+    * array literal is lowered to nor PHP's language constructs (`echo`, `include`, `isset`), which
+    * php2atom lowers to calls named after the keyword.
+    */
+  private def refersToCall(usage: ObjectUsageSlice, language: Option[String]): Boolean =
+    def isCall(name: String, resolvedMethod: Option[String], code: Option[String]): Boolean =
+      val isOperator = (resolvedMethod ++ code).exists(n =>
+          n.startsWith("<operator") || n == EcmaBuiltins.arrayFactory
+      )
+      val isConstruct = language.contains(Languages.PHP) &&
+          PhpCallSiteSource.Constructs.contains(name) && resolvedMethod.contains(name)
+      !isOperator && !isConstruct
+    (Iterator(usage.targetObj) ++ usage.definedBy).exists {
+        case c: CallDef => isCall(c.name, c.resolvedMethod, c.code)
+        case _          => false
+    } ||
+    usage.invokedCalls.exists(c => isCall(c.callName, c.resolvedMethod, c.code)) ||
+    usage.argToCalls.exists(c => isCall(c.callName, c.resolvedMethod, c.code))
 
   implicit class MethodDataSourceExt(trav: Iterator[Method]):
     def declaration: Iterator[Declaration] = trav.ast.collect { case d: Declaration => d }

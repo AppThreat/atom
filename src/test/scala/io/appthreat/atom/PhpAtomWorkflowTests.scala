@@ -403,6 +403,102 @@ class PhpAtomWorkflowTests extends AnyWordSpec with Matchers with BeforeAndAfter
       }
   }
 
+  /** Scripts whose code sits outside any function, one shape per file. */
+  private lazy val scriptProject: BFile =
+    val dir = (workspace / "script-project").createDirectories()
+    Seq(
+      "plain.php" ->
+          """use Dompdf\Dompdf;
+            |$p = new Dompdf();
+            |$p->loadHtml($_GET["h"] ?? "x");
+            |echo strlen($p->output()), "\n";
+            |""",
+      "ifblock.php"    -> "if ($_GET['a']) {\n  $m = new Acme\\Mailer();\n  $m->send();\n}\n",
+      "namespaced.php" -> "namespace App;\nuse Foo\\Bar;\n$b = new Bar();\n",
+      "namespaces.php" ->
+          """namespace A {
+            |  $x = new \Lib\A();
+            |}
+            |namespace B {
+            |  $y = new \Lib\B();
+            |}
+            |""",
+      "returns.php"  -> "return ['driver' => Acme\\Config::env('DB')];\n",
+      "static.php"   -> "use Acme\\Facade;\nFacade::boot();\n",
+      "imported.php" -> "use function Acme\\helper;\nhelper('a');\n",
+      "nested.php" ->
+          """function f() {
+            |  $z = new Inner\Thing();
+            |}
+            |Outer\Runner::run();
+            |""",
+      "import_only.php" -> "use Dompdf\\Dompdf;\necho 1;\n",
+      "constructs.php" ->
+          "include 'x.php';\nif (isset($_GET['a']) && !empty($_GET['b'])) { print 'a'; exit(1); }\n",
+      "declarations.php" -> "function g() { return strlen('a'); }\n"
+    ).foreach((name, body) => (dir / name).write("<?php\n" + body.stripMargin))
+    dir
+  end scriptProject
+
+  /** The `<global>` entries of the script project: the resolved names of each file's usages. */
+  private lazy val fileScopeCalls: Map[String, Set[String]] =
+    val atomFile  = workspace / "scripts.atom"
+    val sliceFile = workspace / "scripts.json"
+    runAtom(
+      "usages",
+      "-l",
+      "php",
+      "-o",
+      atomFile.pathAsString,
+      "-s",
+      sliceFile.pathAsString,
+      scriptProject.pathAsString
+    ).isRight shouldBe true
+    ujson.read(sliceFile.contentAsString)("objectSlices").arr
+        .filter(_("fullName").str.endsWith("<global>"))
+        .map(s =>
+            s("fileName").str -> s("usages").arr
+                .flatMap(_("targetObj").obj.get("resolvedMethod").map(_.str))
+                .toSet
+        ).toMap
+  end fileScopeCalls
+
+  "usage slices of PHP file-level code" should {
+
+      "list the calls of a script" in {
+          requireGenerator()
+          fileScopeCalls("plain.php") should contain("Dompdf\\Dompdf->__construct")
+          fileScopeCalls("plain.php") should contain("strlen")
+      }
+
+      "list the calls in blocks and namespaces, returned values, static and imported calls" in {
+          requireGenerator()
+          fileScopeCalls("ifblock.php") should contain("Acme\\Mailer->__construct")
+          fileScopeCalls("namespaced.php") should contain("Foo\\Bar->__construct")
+          (fileScopeCalls("namespaces.php") should contain).allOf(
+            "Lib\\A->__construct",
+            "Lib\\B->__construct"
+          )
+          fileScopeCalls("returns.php") should contain("Acme\\Config::env")
+          fileScopeCalls("static.php") should contain("Acme\\Facade::boot")
+          fileScopeCalls("imported.php") should contain("Acme\\helper")
+      }
+
+      "leave a function's calls to the function's own entry" in {
+          requireGenerator()
+          fileScopeCalls("nested.php") shouldBe Set("Outer\\Runner::run")
+      }
+
+      "have no entry for a file that only imports, uses constructs or declares functions" in {
+          requireGenerator()
+          fileScopeCalls.keySet should contain noneOf (
+            "import_only.php",
+            "constructs.php",
+            "declarations.php"
+          )
+      }
+  }
+
   "framework tagging and dataflow for PHP" should {
 
       // The one place that proves the frontend, the tagging pass and the dataflow

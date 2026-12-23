@@ -123,6 +123,8 @@ class PhpCallSitesTests extends AnyWordSpec with Matchers with BeforeAndAfterAll
             (54, 23),
             (55, 21),
             (56, 47),
+            // `$re` is assigned twice, both times a `new Gadget`
+            (59, 13),
             // `$g\n->run()` on lines 107 and 108: the use is the method name, on line 108
             (108, 14)
           )
@@ -216,6 +218,7 @@ object PhpCallSitesTests:
     Rec(56, 47, "Acme\\Widgets\\Widget", "render", "call", "type", false, "pkg:composer/acme/widgets@1.2.0"),
     Rec(57, 18, "Acme\\Widgets\\Gadget", "", "new", "binding", false, "pkg:composer/acme/widgets@1.2.0"),
     Rec(58, 18, "Acme\\Widgets\\Gadget", "", "new", "binding", false, "pkg:composer/acme/widgets@1.2.0"),
+    Rec(59, 13, "Acme\\Widgets\\Gadget", "run", "call", "type", false, "pkg:composer/acme/widgets@1.2.0"),
     Rec(61, 13, "Acme\\Widgets\\Widget", "make", "call", "binding", false, "pkg:composer/acme/widgets@1.2.0"),
     Rec(68, 20, "trim", "", "call", "binding", true, ""),
     Rec(68, 38, "Acme\\Widgets\\Widget", "", "new", "binding", false, "pkg:composer/acme/widgets@1.2.0"),
