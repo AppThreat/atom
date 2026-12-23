@@ -143,6 +143,9 @@ The point releases after 4.0.0 changed behavior tools that drive atom should kno
   beside the slices, `<slices file without .json>.crypto.json`, described under
   [Crypto records](slicing.md#crypto-records). The reachables slices keep their format and do not
   carry the `crypto-tls-config` tag that marks these sites in the atom.
+- With `--include-crypto`, atom 4.0.12 keeps the JavaScript crypto flows that no sink follows, and
+  writes a call that names its own algorithm, such as PHP `md5($data)`, as a flow of its own
+  ([issue 438](https://github.com/AppThreat/atom/issues/438)).
 
 ## Requirements
 

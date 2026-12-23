@@ -251,6 +251,13 @@ instantiation, so they print as one entry. Its `instances` list names the `templ
 every instantiation that produced an entry in its group; an entry no template grouping produced
 carries no `instances` field.
 
+### Crypto flows
+
+With `--include-crypto`, a flow that ends at a cryptographic operation is kept although no sink
+follows it, which matters for JavaScript, where other flows without a sink are dropped. A call that
+names its own algorithm, such as PHP `md5($data)` or Ruby `Digest::MD5.hexdigest(data)`, is written
+as a flow with that one node when no other flow ends at it.
+
 ### Crypto records
 
 `atom reachables --include-crypto` also writes `<slices file without .json>.crypto.json`, so
@@ -285,11 +292,26 @@ common to every record type, so records of other uses can join the same list. A 
 `type` or `setting` it does not know.
 
 `setting` is one of `protocol`, `protocols`, `min-version`, `max-version`, `cipher-suites`,
-`cipher-suites-tls13`, `groups`, `options`, `context`, `context-use` or `conf-command`. The values
+`cipher-suites-tls13`, `groups`, `options`, `options-cleared`, `options-replaced`,
+`context-options`, `context`, `context-use` or `conf-command`. `options` switches the named flags
+on (`SSL_OP_NO_*` switches a version off), `options-cleared` removes them and `options-replaced`
+is a plain assignment that drops whatever was set before. The values
 are spelled as the program states them: a list in one string stays one string. The `kind` of a
 value is `literal` (written at the site), `constant` (a TLS constant, a constant or a variable
 assigned once), `parameter` (a parameter of the enclosing method) or `unknown` (the source does not
 fix it, and `value` is the expression as written).
+
+A `parameter` is read from the callers instead when atom sees all of them: a private Java or PHP
+method, a `static` C function whose name is only ever called, or a Python function whose name starts
+with `_`. When the callers pass different values there is one record per value, with `via` naming
+the caller as `file:line:column`. A Java field that is `final` or private and assigned only in
+constructors or initializers, and a Python `self` attribute assigned only in `__init__`, give their
+value as a `constant`.
+
+Three fields are present only when they say something. `conditional` is `true` when the call is
+inside a branch, loop or handler, so it runs on some paths only. `use` is `client` or `server` on a
+Java `SSLContext.getInstance` record when every use of the context that atom sees is of that kind;
+without it the use is unknown. `via` is described above.
 
 `objectId` is the `file:line:column` where the object the setting is made on is defined, so settings
 made on one SSL context can be put together. Records are sorted and have no duplicates, so the file

@@ -50,7 +50,10 @@ object CryptoRecords:
     values: List[CryptoValue],
     objectId: Option[String],
     parentMethod: String,
-    purls: List[String]
+    purls: List[String],
+    use: Option[String] = None,
+    conditional: Option[Boolean] = None,
+    via: Option[String] = None
   )
 
   implicit val valueEncoder: Encoder[CryptoValue] =
@@ -59,7 +62,8 @@ object CryptoRecords:
       io.circe.generic.semiauto.deriveEncoder[CryptoRecord]
 
   def toJson(records: List[CryptoRecord]): String =
-      Json.obj("version" -> FormatVersion.asJson, "records" -> records.asJson).noSpaces
+      Json.obj("version" -> FormatVersion.asJson, "records" -> records.asJson)
+          .deepDropNullValues.noSpaces
 
   /** Every record of the graph, sorted and without duplicates. */
   def collect(atom: Cpg): List[CryptoRecord] =
@@ -82,12 +86,20 @@ object CryptoRecords:
                 r.call,
                 r.values.map(v => s"${v.kind}:${v.value}").mkString(","),
                 r.objectId.getOrElse(""),
-                r.parentMethod
+                r.parentMethod,
+                r.via.getOrElse("")
               )
           )
   end collect
 
   private val MaxDepth = 8
+
+  final val OptionsCleared  = "options-cleared"
+  final val OptionsReplaced = "options-replaced"
+
+  private val Client  = "client"
+  private val Server  = "server"
+  private val Escapes = "escapes"
 
   private val Assignment = "<operators?>\\.assignment.*"
 
@@ -116,7 +128,14 @@ object CryptoRecords:
     "CURLOPT_SSL_EC_CURVES"         -> TlsConfigTags.KindGroups
   )
 
+  /** The values of a setting by the caller that decides them; the key is empty when none does. */
+  private type Branches = Vector[(String, List[CryptoValue])]
+
+  private val MaxBranches = 16
+
   private class Reader(atom: Cpg, language: String):
+    private val isPython = language == Languages.PYTHON || language == Languages.PYTHONSRC
+    private val callers  = scala.collection.mutable.HashMap.empty[Long, Option[List[Call]]]
     private val isJava =
         Seq(Languages.JAVA, Languages.JAVASRC, "JAR", "JIMPLE", "ANDROID", "APK", "DEX")
             .contains(language)
@@ -180,32 +199,49 @@ object CryptoRecords:
       else code
 
     /** javasrc writes an implicit `this.` in front of a member the source names alone. */
-    private def unknown(e: Expression): List[CryptoValue] =
-        List(CryptoValue(if isJava then e.code.stripPrefix("this.") else e.code, Unknown))
+    private def written(e: Expression): String =
+        if isJava then e.code.stripPrefix("this.") else e.code
 
-    /** The values an expression states. */
-    private def values(e: Expression, site: Call, depth: Int = 0): List[CryptoValue] =
+    private def unknown(e: Expression): Branches = one(List(CryptoValue(written(e), Unknown)))
+
+    private def one(stated: List[CryptoValue]): Branches = Vector("" -> stated)
+
+    private def asConstant(branches: Branches): Branches =
+        branches.map((key, stated) =>
+            key -> stated.map {
+                case CryptoValue(v, Literal_) => CryptoValue(v, Constant)
+                case other                    => other
+            }
+        )
+
+    /** The values of several expressions as one list. Branches of one caller stay together. */
+    private def together(parts: List[Branches]): Branches =
+      val callers = parts.flatMap(_.map(_._1)).distinct.filter(_.nonEmpty)
+      val keys    = if callers.isEmpty then List("") else callers.take(MaxBranches)
+      keys.toVector.map { key =>
+          key -> parts.flatMap(part =>
+              part.find(_._1 == key).orElse(part.find(_._1.isEmpty)).map(_._2).getOrElse(Nil)
+          )
+      }
+
+    /** The values an expression states, one branch for each caller that decides them. */
+    private def values(e: Expression, site: Call, depth: Int = 0): Branches =
         constantName(e) match
-          case Some(name)               => List(CryptoValue(name, Constant))
+          case Some(name)               => one(List(CryptoValue(name, Constant)))
           case None if depth > MaxDepth => unknown(e)
           case None =>
               e match
-                case l: Literal    => List(CryptoValue(text(l), Literal_))
+                case l: Literal    => one(List(CryptoValue(text(l), Literal_)))
                 case i: Identifier => named(i.name, i, site, depth)
                 case c: Call if ArrayCalls.contains(c.name) || c.name == Operators.or =>
-                    positional(c).flatMap(values(_, site, depth + 1))
+                    together(positional(c).map(values(_, site, depth + 1)))
                 case c: Call if c.name == Operators.fieldAccess => field(c, site, depth)
                 case c: Call if isC && c.dispatchType == DispatchTypes.INLINED =>
                     macroValue(c)
                 case other => unknown(other)
 
     /** A value read through a name: the parameter it is, or the one assignment that fixes it. */
-    private def named(
-      name: String,
-      use: Expression,
-      site: Call,
-      depth: Int
-    ): List[CryptoValue] =
+    private def named(name: String, use: Expression, site: Call, depth: Int): Branches =
       val method = site.method
       val file   = method.filename
       val all    = assignments.getOrElse(file, Map.empty).getOrElse(name, Nil)
@@ -223,18 +259,120 @@ object CryptoRecords:
             Option.when(everywhere.size == 1 && everywhere.head.method.id != method.id)(
               everywhere.head
             )
-      if local.isEmpty && method.parameter.name.l.contains(name) then
-        List(CryptoValue(name, Parameter))
-      else if mutated.contains((file, name)) then unknown(use)
+      if mutated.contains((file, name)) then unknown(use)
+      else if local.isEmpty && method.parameter.name.l.contains(name) then
+        passed(method, name, depth)
       else
         definition.flatMap(argumentAt(_, 2)) match
           case Some(value) if definition.exists(_.name == Operators.assignment) =>
-              values(value, definition.get, depth + 1).map {
-                  case CryptoValue(v, Literal_) => CryptoValue(v, Constant)
-                  case other                    => other
-              }
+              asConstant(values(value, definition.get, depth + 1))
           case _ => unknown(use)
     end named
+
+    /** The values the callers of a method pass for one of its parameters, when every caller is in
+      * sight; otherwise the parameter itself.
+      */
+    private def passed(method: Method, name: String, depth: Int): Branches =
+      val parameter = one(List(CryptoValue(name, Parameter)))
+      if depth > MaxDepth then parameter
+      else
+        callersOf(method) match
+          case Some(callers) if callers.nonEmpty && callers.size <= MaxBranches =>
+              val branches = callers.toVector.flatMap { caller =>
+                val key = location(caller, caller.method.filename)
+                argumentFor(method, name, caller) match
+                  case Some(argument) =>
+                      asConstant(values(argument, caller, depth + 1)).map((inner, stated) =>
+                          (if inner.isEmpty then key else s"$key;$inner") -> stated
+                      )
+                  case None => Vector(key -> List(CryptoValue(name, Unknown)))
+              }
+              branches.take(MaxBranches)
+          case _ => parameter
+
+    private def argumentFor(method: Method, name: String, caller: Call): Option[Expression] =
+      val parameters = method.parameter.l.sortBy(_.index).filterNot(_.name == "this")
+      keyword(caller, name).orElse {
+          val position = parameters.indexWhere(_.name == name)
+          // Python writes `self` as a parameter and passes it as the receiver
+          val selfFirst = isPython &&
+              parameters.headOption.exists(p => p.name == "self" || p.name == "cls")
+          if position < 0 then None
+          else argumentAt(caller, if selfFirst then position else position + 1)
+      }
+
+    /** Every call of a method, when the program cannot call it any other way: it is private to its
+      * class or file and its name is used for nothing but calling it.
+      */
+    private def callersOf(method: Method): Option[List[Call]] =
+        callers.getOrElseUpdate(method.id, findCallers(method))
+
+    private def findCallers(method: Method): Option[List[Call]] =
+      val name      = method.name
+      val file      = method.filename
+      val modifiers = method.modifier.modifierType.toSet
+      val hidden =
+          if isJava || language == Languages.PHP then modifiers.contains("PRIVATE")
+          else if isPython then name.startsWith("_") && !name.startsWith("__")
+          else if isC then method.code.trim.startsWith("static ")
+          else false
+      // a constructor, a lambda or a top level block has no name a caller writes
+      if (isC && !onlyCalled(name, file)) || !hidden || name.startsWith("<") || name.startsWith(
+          "__"
+        )
+      then None
+      else if atom.method.nameExact(name).filterNot(_.isExternal).filenameExact(file)
+            .filterNot(_.id == method.id).hasNext && !isJava
+      then None
+      else
+        val calls        = atom.call.nameExact(name).l
+        val (own, other) = calls.partition(_.method.filename == file)
+        // a name used as a string, a reference or a value may be a call nobody can see
+        val quoted = Set(name, s"\"$name\"", s"'$name'")
+        // `def` itself binds the name to the function
+        val bound = atom.methodRef.methodFullNameExact(method.fullName).l.exists(r =>
+            !(isPython && r.argumentIndex == 2 &&
+                r.inCall.exists(c => argumentAt(c, 1).exists(_.code == name)))
+        )
+        val referred = bound || atom.literal.l.exists(l => quoted.contains(l.code)) ||
+            atom.call.filter(_.code.endsWith(s"::$name")).hasNext ||
+            (!isJava && atom.identifier.nameExact(name).l.exists(i => isValue(i, name))) ||
+            (isPython && atom.call.nameExact(Operators.fieldAccess).l.exists(a =>
+                a.argument.l.lastOption.exists(_.code == name) && isValue(a, name)
+            ))
+        val elsewhere =
+            if isJava then
+              own.exists(_.methodFullName.startsWith("<unresolved"))
+            else other.nonEmpty
+        if referred || elsewhere then None
+        else if isJava then Some(own.filter(_.methodFullName == method.fullName))
+        else Some(own)
+      end if
+    end findCallers
+
+    /** Whether the source of a C file writes a name only before `(`. The frontend drops some
+      * function pointer initialisers, so the graph alone does not show every use.
+      */
+    private def onlyCalled(name: String, file: String): Boolean =
+      val root = atom.metaData.root.headOption.getOrElse("")
+      val path = java.nio.file.Paths.get(root).resolve(file)
+      scala.util.Try(java.nio.file.Files.readString(
+        path,
+        java.nio.charset.StandardCharsets.ISO_8859_1
+      )).toOption.exists { source =>
+          s"\\b${java.util.regex.Pattern.quote(name)}\\b(?!\\s*\\()".r
+              .findFirstIn(source).isEmpty
+      }
+
+    /** Whether a name is read as a value rather than called or defined. */
+    private def isValue(e: Expression, name: String): Boolean =
+      // a negative index is the callee of a dynamic call
+      val called = e.argumentIndex < 0 ||
+          (e.argumentIndex == 0 && e.inCall.exists(_.name == name))
+      val defined = e.argumentIndex == 1 && e.inCall.exists(c =>
+          isAssignment(c) && argumentAt(c, 2).exists(_.isInstanceOf[MethodRef])
+      )
+      !called && !defined
 
     /** The assignment runs before the use whenever the use runs: it is written above it, and every
       * branch or loop around the assignment is around the use too.
@@ -247,48 +385,102 @@ object CryptoRecords:
           node.inAst.collectAll[ControlStructure].id.toSet
       before && controls(assignment).subsetOf(controls(use))
 
-    /** `Cls.NAME` of a `static final` field, or a PHP or Ruby constant. */
-    private def field(access: Call, site: Call, depth: Int): List[CryptoValue] =
+    /** Whether a call runs only on some paths: it sits in a branch, a loop or a handler. A call in
+      * the condition of an `if` runs whenever the statement is reached.
+      */
+    private def inBranch(call: Call): Boolean =
+      def walk(node: AstNode): Boolean =
+          node._astIn.nextOption() match
+            case Some(m: Method) => false
+            case Some(cs: ControlStructure) =>
+                val condition = cs._conditionOut.collectAll[AstNode].id.toSet
+                val branches  = cs.controlStructureType != "TRY" && !condition.contains(node.id)
+                branches || walk(cs)
+            case Some(c: Call) if c.name == Operators.conditional =>
+                !argumentAt(c, 1).exists(_.id == node.id) || walk(c)
+            case Some(parent: AstNode) => walk(parent)
+            case _                     => false
+      walk(call)
+
+    /** `Cls.NAME` of a field assigned once, or a PHP or Ruby constant. */
+    private def field(access: Call, site: Call, depth: Int): Branches =
       val member = access.argument.l.lastOption.map(_.code).getOrElse("")
-      if isJava then
-        val owner = argumentAt(access, 1) match
-          case Some(i: Identifier) => Some(i.typeFullName)
-          case _                   => None
-        val declared = owner.toList.flatMap(o => atom.typeDecl.fullNameExact(o).l)
-        val constant = declared.flatMap(_.member.nameExact(member).l).filter(m =>
-          val modifiers = m.modifier.modifierType.toSet
-          modifiers.contains("FINAL") && modifiers.contains("STATIC")
-        )
-        (constant.headOption, declared.headOption) match
-          case (Some(_), Some(typeDecl)) =>
-              val definitions = typeDecl.method.call.nameExact(Operators.assignment).l.filter(a =>
-                  argumentAt(a, 1).exists {
-                      case i: Identifier => i.name == member
-                      case t             => t.code.endsWith(s".$member")
-                  }
-              )
-              val file = typeDecl.filename
-              definitions match
-                case List(definition) if !mutated.contains((file, member)) =>
-                    argumentAt(definition, 2).toList
-                        .flatMap(values(_, definition, depth + 1))
-                        .map {
-                            case CryptoValue(v, Literal_) => CryptoValue(v, Constant)
-                            case other                    => other
-                        }
-                case _ => unknown(access)
-          case _ => unknown(access)
+      if isJava then javaField(access, member, depth)
+      else if isPython then pythonField(access, member, site, depth)
       else if language == Languages.PHP || language == Languages.RUBYSRC then
         // a constant is read as a field of the global scope
         named(access.code, access, site, depth)
       else unknown(access)
-      end if
-    end field
+
+    /** A field the class fixes: `final`, or private and assigned only while the object or class is
+      * built. Every assignment has to give the same values.
+      */
+    private def javaField(access: Call, member: String, depth: Int): Branches =
+      val owner = argumentAt(access, 1) match
+        case Some(i: Identifier) => Some(i.typeFullName)
+        case _                   => None
+      val declared = owner.toList.flatMap(o => atom.typeDecl.fullNameExact(o).l).headOption
+      val modifiers = declared.toList.flatMap(_.member.nameExact(member).l)
+          .flatMap(_.modifier.modifierType.l).toSet
+      declared match
+        case Some(typeDecl) if modifiers.contains("FINAL") || modifiers.contains("PRIVATE") =>
+            val definitions = typeDecl.method.l.flatMap(m =>
+                m.ast.isCall.nameExact(Operators.assignment).l.filter(a =>
+                    a.method.id == m.id && argumentAt(a, 1).exists {
+                        case i: Identifier =>
+                            i.name == member && i.refsTo.collectAll[Member].hasNext
+                        case c: Call if c.name == Operators.fieldAccess =>
+                            c.argument.l.lastOption.exists(_.code == member) &&
+                            argumentAt(c, 1).exists(o =>
+                                o.code == "this" || o.code == typeDecl.name
+                            )
+                        case t => t.code == member
+                    }
+                )
+            )
+            val built = definitions.forall(d =>
+                Set("<init>", "<clinit>").contains(d.method.name) && !inBranch(d)
+            )
+            val stated = definitions.flatMap(d =>
+                argumentAt(d, 2).map(v => asConstant(values(v, d, depth + 1)))
+            ).distinct
+            if definitions.nonEmpty && built && stated.size == 1 &&
+              !mutated.contains((typeDecl.filename, member))
+            then stated.head
+            else unknown(access)
+        case _ => unknown(access)
+      end match
+    end javaField
+
+    /** `self.name` that only `__init__` of the class assigns, once. */
+    private def pythonField(access: Call, member: String, site: Call, depth: Int): Branches =
+      val onSelf = argumentAt(access, 1).exists(_.code == "self")
+      val owner  = site.method.typeDecl.fullName.headOption
+      val writes = atom.call.name(Assignment).l.filter(a =>
+          argumentAt(a, 1).exists {
+              case c: Call if c.name == Operators.fieldAccess =>
+                  c.argument.l.lastOption.exists(_.code == member)
+              case _ => false
+          }
+      )
+      val dynamic = atom.call.nameExact("setattr", "__setattr__").l
+          .exists(_.method.filename == site.method.filename)
+      writes match
+        case List(write)
+            if onSelf && !dynamic && write.method.name == "__init__" && !inBranch(write) &&
+                write.method.typeDecl.fullName.headOption == owner &&
+                argumentAt(write, 1).exists(_.code == s"self.$member") &&
+                !mutated.contains((site.method.filename, s"self.$member")) =>
+            argumentAt(write, 2) match
+              case Some(value) => asConstant(values(value, write, depth + 1))
+              case None        => unknown(access)
+        case _ => unknown(access)
+    end pythonField
 
     /** A C macro that stands for one literal: the frontend keeps the expansion under the call. */
-    private def macroValue(call: Call): List[CryptoValue] =
+    private def macroValue(call: Call): Branches =
         call.astChildren.isBlock.astChildren.l match
-          case List(l: Literal) => List(CryptoValue(text(l), Constant))
+          case List(l: Literal) => one(List(CryptoValue(text(l), Constant)))
           case _                => unknown(call)
 
     private def location(node: AstNode, file: String): String =
@@ -348,7 +540,7 @@ object CryptoRecords:
       else full.stripSuffix(".__init__")
 
     /** The records of one tagged site. A call that states several settings gives one record for
-      * each.
+      * each, and a value its callers decide one for each caller.
       */
     def records(kind: String, call: Call): List[CryptoRecord] =
       val file   = call.method.filename
@@ -357,23 +549,34 @@ object CryptoRecords:
       def record(
         setting: String,
         name: String,
-        stated: List[CryptoValue],
+        branches: Branches,
         objectId: Option[String]
-      ): CryptoRecord =
-          CryptoRecord(
-            TlsSettingType,
-            language,
-            file,
-            call.lineNumber.map(_.intValue),
-            call.columnNumber.map(_.intValue),
-            name,
-            setting,
-            stated,
-            objectId,
-            parent,
-            (call.tag.name.l ++ argumentAt(call, 0).toList.flatMap(_.tag.name.l))
-                .filter(_.startsWith("pkg:")).distinct.sorted
-          )
+      ): List[CryptoRecord] =
+        val same = branches.map(_._2).distinct
+        val stated: Vector[(Option[String], List[CryptoValue])] =
+            if branches.isEmpty then Vector(None -> Nil)
+            else if same.size == 1 then Vector(None -> same.head)
+            else branches.map((key, values) => Option.when(key.nonEmpty)(key) -> values)
+        stated.toList.map((via, values) =>
+            CryptoRecord(
+              TlsSettingType,
+              language,
+              file,
+              call.lineNumber.map(_.intValue),
+              call.columnNumber.map(_.intValue),
+              name,
+              setting,
+              values,
+              objectId,
+              parent,
+              (call.tag.name.l ++ argumentAt(call, 0).toList.flatMap(_.tag.name.l))
+                  .filter(_.startsWith("pkg:")).distinct.sorted,
+              Option.when(isJava && call.name == "getInstance")(contextUse(call)).flatten,
+              Option.when(inBranch(call))(true),
+              via
+            )
+        )
+      end record
 
       if isAssignment(call) then
         (argumentAt(call, 1), argumentAt(call, 2)) match
@@ -383,14 +586,15 @@ object CryptoRecords:
                   case l: Literal => text(l)
                   case e          => e.code
               }.getOrElse("")
-              val stated = kind match
-                case TlsConfigTags.KindOptions    => flagValues(value)
-                case TlsConfigTags.KindContextUse => List(CryptoValue(value.code, Unknown))
-                case _                            => values(value, call)
+              val (setting, stated) = kind match
+                case TlsConfigTags.KindOptions => optionChange(call, target, value)
+                case TlsConfigTags.KindContextUse =>
+                    kind -> one(List(CryptoValue(value.code, Unknown)))
+                case _ => kind -> values(value, call)
               val objectId =
                   if kind == TlsConfigTags.KindContextUse then identity(Some(value), call)
                   else identity(receiver, call)
-              List(record(kind, qualified(receiver, member), stated, objectId))
+              record(setting, qualified(receiver, member), stated, objectId)
           case _ => Nil
       else
         val name     = callName(call)
@@ -407,64 +611,181 @@ object CryptoRecords:
             then None
             else receiver.filterNot(r => r.isInstanceOf[TypeRef])
         val objectId = identity(subject, call)
-        def one(stated: List[Expression]) =
-            List(record(kind, name, stated.flatMap(values(_, call)), objectId))
+        def of(stated: List[Expression]) =
+            record(kind, name, together(stated.map(values(_, call))), objectId)
 
         kind match
-          case TlsConfigTags.KindContext => List(record(kind, name, Nil, objectId))
+          case TlsConfigTags.KindContext => record(kind, name, one(Nil), objectId)
           case TlsConfigTags.KindContextUse =>
-              keyword(call, "ssl_context").toList.map(context =>
+              keyword(call, "ssl_context").toList.flatMap(context =>
                   record(
                     kind,
                     name,
-                    List(CryptoValue(context.code, Unknown)),
+                    one(List(CryptoValue(context.code, Unknown))),
                     identity(Some(context), call)
                   )
               )
           case TlsConfigTags.KindOptions =>
-              List(record(kind, name, argumentAt(call, 2).toList.flatMap(flagValues), objectId))
+              val setting =
+                  if call.name.endsWith("clear_options") then OptionsCleared else kind
+              record(
+                setting,
+                name,
+                argumentAt(call, 2).fold(one(Nil))(flagValues),
+                objectId
+              )
           case TlsConfigTags.KindContextOptions =>
               val fromKeywords = call.argument.l
                   .filter(_.argumentName.exists(KeywordSettings.contains))
                   .map(a => (KeywordSettings(a.argumentName.get), values(a, call)))
               val fromArrays =
                   if language == Languages.PHP then phpEntries(call) else Nil
-              (fromKeywords ++ fromArrays).map((setting, stated) =>
+              (fromKeywords ++ fromArrays).flatMap((setting, stated) =>
                   record(setting, name, stated, objectId)
               )
           case TlsConfigTags.KindConfCommand =>
-              one(positional(call).drop(1))
+              of(positional(call).drop(1))
           case _ =>
               if isC then
                 val index =
                     if call.name == "SSL_CONF_cmd" || call.name == "curl_easy_setopt" then 3 else 2
-                one(argumentAt(call, index).toList)
+                of(argumentAt(call, index).toList)
               else if language == Languages.PHP then
                 val index = call.name match
                   case "stream_context_set_option"   => 4
                   case "stream_socket_enable_crypto" => 3
                   case "curl_setopt"                 => 3
                   case _                             => 1
-                one(argumentAt(call, index).toList)
-              else if call.name == "setProperty" then one(argumentAt(call, 2).toList)
-              else if call.name == "getInstance" then one(argumentAt(call, 1).toList)
+                of(argumentAt(call, index).toList)
+              else if call.name == "setProperty" then of(argumentAt(call, 2).toList)
+              else if call.name == "getInstance" then of(argumentAt(call, 1).toList)
               else if call.name == "SSLContext" || call.name == "__init__" then
-                one(argumentAt(call, 1).orElse(keyword(call, "protocol")).toList)
+                of(argumentAt(call, 1).orElse(keyword(call, "protocol")).toList)
               else
                 val stated = positional(call)
-                one(if stated.nonEmpty then stated
+                of(if stated.nonEmpty then stated
                 else call.argument.l.filter(_.argumentIndex != 0))
         end match
       end if
     end records
 
     /** The TLS option constants combined in an expression (`A | B`). */
-    private def flagValues(e: Expression): List[CryptoValue] =
+    private def flagValues(e: Expression): Branches =
       val found = e.ast.collectAll[Expression].l.flatMap(constantName).distinct
-      if found.nonEmpty then found.map(CryptoValue(_, Constant)) else unknown(e)
+      if found.nonEmpty then one(found.map(CryptoValue(_, Constant))) else unknown(e)
+
+    /** What an assignment does to the protocol options: switch versions off (`options`), switch
+      * them back on (`options-cleared`), or replace the flags (`options-replaced`).
+      */
+    private def optionChange(call: Call, target: Call, value: Expression): (String, Branches) =
+      val code     = call.code
+      val negated  = value.ast.isCall.filter(_.code.trim.startsWith("~")).l
+      val keepsOld = value.code.contains(target.code)
+      if code.contains("&=") || (keepsOld && value.code.contains("&")) then
+        OptionsCleared -> negated.headOption.fold(unknown(value))(flagValues)
+      else if code.contains("|=") || (keepsOld && value.code.contains("|")) then
+        TlsConfigTags.KindOptions -> flagValues(value)
+      else if code.contains("^=") || code.contains("-=") then OptionsCleared -> unknown(value)
+      else OptionsReplaced                                                   -> flagValues(value)
+
+    /** Whether a Java `SSLContext` is used for clients or for servers. `None` when both, neither,
+      * or when the context goes somewhere its use cannot be seen.
+      */
+    private def contextUse(created: Call): Option[String] =
+      val method = created.method
+      val assigned = created.inCall.filter(isAssignment).l.headOption
+          .filter(a => argumentAt(a, 2).exists(_.id == created.id))
+      val uses: List[Option[String]] = assigned match
+        case None => List(useOf(created, method))
+        case Some(a) =>
+            argumentAt(a, 1) match
+              case Some(i: Identifier) if !i.refsTo.collectAll[Member].hasNext =>
+                  referencesOf(i.name, a, method).map(useOf(_, method))
+              case Some(target) =>
+                  val name = target match
+                    case c: Call => c.argument.l.lastOption.map(_.code).getOrElse("")
+                    case other   => other.code.stripPrefix("this.")
+                  val hidden = method.typeDecl.member.nameExact(name).modifier
+                      .modifierType.l.contains("PRIVATE")
+                  if !hidden then List(Some(Escapes))
+                  else
+                    val accesses = atom.call.nameExact(Operators.fieldAccess).l.filter(f =>
+                        f.method.filename == method.filename &&
+                            f.argument.l.lastOption.exists(_.code == name)
+                    )
+                    val bare = atom.identifier.nameExact(name).l
+                        .filter(_.method.filename == method.filename)
+                        .filter(_.refsTo.collectAll[Member].hasNext)
+                    (accesses ++ bare).filterNot(isTarget).map(e => useOf(e, e.method))
+              case None => List(Some(Escapes))
+      // a socket of the factory can still be turned into a server socket
+      val turned = method.ast.isCall.nameExact("setUseClientMode").l.exists(c =>
+          argumentAt(c, 1).exists(_.code == "false") &&
+              !argumentAt(c, 0).exists {
+                  case i: Identifier => i.typeFullName.endsWith("SSLEngine")
+                  case _             => false
+              }
+      )
+      val found = (uses.flatten ++ Option.when(turned)(Server)).toSet
+      // a socket or engine may enable versions the context name leaves off
+      val enabled = method.ast.isCall
+          .nameExact("setEnabledProtocols", "setProtocols", "setSSLParameters").nonEmpty
+      if found == Set(Client) && !enabled then Some(Client)
+      else if found == Set(Server) then Some(Server)
+      else None
+    end contextUse
+
+    private def isTarget(e: Expression): Boolean =
+        e.argumentIndex == 1 && e.inCall.exists(isAssignment)
+
+    private def referencesOf(name: String, definition: Call, method: Method): List[Expression] =
+      val inLambdas = atom.method.name("<lambda>.*").filenameExact(method.filename).l
+      (method :: inLambdas).flatMap(m =>
+          m.ast.isIdentifier.nameExact(name).l.filter(_.method.id == m.id)
+      ).distinctBy(_.id).filterNot(isTarget)
+
+    /** How one occurrence of a context is used: `None` for a use that says nothing. */
+    private def useOf(context: Expression, method: Method): Option[String] =
+        context._astIn.nextOption() match
+          case Some(call: Call) if context.argumentIndex == 0 =>
+              call.name match
+                case "getSocketFactory"       => Some(Client)
+                case "getServerSocketFactory" => Some(Server)
+                case "createSSLEngine"        => engineUse(call, method)
+                case "init" | "getSupportedSSLParameters" | "getDefaultSSLParameters" |
+                    "getProtocol" | "getProvider" | "getClientSessionContext" => None
+                case _ => Some(Escapes)
+          case Some(call: Call)
+              if call.name == "sslContext" && call.methodFullName.contains("HttpClient") =>
+              Some(Client)
+          case Some(_: Block) => None
+          case _              => Some(Escapes)
+
+    /** The role `setUseClientMode` gives an engine. An engine handed on without one escapes. */
+    private def engineUse(created: Call, method: Method): Option[String] =
+      val variable = created.inCall.filter(isAssignment).l.headOption.flatMap(a =>
+          argumentAt(a, 1).collect { case i: Identifier => a -> i.name }
+      )
+      variable match
+        case None => Some(Escapes)
+        case Some((definition, name)) =>
+            val references = referencesOf(name, definition, method)
+            val modes = references.flatMap(r =>
+                r._astIn.nextOption().collect {
+                    case c: Call if r.argumentIndex == 0 && c.name == "setUseClientMode" =>
+                        argumentAt(c, 1).map(_.code) match
+                          case Some("true")  => Client
+                          case Some("false") => Server
+                          case _             => Escapes
+                }
+            ).distinct
+            modes match
+              case List(mode) => Some(mode)
+              case _          => Some(Escapes)
+    end engineUse
 
     /** The entries of an option array a PHP call takes, written in place or held in a variable. */
-    private def phpEntries(call: Call): List[(String, List[CryptoValue])] =
+    private def phpEntries(call: Call): List[(String, Branches)] =
       val file                   = call.method.filename
       val inPlace: List[AstNode] = call.argument.l
       val held = call.argument.l.collect { case i: Identifier => i.name }.flatMap(name =>

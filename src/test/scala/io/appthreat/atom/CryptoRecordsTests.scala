@@ -14,7 +14,10 @@ class CryptoRecordsTests extends AnyWordSpec with Matchers:
     setting: String,
     values: List[(String, String)],
     objectId: String,
-    call: String
+    call: String,
+    use: Option[String],
+    conditional: Boolean,
+    via: Option[String]
   )
 
   private def records(language: String, fileName: String, source: String): List[Record] =
@@ -52,7 +55,10 @@ class CryptoRecordsTests extends AnyWordSpec with Matchers:
           r("setting").str,
           r("values").arr.toList.map(v => v("value").str -> v("kind").str),
           r("objectId").str.split(':').takeRight(2).mkString(":"),
-          r("call").str
+          r("call").str,
+          r.obj.get("use").map(_.str),
+          r.obj.get("conditional").exists(_.bool),
+          r.obj.get("via").map(_.str.split(':').takeRight(2).head)
         )
       }
     finally dir.delete(swallowIOExceptions = true)
@@ -282,6 +288,235 @@ class CryptoRecordsTests extends AnyWordSpec with Matchers:
             (10, "max-version", literal(":TLS1_2"))
           )
           found.map(_.objectId).distinct should have size 1
+      }
+
+      "say whether a Java context is used by clients or servers" in {
+          val found = records(
+            "java",
+            "Roles.java",
+            """package demo;
+              |import javax.net.ssl.*;
+              |import java.net.http.HttpClient;
+              |
+              |public class Roles {
+              |  private SSLContext kept;
+              |  Object roles(int port) throws Exception {
+              |    SSLContext a = SSLContext.getInstance("TLSv1.2");
+              |    a.init(null, null, null);
+              |    a.getSocketFactory();
+              |    SSLContext b = SSLContext.getInstance("TLSv1.2");
+              |    b.getServerSocketFactory();
+              |    SSLContext c = SSLContext.getInstance("TLSv1.2");
+              |    SSLEngine e = c.createSSLEngine();
+              |    e.setUseClientMode(false);
+              |    SSLContext d = SSLContext.getInstance("TLSv1.2");
+              |    HttpClient.newBuilder().sslContext(d).build();
+              |    SSLContext f = SSLContext.getInstance("TLSv1.2");
+              |    register(f);
+              |    SSLContext g = SSLContext.getInstance("TLSv1.2");
+              |    g.getSocketFactory();
+              |    g.getServerSocketFactory();
+              |    SSLContext h = SSLContext.getInstance("TLSv1.2");
+              |    h.getSocketFactory();
+              |    return h;
+              |  }
+              |  SSLContext chained() throws Exception {
+              |    SSLContext.getInstance("TLSv1.2").getSocketFactory();
+              |    kept = SSLContext.getInstance("TLSv1.2");
+              |    kept.getSocketFactory();
+              |    return null;
+              |  }
+              |  SSLContext open() throws Exception {
+              |    return SSLContext.getInstance("TLSv1.2");
+              |  }
+              |  void register(SSLContext x) {}
+              |}
+              |""".stripMargin
+          )
+
+          found.map(r => r.line -> r.use) shouldBe List(
+            8  -> Some("client"),
+            11 -> Some("server"),
+            13 -> Some("server"),
+            16 -> Some("client"),
+            18 -> None,
+            20 -> None,
+            23 -> None,
+            28 -> Some("client"),
+            29 -> Some("client"),
+            34 -> None
+          )
+      }
+
+      "follow a parameter to the callers of a method only it can be reached from" in {
+          val found = records(
+            "java",
+            "Helpers.java",
+            """package demo;
+              |import javax.net.ssl.*;
+              |
+              |public class Helpers {
+              |  private final String cipher;
+              |  private String late = "TLSv1";
+              |  Helpers() { this.cipher = "TLS_RSA_WITH_AES_128_CBC_SHA"; }
+              |  void change() { late = "TLSv1.3"; }
+              |
+              |  private void pin(SSLSocket s, String version) {
+              |    s.setEnabledProtocols(new String[]{version});
+              |  }
+              |  private void same(SSLSocket s, String version) {
+              |    s.setEnabledProtocols(new String[]{version});
+              |  }
+              |  public void open(SSLSocket s, String version) {
+              |    s.setEnabledProtocols(new String[]{version});
+              |  }
+              |  private void passedOn(SSLSocket s, String version) {
+              |    s.setEnabledProtocols(new String[]{version});
+              |  }
+              |  void use(SSLSocket s, String chosen) {
+              |    pin(s, "TLSv1");
+              |    pin(s, "TLSv1.2");
+              |    same(s, "TLSv1.1");
+              |    same(s, "TLSv1.1");
+              |    open(s, "TLSv1");
+              |    passedOn(s, "TLSv1");
+              |    java.util.function.BiConsumer<SSLSocket, String> ref = this::passedOn;
+              |    s.setEnabledCipherSuites(new String[]{cipher});
+              |    s.setEnabledProtocols(new String[]{late});
+              |    if (chosen != null) { s.setEnabledProtocols(new String[]{"TLSv1.3"}); }
+              |  }
+              |}
+              |""".stripMargin
+          )
+
+          found.map(r => (r.line, r.values, r.via.isDefined, r.conditional)) shouldBe List(
+            (11, constant("TLSv1"), true, false),
+            (11, constant("TLSv1.2"), true, false),
+            (14, constant("TLSv1.1"), false, false),
+            (17, List("version" -> "parameter"), false, false),
+            (20, List("version" -> "parameter"), false, false),
+            (30, constant("TLS_RSA_WITH_AES_128_CBC_SHA"), false, false),
+            (31, List("late" -> "unknown"), false, false),
+            (32, literal("TLSv1.3"), false, true)
+          )
+      }
+
+      "follow Python helpers and fields set only in __init__" in {
+          val found = records(
+            "python",
+            "helpers.py",
+            """import ssl
+              |
+              |def _pin(ctx: ssl.SSLContext, version):
+              |    ctx.minimum_version = version
+              |
+              |def shared(ctx: ssl.SSLContext, version):
+              |    ctx.maximum_version = version
+              |
+              |def use():
+              |    _pin(ssl.create_default_context(), ssl.TLSVersion.TLSv1)
+              |    shared(ssl.create_default_context(), ssl.TLSVersion.TLSv1_2)
+              |
+              |class Client:
+              |    def __init__(self):
+              |        self.ciphers = "AES128-SHA"
+              |        self.groups = "X25519"
+              |    def reset(self):
+              |        self.groups = "prime256v1"
+              |    def open(self):
+              |        ctx = ssl.create_default_context()
+              |        ctx.set_ciphers(self.ciphers)
+              |        ctx.set_ecdh_curve(self.groups)
+              |""".stripMargin
+          )
+
+          settings(found).filterNot(_._2 == "context") shouldBe List(
+            (4, "min-version", constant("ssl.TLSVersion.TLSv1")),
+            (7, "max-version", List("version" -> "parameter")),
+            (21, "cipher-suites", constant("AES128-SHA")),
+            (22, "groups", List("self.groups" -> "unknown"))
+          )
+      }
+
+      "follow a C static helper, and no function whose address is taken" in {
+          val found = records(
+            "c",
+            "helpers.c",
+            """#include <openssl/ssl.h>
+              |static void pin(SSL_CTX *ctx, int version) {
+              |  SSL_CTX_set_min_proto_version(ctx, version);
+              |}
+              |static void held(SSL_CTX *ctx, int version) {
+              |  SSL_CTX_set_max_proto_version(ctx, version);
+              |}
+              |void open(SSL_CTX *ctx, int version) {
+              |  SSL_CTX_set_min_proto_version(ctx, version);
+              |}
+              |void use(SSL_CTX *ctx) {
+              |  pin(ctx, TLS1_VERSION);
+              |  held(ctx, TLS1_2_VERSION);
+              |  void (*table)(SSL_CTX *, int) = held;
+              |  open(ctx, TLS1_VERSION);
+              |}
+              |""".stripMargin
+          )
+
+          settings(found) shouldBe List(
+            (3, "min-version", constant("TLS1_VERSION")),
+            (6, "max-version", List("version" -> "parameter")),
+            (9, "min-version", List("version" -> "parameter"))
+          )
+      }
+
+      "record the options that switch versions off and back on" in {
+          val found = records(
+            "python",
+            "options.py",
+            """import ssl
+              |
+              |def configure(mask, flag):
+              |    ctx = ssl.create_default_context()
+              |    ctx.options |= ssl.OP_NO_TLSv1 | ssl.OP_NO_TLSv1_1
+              |    ctx.options &= ~ssl.OP_NO_TLSv1
+              |    ctx.options &= ~mask
+              |    ctx.options = ssl.OP_NO_TLSv1_3
+              |    if flag:
+              |        ctx.options |= ssl.OP_NO_TLSv1_2
+              |""".stripMargin
+          )
+
+          found.filter(_.setting.startsWith("options"))
+              .map(r => (r.line, r.setting, r.values.map(_._1), r.conditional)) shouldBe List(
+            (5, "options", List("ssl.OP_NO_TLSv1", "ssl.OP_NO_TLSv1_1"), false),
+            (6, "options-cleared", List("ssl.OP_NO_TLSv1"), false),
+            (7, "options-cleared", List("~mask"), false),
+            (8, "options-replaced", List("ssl.OP_NO_TLSv1_3"), false),
+            (10, "options", List("ssl.OP_NO_TLSv1_2"), true)
+          )
+      }
+
+      "record C options and the branch a setting is in" in {
+          val found = records(
+            "c",
+            "options.c",
+            """#include <openssl/ssl.h>
+              |void configure(SSL_CTX *ctx, long mask, int legacy) {
+              |  SSL_CTX_set_options(ctx, SSL_OP_NO_TLSv1 | SSL_OP_NO_TLSv1_1);
+              |  SSL_CTX_clear_options(ctx, SSL_OP_NO_TLSv1);
+              |  SSL_CTX_clear_options(ctx, mask);
+              |  if (SSL_CTX_set_min_proto_version(ctx, TLS1_2_VERSION) != 1) return;
+              |  if (legacy) SSL_CTX_set_max_proto_version(ctx, TLS1_2_VERSION);
+              |}
+              |""".stripMargin
+          )
+
+          found.map(r => (r.line, r.setting, r.values.map(_._1), r.conditional)) shouldBe List(
+            (3, "options", List("SSL_OP_NO_TLSv1", "SSL_OP_NO_TLSv1_1"), false),
+            (4, "options-cleared", List("SSL_OP_NO_TLSv1"), false),
+            (5, "options-cleared", List("mask"), false),
+            (6, "min-version", List("TLS1_2_VERSION"), false),
+            (7, "max-version", List("TLS1_2_VERSION"), true)
+          )
       }
 
       "leave the reachables slices without the TLS tag" in {
