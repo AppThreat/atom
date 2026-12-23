@@ -441,9 +441,11 @@ jobs:
     runs-on: ubuntu-24.04
     # Runs when a platform job failed too, so one platform cannot hold back every package. The
     # packages of a platform whose binary is missing are not published, because an empty package
-    # would take the version for good; the rest publish and the job then fails, naming the missing
-    # platforms. release-mac is skipped on pull requests and every platform job on forks, and
-    # then nothing runs here.
+    # would take the version for good; the other platform packages publish and the job then fails,
+    # naming the missing platforms. @appthreat/atom itself waits for all of them, because Deno and
+    # Yarn cannot install it while a package it lists is not on the registry.
+    # release-mac is skipped on pull requests and every platform job on forks, and then nothing
+    # runs here.
     if: ${{ !cancelled() && needs.release-mac.result != 'skipped' }}
     needs: [release-win, release, release-arm64, release-mac, release-linux-musl-amd64]
     permissions:
@@ -555,8 +557,17 @@ jobs:
           missing="$MISSING"
           for dir in packages/atom-jar packages/atom-linux-amd64 packages/atom-linux-arm64 packages/atom-linux-amd64-musl packages/atom-darwin-arm64 packages/atom-windows-amd64 packages/atom-darwin-amd64 packages/atom-windows-arm64 packages/atom-linux-arm64-musl packages/atom; do
             case " $missing " in *" @appthreat/$(basename "$dir") "*) echo "Skipping $dir: native binary missing (not assembled, not published)"; continue;; esac
-            echo "Dry-run publishing $dir..."
-            (cd "$dir" && npm publish --dry-run)
+            name=$(node -p "require('./$dir/package.json').name")
+            version=$(node -p "require('./$dir/package.json').version")
+            # npm publish refuses a published version even in a dry run, which would stop a re-run
+            # of this job before it publishes what is missing. npm pack checks the contents only.
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "$name@$version is already published, checking its contents only..."
+              (cd "$dir" && npm pack --dry-run)
+            else
+              echo "Dry-run publishing $dir..."
+              (cd "$dir" && npm publish --dry-run)
+            fi
           done
 
       - name: Publish all Packages (Sub-packages first, parent last)
@@ -582,7 +593,11 @@ jobs:
             case " $missing " in *" @appthreat/$(basename "$dir") "*) echo "Skipping $dir: native binary missing (not assembled, not published)"; continue;; esac
             publish "$dir"
           done
-          publish packages/atom
+          if [ -n "$missing" ]; then
+            echo "Holding back @appthreat/atom until these packages are published: $missing"
+          else
+            publish packages/atom
+          fi
         if: startsWith(github.ref, 'refs/tags/')
 
       - name: Fail on missing platform binaries
@@ -590,7 +605,7 @@ jobs:
         env:
           MISSING: ${{ steps.assemble.outputs.missing-platforms }}
         run: |
-          echo "::error::No native binary for: $MISSING. The platform jobs that build them failed, so these packages were not published. Re-run the failed jobs: this job then publishes only what is missing."
+          echo "::error::No native binary for: $MISSING. The platform jobs that build them failed, so these packages and @appthreat/atom were not published. Re-run the failed jobs: this job then publishes only what is missing."
           exit 1
 
   npm-release-tests:
