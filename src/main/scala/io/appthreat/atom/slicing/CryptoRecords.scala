@@ -1,5 +1,6 @@
 package io.appthreat.atom.slicing
 
+import io.appthreat.x2cpg.Defines
 import io.appthreat.x2cpg.passes.taggers.TlsConfigTags
 import io.circe.syntax.*
 import io.circe.{Encoder, Json}
@@ -198,6 +199,16 @@ object CryptoRecords:
         code.substring(at + 1, code.length - 1)
       else code
 
+    /** A literal as written. The EDG frontend writes a C macro argument as the macro's name, with
+      * the string it stands for in a tag.
+      */
+    private def literal(l: Literal): Branches =
+      val code = l.code.trim
+      if isC && code.matches("[A-Za-z_]\\w*") && !Set("true", "false", "NULL").contains(code) then
+        l.tag.nameExact(Defines.ConstValueTag).value.l.headOption
+            .fold(unknown(l))(v => one(List(CryptoValue(v, Constant))))
+      else one(List(CryptoValue(text(l), Literal_)))
+
     /** javasrc writes an implicit `this.` in front of a member the source names alone. */
     private def written(e: Expression): String =
         if isJava then e.code.stripPrefix("this.") else e.code
@@ -231,7 +242,7 @@ object CryptoRecords:
           case None if depth > MaxDepth => unknown(e)
           case None =>
               e match
-                case l: Literal    => one(List(CryptoValue(text(l), Literal_)))
+                case l: Literal    => literal(l)
                 case i: Identifier => named(i.name, i, site, depth)
                 case c: Call if ArrayCalls.contains(c.name) || c.name == Operators.or =>
                     together(positional(c).map(values(_, site, depth + 1)))
