@@ -1,0 +1,37 @@
+build.sbt
+  s_72d6fe86201b55::t_b192c726bfc912 6
+docs/docs/slicing.md
+  s_72d6fe86201b55::t_bd0c16785b3daa 39-45
+specification/docs/slices.md
+  s_72d6fe86201b55::t_7b2626ce7bc4fe 34-40
+src/main/scala/io/appthreat/atom/slicing/UsageSlicing.scala
+  s_72d6fe86201b55::t_4dbde6f92f5e7d 5-6,59-64,114-119,243,1161-1188
+src/test/resources/js-usages/static-init/src/a.js
+  s_72d6fe86201b55::t_c83337cf120d3d 1-17
+src/test/scala/io/appthreat/atom/IncludeUsageSliceTests.scala
+  s_72d6fe86201b55::t_96562f8ee277ac 62-87
+src/test/scala/io/appthreat/atom/JsUsagesExternalCallSiteTests.scala
+  s_72d6fe86201b55::t_4c55a07c7cb19c 30-31,239-251
+src/test/scala/io/appthreat/atom/PhpAtomWorkflowTests.scala
+  s_72d6fe86201b55::t_5c1f2eb10af21f 406-501
+src/test/scala/io/appthreat/atom/PhpCallSitesTests.scala
+  s_72d6fe86201b55::t_eba73844047aa4 126-127,221
+src/test/scala/io/appthreat/atom/UsageSlicingImprovementsTests.scala
+  s_72d6fe86201b55::t_ba4514177ac678 4-5,9-10,141-186
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6ae6090bd8603f7e2cbcd50cab6775bbcb276579",
+  "prompts": {},
+  "sessions": {
+    "s_72d6fe86201b55": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5ef0eeb9-a8b8-4bff-8dc3-1d3438140596",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
