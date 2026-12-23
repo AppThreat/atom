@@ -7140,28 +7140,6 @@
     },
     {
       "condition" : {
-        "typeReached" : "scopt.OParser"
-      },
-      "type" : "scopt.OParser$",
-      "fields" : [
-        {
-          "name" : "0bitmap$1"
-        }
-      ]
-    },
-    {
-      "condition" : {
-        "typeReached" : "scopt.OptionParser"
-      },
-      "type" : "scopt.OptionParser",
-      "fields" : [
-        {
-          "name" : "0bitmap$1"
-        }
-      ]
-    },
-    {
-      "condition" : {
         "typeReached" : "soot.rtlib.tamiflex.UnexpectedReflectiveCall"
       },
       "type" : "soot.rtlib.tamiflex.DefaultHandler"

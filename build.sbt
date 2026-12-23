@@ -14,8 +14,8 @@ resolvers ++= Seq(
 )
 libraryDependencies ++= Seq(
   "com.github.pathikrit" %% "better-files" % "3.9.2",
-  "com.github.scopt"     %% "scopt"        % "4.1.0",
-  "org.slf4j"             % "slf4j-nop"    % "2.0.18" % Optional,
+  "com.github.scopt"     %% "scopt"        % "4.2.0",
+  "org.slf4j"             % "slf4j-nop"    % "2.0.20" % Optional,
   ("io.appthreat"        %% "c2cpg"        % Versions.chen).excludeAll(
     ExclusionRule(organization = "com.ibm.icu", name = "icu4j"),
     ExclusionRule(organization = "org.jline", name = "jline"),
