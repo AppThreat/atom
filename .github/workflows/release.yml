@@ -555,8 +555,17 @@ jobs:
           missing="$MISSING"
           for dir in packages/atom-jar packages/atom-linux-amd64 packages/atom-linux-arm64 packages/atom-linux-amd64-musl packages/atom-darwin-arm64 packages/atom-windows-amd64 packages/atom-darwin-amd64 packages/atom-windows-arm64 packages/atom-linux-arm64-musl packages/atom; do
             case " $missing " in *" @appthreat/$(basename "$dir") "*) echo "Skipping $dir: native binary missing (not assembled, not published)"; continue;; esac
-            echo "Dry-run publishing $dir..."
-            (cd "$dir" && npm publish --dry-run)
+            name=$(node -p "require('./$dir/package.json').name")
+            version=$(node -p "require('./$dir/package.json').version")
+            # npm publish refuses a published version even in a dry run, which would stop a re-run
+            # of this job before it publishes what is missing. npm pack checks the contents only.
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "$name@$version is already published, checking its contents only..."
+              (cd "$dir" && npm pack --dry-run)
+            else
+              echo "Dry-run publishing $dir..."
+              (cd "$dir" && npm publish --dry-run)
+            fi
           done
 
       - name: Publish all Packages (Sub-packages first, parent last)
