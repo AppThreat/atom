@@ -1,0 +1,37 @@
+docs/docs/slicing.md
+  s_99149a04ea4a5d::t_8a375c882a4208 254-260,295-298,304-315
+docs/docs/whats-new-4.md
+  s_99149a04ea4a5d::t_3c9aef26d4c6fa 146-148
+src/main/scala/io/appthreat/atom/slicing/CryptoRecords.scala
+  s_99149a04ea4a5d::t_02ffbed024a82e 53-56,65-66,89-90,97-103,131-135,137-138,202-203,205-228,230,234,237,244,262-264,268,272-376,388-406,408-409,414-478,481,483,543,552,554-579,589-593,597,614-615,618,620,624,629-636,643,647,652,659-661,663,666,673,675-785,788
+src/main/scala/io/appthreat/atom/slicing/ReachableSlicing.scala
+  s_0006fa0aacffc5::t_f0546720403fb6 197-201,258-259,279-314
+src/test/scala/io/appthreat/atom/CryptoFlowTests.scala
+  s_99149a04ea4a5d::t_16dbcd160bd17b 1-102
+src/test/scala/io/appthreat/atom/CryptoRecordsTests.scala
+  s_0006fa0aacffc5::t_7e315b8772c152 17-20,58-61,293-521
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5d67c7f6e48273741f1b503f0f295c3446509bcc",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_99149a04ea4a5d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bfd92bf7-6870-4f5d-9af3-4a95fa8b58c7",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
