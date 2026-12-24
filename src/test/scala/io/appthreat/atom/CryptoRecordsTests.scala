@@ -221,6 +221,36 @@ class CryptoRecordsTests extends AnyWordSpec with Matchers:
               have size 1
       }
 
+      "record Ruby TLS settings" in {
+          RubyGenerator.assumeAvailable()
+          val found = records(
+            "ruby",
+            "tls.rb",
+            """require "openssl"
+              |require "net/http"
+              |CIPHERS = "DES-CBC3-SHA"
+              |def legacy
+              |  ctx = OpenSSL::SSL::SSLContext.new
+              |  ctx.min_version = OpenSSL::SSL::TLS1_VERSION
+              |  ctx.ciphers = CIPHERS
+              |  ctx.ecdh_curves = "P-256:X25519"
+              |  ctx.ssl_version = :TLSv1
+              |  ctx.set_params(max_version: :TLS1_2)
+              |  ctx
+              |end
+              |""".stripMargin
+          )
+
+          settings(found) shouldBe List(
+            (6, "min-version", constant("OpenSSL::SSL::TLS1_VERSION")),
+            (7, "cipher-suites", constant("DES-CBC3-SHA")),
+            (8, "groups", literal("P-256:X25519")),
+            (9, "protocol", literal(":TLSv1")),
+            (10, "max-version", literal(":TLS1_2"))
+          )
+          found.map(_.objectId).distinct should have size 1
+      }
+
       "say whether a Java context is used by clients or servers" in {
           val found = records(
             "java",

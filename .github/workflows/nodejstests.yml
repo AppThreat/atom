@@ -45,7 +45,7 @@ jobs:
         os: [ubuntu-24.04, ubuntu-24.04-arm]
         java-version: ['25']
         node-version: ['26.x']
-        ruby: ["4.0.5"]
+        ruby: ["4.0.10"]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1

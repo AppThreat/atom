@@ -160,12 +160,12 @@ jobs:
           python-version: '3.12'
       - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973  # v1.349.0
         with:
-          ruby-version: '4.0.5'
+          ruby-version: '4.0.10'
           bundler-cache: false
         if: runner.os != 'Windows'
       - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973  # v1.349.0
         with:
-          ruby-version: '3.4.8'
+          ruby-version: '3.4.13'
           bundler-cache: false
         if: runner.os == 'Windows'
       - name: Install sbt

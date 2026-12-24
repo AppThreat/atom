@@ -41,7 +41,7 @@ jobs:
       - uses: ./.github/actions/maven-central-mirror
       - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973  # v1.349.0
         with:
-          ruby-version: '4.0.5'
+          ruby-version: '4.0.10'
           bundler-cache: false
       - name: Set up JDK
         uses: graalvm/setup-graalvm@aa9f8f0403ea5923f3136e7d965d41f98c28ac37  # v1.6.11
@@ -643,7 +643,7 @@ jobs:
       # runner images ship none.
       - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973  # v1.349.0
         with:
-          ruby-version: '4.0.5'
+          ruby-version: '4.0.10'
           bundler-cache: false
       - name: Install atom from npm and verify
         shell: bash
