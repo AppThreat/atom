@@ -78,4 +78,14 @@ object ParserTools:
       s"rbastgen '$rbastgen' reports ${found.getOrElse("no version")}; Ruby needs " +
           s"$MinimumMajor.x or later from @appthreat/atom-parsetools, and Ruby 3.4 or 4.0"
     )
+
+  /** Why a test of Ruby file names cannot run here, if it cannot. ruby2atom cuts `C:\project` off
+    * the `C:/project/main.rb` that rbastgen reports, so on Windows it keeps the absolute path.
+    */
+  lazy val rubyPathsUnavailable: Option[String] =
+      rubyUnavailable.orElse(
+        Option.when(scala.util.Properties.isWin)(
+          "chen records absolute paths for Ruby files on Windows"
+        )
+      )
 end ParserTools

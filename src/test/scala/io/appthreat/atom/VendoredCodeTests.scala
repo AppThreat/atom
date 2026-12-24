@@ -123,7 +123,7 @@ class VendoredCodeTests extends AnyWordSpec with Matchers with BeforeAndAfterAll
   private def unavailable(fixture: String): Option[String] = fixture match
     case "javascript" => ParserTools.astgenUnavailable
     case "php"        => ParserTools.phpUnavailable
-    case "ruby"       => ParserTools.rubyUnavailable
+    case "ruby"       => ParserTools.rubyPathsUnavailable
     case _            => None
 
   "atom callsites with vendored code" should {

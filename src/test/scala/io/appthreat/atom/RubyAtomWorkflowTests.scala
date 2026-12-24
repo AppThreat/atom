@@ -125,6 +125,7 @@ class RubyAtomWorkflowTests extends AnyWordSpec with Matchers with BeforeAndAfte
 
       "report the project's own types and their methods" in {
           requireGenerator()
+          ParserTools.rubyPathsUnavailable.foreach(reason => cancel(reason))
           val atomFile  = workspace / "usages.atom"
           val sliceFile = workspace / "usages.json"
 

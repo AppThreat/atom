@@ -80,7 +80,7 @@ class CallSitesLessonTests extends AnyWordSpec with Matchers with BeforeAndAfter
       () => ParserTools.phpUnavailable,
       copyFixture("php-callsites")
     ),
-    Example("ruby", () => ParserTools.rubyUnavailable, copyFixture("ruby-callsites")),
+    Example("ruby", () => ParserTools.rubyPathsUnavailable, copyFixture("ruby-callsites")),
     Example("c", () => None, copyFixture("c-callsites")),
     Example(
       "jar",
