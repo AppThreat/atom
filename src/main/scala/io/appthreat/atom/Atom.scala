@@ -5,7 +5,7 @@ import io.appthreat.atom.dataflows.{DataFlowGraph, OssDataFlow, OssDataFlowOptio
 import io.appthreat.dataflowengineoss.DefaultSemantics
 import io.appthreat.dataflowengineoss.queryengine.summaries.FlowSummaryTags
 import io.appthreat.dataflowengineoss.semanticsloader.FlowSemantic
-import io.appthreat.atom.frontends.FrontendArgsApplier
+import io.appthreat.atom.frontends.{FrontendArgsApplier, RubyGeneratorScript}
 import io.appthreat.atom.frontends.clike.C2Atom
 import io.appthreat.atom.parsedeps.parseDependencies
 import io.appthreat.atom.passes.{PhpDependencySinkTagger, TypeHintPass}
@@ -2268,6 +2268,7 @@ object Atom:
         .withOutputPath(outputAtomFile)
         .withIgnoredFilesRegex(ignoredFilesRegex(RUBY_IGNORE_REGEX, "CHEN_RUBY_IGNORE_DIRS"))
     val finalConfig = FrontendArgsApplier.applyRuby(baseConfig, config.frontendArgs)
+    RubyGeneratorScript.select(config.inputPath.path)
     new Ruby2Atom().createCpgWithOverlays(finalConfig).map { ag =>
         ag
     }
