@@ -1,0 +1,53 @@
+.github/workflows/pr.yml
+  s_0006fa0aacffc5::t_85dcdba835503a 95-100
+src/test/scala/io/appthreat/atom/BomOptionsTests.scala
+  s_0006fa0aacffc5::t_f4dcc3377d46a3 23
+src/test/scala/io/appthreat/atom/CallSitesDeterminismTests.scala
+  s_0006fa0aacffc5::t_1a747fcca82f11 47,50,53,58-60
+src/test/scala/io/appthreat/atom/CallSitesLessonTests.scala
+  s_0006fa0aacffc5::t_20d634dd890e8c 10,75,80,83,99-103
+src/test/scala/io/appthreat/atom/CryptoAndExpressWorkflowTests.scala
+  s_0006fa0aacffc5::t_cdd405494a1355 200,230
+src/test/scala/io/appthreat/atom/CryptoFlowTests.scala
+  s_0006fa0aacffc5::t_4903194605a0e8 65,70,75,101,103-104
+src/test/scala/io/appthreat/atom/CryptoRecordsTests.scala
+  s_0006fa0aacffc5::t_86d6d8d8c4beba 192,226
+src/test/scala/io/appthreat/atom/JsCallSitesTests.scala
+  s_0006fa0aacffc5::t_32722b482153a9 60,133-141,196,201,207
+src/test/scala/io/appthreat/atom/JsUsagesExternalCallSiteTests.scala
+  s_0006fa0aacffc5::t_3d0050140b06bf 39,339
+src/test/scala/io/appthreat/atom/ParserTools.scala
+  s_0006fa0aacffc5::t_ed3865ffe6906d 3,5,7-11,13-81
+src/test/scala/io/appthreat/atom/PhpAtomWorkflowTests.scala
+  s_0006fa0aacffc5::t_ddf769b244c99a 73
+src/test/scala/io/appthreat/atom/PhpCallSitesTests.scala
+  s_0006fa0aacffc5::t_861868e2e5991a 41,79-80
+src/test/scala/io/appthreat/atom/ReachabilityLessonTests.scala
+  s_0006fa0aacffc5::t_460028958e1617 31
+src/test/scala/io/appthreat/atom/ReachablesCrossLanguageWorkflowTests.scala
+  s_0006fa0aacffc5::t_1fc0d99c17aadf 994,1018,1021
+src/test/scala/io/appthreat/atom/RubyAtomWorkflowTests.scala
+  s_0006fa0aacffc5::t_26273724c4bd12 106
+src/test/scala/io/appthreat/atom/RubyCallSitesTests.scala
+  s_0006fa0aacffc5::t_0fd1f87169e08b 43-44
+src/test/scala/io/appthreat/atom/VendoredCodeTests.scala
+  s_0006fa0aacffc5::t_a2d99ee21e4bde 124-126
+src/test/scala/io/appthreat/atom/slicing/ReachablesIteratorReuseTests.scala
+  s_0006fa0aacffc5::t_0497d652849a9b 5,68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d272f3166df59b105761afc3bf86489ab7b6c63d",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
