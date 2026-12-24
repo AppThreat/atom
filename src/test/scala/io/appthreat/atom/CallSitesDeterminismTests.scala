@@ -43,29 +43,21 @@ class CallSitesDeterminismTests extends AnyWordSpec with Matchers with BeforeAnd
       if workspace != null then workspace.delete(swallowIOExceptions = true)
 
   // ------------------------------------------------------------------------------------- tools
-  private def probe(command: String*): Option[String] =
-      Try(scala.sys.process.Process(command).lazyLines_!.headOption.map(_.trim)).toOption.flatten
-
   private def requireAstgen(): Unit =
-      if !probe("astgen", "--version").exists(v =>
-            v.takeWhile(_.isDigit).toIntOption.exists(_ >= 2)
-        )
-      then cancel("astgen unavailable or too old; JavaScript needs the astgen from atom-parsetools")
+      ParserTools.astgenUnavailable.foreach(reason => cancel(reason))
 
   private def requirePhp(): Unit =
-      if Try(scala.sys.process.Process(Seq("php", "--version")).!!).isFailure then
-        cancel("php is not installed")
+      ParserTools.phpUnavailable.foreach(reason => cancel(reason))
 
   private def requireRuby(): Unit =
-      if !probe("rbastgen", "--version").exists(v =>
-            v.takeWhile(_.isDigit).toIntOption.exists(_ >= 2)
-        )
-      then cancel("rbastgen unavailable or older than 2.x; the Ruby fixture needs it")
+      ParserTools.rubyUnavailable.foreach(reason => cancel(reason))
 
   private def edgaPath: String =
     val path = sys.env.get("EDGA_PATH").orElse(sys.props.get("edga.path")).filter(p =>
         BFile(p).isRegularFile
-    ).orElse(probe("which", "edga").filter(_.nonEmpty))
+    ).orElse(
+      Try(scala.sys.process.Process(Seq("which", "edga")).!!.trim).toOption.filter(_.nonEmpty)
+    )
     if path.isEmpty then cancel("edga is not installed (set EDGA_PATH or put edga on PATH)")
     path.get
 

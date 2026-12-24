@@ -1,12 +1,9 @@
 package io.appthreat.atom
 
 import better.files.File as BFile
-import io.appthreat.ruby2atom.parser.RubyAstGenRunner
 import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
-
-import scala.util.Try
 
 /** End-to-end Ruby workflow through atom's own CLI entry point (`Atom.run`): atom generation, usage
   * slicing and data-flow slicing over a small Ruby project.
@@ -29,15 +26,6 @@ import scala.util.Try
   * environment and cannot otherwise be pointed elsewhere.
   */
 class RubyAtomWorkflowTests extends AnyWordSpec with Matchers with BeforeAndAfterAll:
-
-  private val MinimumGeneratorMajor = 2
-
-  private val rbastgen: String = RubyAstGenRunner.resolveProgram()
-
-  private lazy val generatorVersion: Option[String] =
-      Try(
-        scala.sys.process.Process(Seq(rbastgen, "--version")).lazyLines_!.headOption.map(_.trim)
-      ).toOption.flatten
 
   private var workspace: BFile  = scala.compiletime.uninitialized
   private var projectDir: BFile = scala.compiletime.uninitialized
@@ -109,23 +97,13 @@ class RubyAtomWorkflowTests extends AnyWordSpec with Matchers with BeforeAndAfte
   override def afterAll(): Unit =
       if workspace != null then workspace.delete(swallowIOExceptions = true)
 
-  private def majorVersion(version: String): Option[Int] =
-      version.takeWhile(_.isDigit).toIntOption
-
   /** Cancels the enclosing test unless a generator implementing the 2.x JSON contract is reachable.
     * The assertions below describe that contract (syntax facts, `itblock`, pattern nodes), and an
     * older - or, as seen in the wild, a broken - binary silently produces an empty atom rather than
     * a failure, which would show up here as a puzzling assertion error.
     */
   private def requireGenerator(): Unit =
-      generatorVersion.flatMap(majorVersion) match
-        case Some(major) if major >= MinimumGeneratorMajor =>
-        case other =>
-            cancel(
-              s"rbastgen '$rbastgen' reports ${generatorVersion.getOrElse("no version")}; " +
-                  s"these tests need $MinimumGeneratorMajor.x - set ${RubyAstGenRunner.ProgramEnvVar} " +
-                  s"or -D${RubyAstGenRunner.ProgramProperty} to such a build"
-            )
+      ParserTools.rubyUnavailable.foreach(reason => cancel(reason))
 
   private def runAtom(args: String*): Either[String, String] = Atom.run(args.toArray)
 

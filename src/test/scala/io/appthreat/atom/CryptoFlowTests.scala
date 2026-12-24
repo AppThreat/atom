@@ -62,15 +62,17 @@ class CryptoFlowTests extends AnyWordSpec with Matchers:
 
   "atom reachables --include-crypto" should {
       "keep the JavaScript crypto flows that no sink follows" in {
+          ParserTools.astgenUnavailable.foreach(reason => cancel(reason))
           ends("js", "index.js", javascript).map(_._1).distinct shouldBe List(3, 7, 10)
       }
 
       "write a PHP call that names its own algorithm, once" in {
+          ParserTools.phpUnavailable.foreach(reason => cancel(reason))
           ends("php", "a.php", php) shouldBe List(3 -> "md5($data)")
       }
 
       "write a Ruby digest call that names its own algorithm" in {
-          RubyGenerator.assumeAvailable()
+          ParserTools.rubyUnavailable.foreach(reason => cancel(reason))
           ends(
             "ruby",
             "app.rb",
@@ -96,8 +98,10 @@ class CryptoFlowTests extends AnyWordSpec with Matchers:
       }
 
       "write none of these without --include-crypto" in {
-          ends("php", "a.php", php, crypto = false) shouldBe Nil
+          ParserTools.astgenUnavailable.foreach(reason => cancel(reason))
           ends("js", "index.js", javascript, crypto = false) shouldBe Nil
+          ParserTools.phpUnavailable.foreach(reason => cancel(reason))
+          ends("php", "a.php", php, crypto = false) shouldBe Nil
       }
   }
 end CryptoFlowTests

@@ -57,7 +57,7 @@ class JsCallSitesTests extends AnyWordSpec with Matchers with BeforeAndAfterAll:
             caseName match
               case "sfc-positions" => sfcPositionAstgenUsable
               case "accessors"     => autoAccessorAstgenUsable
-              case _               => astgenUsable
+              case _               => ParserTools.astgenUnavailable.isEmpty
         )
         .map(caseName => caseName -> runCallsites(caseName)).toMap
 
@@ -113,29 +113,6 @@ class JsCallSitesTests extends AnyWordSpec with Matchers with BeforeAndAfterAll:
         target.parent.createDirectories()
         source.copyTo(target, overwrite = true)
 
-  // the astgen the frontend will run (see astgenCommand): a bare `astgen` on Windows is the npm
-  // shim `astgen.cmd`, which a process builder does not find
-  private lazy val astgenUsable: Boolean =
-      Try(
-        scala.sys.process.Process(astgenCommand :+ "--version").lazyLines_!.headOption.map(_.trim)
-      )
-          .toOption
-          .flatten
-          .exists(v => v.takeWhile(_.isDigit).toIntOption.exists(_ >= 2))
-
-  /** The astgen command the JavaScript frontend runs, resolved the way chen's AstGenRunner resolves
-    * it, so a probe sees the astgen the fixture will actually use.
-    */
-  private lazy val astgenCommand: Seq[String] =
-      sys.props
-          .get("jssrc2cpg.test.astgenCmd")
-          .map(_.trim)
-          .filter(_.nonEmpty)
-          .orElse(sys.env.get("JSSRC2CPG_TEST_ASTGEN_CMD").map(_.trim).filter(_.nonEmpty))
-          .getOrElse("astgen")
-          .split("\\s+")
-          .toSeq
-
   /** Runs astgen over one small file and returns its emitted AST, or None when astgen cannot run or
     * the file produced no AST. Used for behaviour probes: `astgen --version` cannot tell the astgen
     * releases apart here, because the version it prints was not bumped between the npm release with
@@ -153,17 +130,15 @@ class JsCallSitesTests extends AnyWordSpec with Matchers with BeforeAndAfterAll:
             val source = dir / "src" / fileName
             source.parent.createDirectories()
             source.write(content)
-            val exit = scala.sys.process
-                .Process(astgenCommand ++ Seq(
-                  "-i",
-                  dir.pathAsString,
-                  "-t",
-                  fileType,
-                  "-o",
-                  out.pathAsString
-                ))
-                .!
-            if exit != 0 then None
+            val exit = ParserTools.run(ParserTools.astgenCommand ++ Seq(
+              "-i",
+              dir.pathAsString,
+              "-t",
+              fileType,
+              "-o",
+              out.pathAsString
+            )).map(_._1)
+            if !exit.contains(0) then None
             else
               out.listRecursively()
                   .find(f => f.name == s"$fileName.json")
@@ -218,21 +193,18 @@ class JsCallSitesTests extends AnyWordSpec with Matchers with BeforeAndAfterAll:
       }
 
   private def requireAstgen(): Unit =
-      if !astgenUsable then
-        cancel(
-          "astgen unavailable or too old; JavaScript fixture needs the astgen from @appthreat/atom-parsetools on PATH"
-        )
+      ParserTools.astgenUnavailable.foreach(reason => cancel(reason))
 
   private def requireSfcPositionAstgen(): Unit =
       if !sfcPositionAstgenUsable then
         cancel(
-          s"astgen (${astgenCommand.mkString(" ")}) predates the Vue single-file component position fix (AppThreat/atom-parsetools#83, #84); the sfc-positions fixture needs it"
+          s"astgen (${ParserTools.astgenCommand.mkString(" ")}) predates the Vue single-file component position fix (AppThreat/atom-parsetools#83, #84); the sfc-positions fixture needs it"
         )
 
   private def requireAutoAccessorAstgen(): Unit =
       if !autoAccessorAstgenUsable then
         cancel(
-          s"astgen (${astgenCommand.mkString(" ")}) predates TC39 auto-accessor parsing (AppThreat/atom-parsetools#34); the accessors fixture needs it"
+          s"astgen (${ParserTools.astgenCommand.mkString(" ")}) predates TC39 auto-accessor parsing (AppThreat/atom-parsetools#34); the accessors fixture needs it"
         )
 
   private def records(caseName: String): List[CallSite] =

@@ -7,7 +7,7 @@ import org.scalatest.wordspec.AnyWordSpec
 
 import java.util.jar.{JarEntry, JarOutputStream, Manifest}
 import javax.tools.ToolProvider
-import scala.util.{Try, Using}
+import scala.util.Using
 
 /** The callsites lesson (`docs/docs/lessons/callsites.md`) shows commands and the records they
   * write. This suite runs the commands of the page, as written, on the fixtures under
@@ -39,14 +39,6 @@ class CallSitesLessonTests extends AnyWordSpec with Matchers with BeforeAndAfter
       if workspace != null then workspace.delete(swallowIOExceptions = true)
 
   private def resource(path: String): BFile = BFile(getClass.getResource(s"/$path").toURI)
-
-  private def probe(command: String*): Option[String] =
-      Try(scala.sys.process.Process(command).lazyLines_!.headOption.map(_.trim)).toOption.flatten
-
-  private def needsAstgen(name: String): Option[String] =
-      if probe(name, "--version").exists(v => v.takeWhile(_.isDigit).toIntOption.exists(_ >= 2))
-      then None
-      else Some(s"$name 2.x is not installed")
 
   /** The tool an example needs and the input it prepares; `/tmp/ex-<name>` is its input. */
   private final case class Example(
@@ -80,17 +72,15 @@ class CallSitesLessonTests extends AnyWordSpec with Matchers with BeforeAndAfter
     }
 
   private val examples = List(
-    Example("javascript", () => needsAstgen("astgen"), copyFixture("js-usages/callsites")),
+    Example("javascript", () => ParserTools.astgenUnavailable, copyFixture("js-usages/callsites")),
     Example("python", () => None, copyFixture("py-usages/callsites")),
     Example("java", () => None, copyFixture("java-callsites/src")),
     Example(
       "php",
-      () =>
-          Try(scala.sys.process.Process(Seq("php", "--version")).!!).failed.toOption
-              .map(_ => "php is not installed"),
+      () => ParserTools.phpUnavailable,
       copyFixture("php-callsites")
     ),
-    Example("ruby", () => needsAstgen("rbastgen"), copyFixture("ruby-callsites")),
+    Example("ruby", () => ParserTools.rubyUnavailable, copyFixture("ruby-callsites")),
     Example("c", () => None, copyFixture("c-callsites")),
     Example(
       "jar",
@@ -106,7 +96,11 @@ class CallSitesLessonTests extends AnyWordSpec with Matchers with BeforeAndAfter
       f => resource("jvm-callsites/dex/classes.dex").copyTo(f),
       ".dex"
     ),
-    Example("vendored-javascript", () => needsAstgen("astgen"), copyFixture("vendored/javascript"))
+    Example(
+      "vendored-javascript",
+      () => ParserTools.astgenUnavailable,
+      copyFixture("vendored/javascript")
+    )
   )
 
   /** The lines of the first fenced block after the marker of `name` and `kind` (`command` or

@@ -92,6 +92,12 @@ jobs:
           ruby-version: ${{ runner.os == 'Windows' && '3.4.13' || '4.0.10' }}
           bundler-cache: false
           windows-toolchain: none
+      # phpastgen needs PHP, which the macOS runner does not come with
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a  # 2.41.0
+        if: env.CODE == 'true' && runner.os == 'macOS'
+        with:
+          coverage: none
+          php-version: '8.3'
       # Before `sbt test`: the workflow tests probe for the AST generators and cancel without
       # them, so a post-test install would silently skip the JavaScript (and Ruby) fixtures.
       - run: npm install -g @appthreat/atom-parsetools

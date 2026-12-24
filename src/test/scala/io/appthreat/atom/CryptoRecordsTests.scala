@@ -189,6 +189,7 @@ class CryptoRecordsTests extends AnyWordSpec with Matchers:
       }
 
       "record PHP TLS settings from calls and option arrays" in {
+          ParserTools.phpUnavailable.foreach(reason => cancel(reason))
           val found = records(
             "php",
             "tls.php",
@@ -222,7 +223,7 @@ class CryptoRecordsTests extends AnyWordSpec with Matchers:
       }
 
       "record Ruby TLS settings" in {
-          RubyGenerator.assumeAvailable()
+          ParserTools.rubyUnavailable.foreach(reason => cancel(reason))
           val found = records(
             "ruby",
             "tls.rb",

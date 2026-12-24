@@ -112,26 +112,6 @@ class VendoredCodeTests extends AnyWordSpec with Matchers with BeforeAndAfterAll
           }
       }
 
-  private val noAstgen: Option[String] =
-      Option.unless(
-        Try(
-          scala.sys.process.Process(Seq("astgen", "--version")).lazyLines_!.headOption.map(_.trim)
-        )
-            .toOption.flatten.exists(v => v.takeWhile(_.isDigit).toIntOption.exists(_ >= 2))
-      )(
-        "astgen unavailable or too old; JavaScript needs the astgen from @appthreat/atom-parsetools"
-      )
-
-  private val noPhp: Option[String] =
-      Option.when(Try(scala.sys.process.Process(Seq("php", "--version")).!!).isFailure)(
-        "php is not installed"
-      )
-
-  private val noRuby: Option[String] =
-      Option.when(Try(scala.sys.process.Process(Seq("rbastgen", "--version")).!!).isFailure)(
-        "rbastgen is not installed"
-      )
-
   private val edgaPath: Option[String] =
       sys.env.get("EDGA_PATH").orElse(sys.props.get("edga.path")).filter(p =>
           BFile(p).isRegularFile
@@ -141,9 +121,9 @@ class VendoredCodeTests extends AnyWordSpec with Matchers with BeforeAndAfterAll
 
   /** The tool a language's frontend needs, when the machine lacks it. */
   private def unavailable(fixture: String): Option[String] = fixture match
-    case "javascript" => noAstgen
-    case "php"        => noPhp
-    case "ruby"       => noRuby
+    case "javascript" => ParserTools.astgenUnavailable
+    case "php"        => ParserTools.phpUnavailable
+    case "ruby"       => ParserTools.rubyUnavailable
     case _            => None
 
   "atom callsites with vendored code" should {
