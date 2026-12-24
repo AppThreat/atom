@@ -21,13 +21,18 @@ import scala.util.Try
   * A typed call belongs to the receiver's static type (decision 0001, P2): the module is the
   * receiver's class and the path the member. A class is external when the graph has no project
   * declaration of it, never by a namespace guess; with Composer's metadata in the graph a class
-  * must also map to an installed package, as a class that exists nowhere is nobody's use. PHP's own
+  * must also map to an installed package, as a class that exists nowhere is nobody's use. The one
+  * exception is a graph with an installed package that loads its classes itself (`files` autoload
+  * only): there a class without a namespace that no autoload map names stays a use, with an empty
+  * `purl`, as such a library declares global names ([[PhpComposerMap.mayBeSelfLoaded]]). PHP's own
   * functions and classes are a dependency (`builtin: true`), decided from the committed list
   * generated from a PHP binary (`php-builtins.txt`), never a hand-written one.
   *
   * Each record carries the `purl` of the Composer package that declares the class, from
-  * `vendor/composer/installed.json` and the autoload maps php2atom stores as config files. A
-  * function declared in the global namespace has no namespace to map by and stays without one.
+  * `vendor/composer/installed.json` and the autoload maps php2atom stores as config files. A class
+  * that only a self-loading package could declare has an empty one, as which package declares it is
+  * not known. A function declared in the global namespace has no namespace to map by and stays
+  * without one.
   */
 final class PhpCallSiteSource(atom: Cpg) extends BaseCallSiteSource(atom, "php"):
 
@@ -74,14 +79,17 @@ final class PhpCallSiteSource(atom: Cpg) extends BaseCallSiteSource(atom, "php")
 
   private def isBuiltinClass(cls: String): Boolean = builtinClasses.contains(cls.toLowerCase)
 
-  /** Whether `cls` is a use of something the project does not declare: PHP's own class, or one a
-    * Composer package declares (any class the project does not declare, without Composer metadata).
+  /** Whether `cls` is a use of something the project does not declare: PHP's own class, one a
+    * Composer package declares, a global name a package may load itself, or any such class without
+    * Composer metadata.
     */
   def externalClass(cls: String): Boolean =
       !unusable(cls) && !projectTypes.contains(cls.toLowerCase) &&
-          (isBuiltinClass(cls) || composer.declaredByPackage(cls))
+          (isBuiltinClass(cls) || composer.declaredByPackage(cls) || composer.mayBeSelfLoaded(cls))
 
-  /** The package URL of the Composer package that declares `cls`; a PHP built-in has none. */
+  /** The package URL of the Composer package that declares `cls`; empty for a PHP built-in and for
+    * a class whose package is not known.
+    */
   def purlOf(cls: String): String =
       if isBuiltinClass(cls) then "" else composer.purlOfClass(cls)
 
