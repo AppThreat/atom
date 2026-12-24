@@ -131,7 +131,7 @@ jobs:
           npm install -g @appthreat/atom @appthreat/atom-parsetools
       - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973  # v1.349.0
         with:
-          ruby-version: '4.0.5'
+          ruby-version: '4.0.10'
           bundler-cache: false
       - name: Check rbastgen 4.0.0
         run: |

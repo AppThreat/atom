@@ -9,6 +9,7 @@ import io.appthreat.dataflowengineoss.language.*
 import io.appthreat.dataflowengineoss.queryengine.{EngineConfig, EngineContext}
 import io.appthreat.dataflowengineoss.queryengine.summaries.{FlowSummaryComputer, FlowSummaryTags}
 import io.appthreat.dataflowengineoss.semanticsloader.Semantics
+import io.appthreat.x2cpg.passes.taggers.TlsConfigTags
 import io.shiftleft.codepropertygraph.Cpg
 import io.shiftleft.codepropertygraph.generated.Languages
 import io.shiftleft.codepropertygraph.generated.nodes.*
@@ -193,8 +194,11 @@ object ReachableSlicing:
         .filterNot(passesThroughNeutralizer(_, neutralizerNodeIds))
         .filterNot(isMetaClassAdapterFlow)
         .filterNot(endsAtNonSink)
-        .filterNot(path => JS_LANGUAGES.contains(language) && isUnsunkFlow(path, sinkTagPattern))
-        .filterNot(path => JS_LANGUAGES.contains(language) && isApiChaining(path, sinkTagPattern))
+        // a crypto flow ends at the operation and needs no sink (atom#438)
+        .filterNot(path =>
+            JS_LANGUAGES.contains(language) && !isCryptoFlow(path, config) &&
+                (isUnsunkFlow(path, sinkTagPattern) || isApiChaining(path, sinkTagPattern))
+        )
         .toVector
     // Each path's endpoint key and signature, computed ONCE. Both are O(path length) string
     // builds over every collected path, and the group fold plus the emit filter each need both -
@@ -251,7 +255,8 @@ object ReachableSlicing:
     // Flows that live inside the instances of one template are the same finding
     // seen once per instantiation: one entry, naming every instantiation's
     // arguments.
-    val groupedFlows = groupInstanceFlows(canonicalFlows, instanceMethodsOf(atom))
+    val groupedFlows = groupInstanceFlows(canonicalFlows, instanceMethodsOf(atom)) ++
+        standaloneCryptoFlows(atom, config, canonicalFlows, sourceSinkTagPattern, renderedNodes)
 
     // Chunks of an earlier run into the same path would otherwise survive next to fewer new ones,
     // and consumers that read `<base>_N.json` until the first gap would pick up stale flows.
@@ -270,6 +275,42 @@ object ReachableSlicing:
       handleEmptySlices(atom, config)
       SliceFiles.writeAtomically(File(s"$outputBasePath.json"))(_.writeText("[]"))
   end calculateReachableSliceAndPersist
+
+  /** Whether a path ends at a cryptographic operation that `--include-crypto` asked about. */
+  private def isCryptoFlow(path: Path, config: ReachablesConfig): Boolean =
+      config.includeCryptoFlows && path.elements.lastOption.exists {
+          case call: Call => call.tag.name.l.contains(CRYPTO_GENERATE_TAG)
+          case _          => false
+      }
+
+  /** A call that names its own algorithm, such as `md5($data)`, is a flow of its own: there is no
+    * second node to reach it from. One entry for each such call that no other flow ends at
+    * (atom#438).
+    */
+  private def standaloneCryptoFlows(
+    atom: Cpg,
+    config: ReachablesConfig,
+    flows: Vector[ReachableFlows],
+    tagPattern: Pattern,
+    renderedNodes: scala.collection.mutable.HashMap[Long, RenderedNode]
+  ): Vector[ReachableFlows] =
+      if !config.includeCryptoFlows then Vector.empty
+      else
+        val reached = flows.flatMap(_.flows.lastOption.map(_.id)).toSet
+        atom.tag.nameExact(CRYPTO_GENERATE_TAG).call
+            .filter(_.tag.name.l.contains(CRYPTO_ALGORITHM_TAG))
+            .l.distinctBy(_.id)
+            .sortBy(c =>
+                (
+                  c.method.filename,
+                  c.lineNumber.map(_.intValue).getOrElse(0),
+                  c.columnNumber.map(_.intValue).getOrElse(0),
+                  c.code
+                )
+            )
+            .map(call => toSlice(Path(List(call)), tagPattern, renderedNodes))
+            .filter(entry => entry.flows.nonEmpty && !reached.contains(entry.flows.last.id))
+            .toVector
 
   /** Delete the numbered chunks (`<base>_1.json`, `<base>_2.json`, ...) written for this base path.
     */
@@ -1202,7 +1243,11 @@ object ReachableSlicing:
         if nodeTags.isEmpty && fallback.isDefined then fallback.get.tag.toList else nodeTags
 
     val tagStr = if effectiveTags.nonEmpty then
-      effectiveTags.map(_.name).filterNot(v => v.toUpperCase == v && v.contains("_")).mkString(", ")
+      effectiveTags.map(_.name)
+          // TLS settings are reported as crypto records; a consumer of the flows reads any tag
+          // naming crypto as an algorithm use
+          .filterNot(v => v == TlsConfigTags.TagName || v.toUpperCase == v && v.contains("_"))
+          .mkString(", ")
     else ""
 
     val purls = effectiveTags.map(_.name).filter(_.startsWith("pkg:")).toSet

@@ -84,6 +84,14 @@ jobs:
       # Before `sbt test`: the C frontend workflow tests cancel their EDG cases without edga
       - uses: ./.github/actions/edga
         if: env.CODE == 'true'
+      # rbastgen of atom-parsetools needs Ruby 3.4 or 4.0, which these runners do not come with.
+      # Its Windows compiler toolchain stays out, so the C tests keep the runner's own compiler.
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973  # v1.349.0
+        if: env.CODE == 'true'
+        with:
+          ruby-version: ${{ runner.os == 'Windows' && '3.4.13' || '4.0.10' }}
+          bundler-cache: false
+          windows-toolchain: none
       # Before `sbt test`: the workflow tests probe for the AST generators and cancel without
       # them, so a post-test install would silently skip the JavaScript (and Ruby) fixtures.
       - run: npm install -g @appthreat/atom-parsetools
@@ -149,7 +157,7 @@ jobs:
       - uses: ./.github/actions/maven-central-mirror
       - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973  # v1.349.0
         with:
-          ruby-version: '4.0.5'
+          ruby-version: '4.0.10'
           bundler-cache: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
