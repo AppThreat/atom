@@ -990,23 +990,8 @@ class ReachablesCrossLanguageWorkflowTests extends AnyWordSpec with Matchers wit
     "taggers.MemorySafetyFindingPass"
   )
 
-  /** astgen binary the way jssrc2cpg's `AstGenRunner` resolves it: plain `astgen` from `PATH` (the
-    * frontend honours no environment override). The probe is the frontend's own: it also runs
-    * `astgen --version` and treats an unparseable answer as unusable. Anything from
-    * `@appthreat/atom-parsetools` reports 4.x; only the long-retired standalone `@appthreat/astgen`
-    * 1.x is excluded by the floor.
-    */
-  private lazy val astgenUsable: Boolean =
-      Try(scala.sys.process.Process(Seq("astgen", "--version")).lazyLines_!.headOption.map(_.trim))
-          .toOption
-          .flatten
-          .exists(v => v.takeWhile(_.isDigit).toIntOption.exists(_ >= 2))
-
   private def requireAstgen(): Unit =
-      if !astgenUsable then
-        cancel(
-          s"astgen 'astgen' unavailable or too old; JavaScript reachables fixture needs the astgen from @appthreat/atom-parsetools on PATH"
-        )
+      ParserTools.astgenUnavailable.foreach(reason => cancel(reason))
 
   // ------------------------------------------------------------------ edga gate
 
@@ -1029,50 +1014,10 @@ class ReachablesCrossLanguageWorkflowTests extends AnyWordSpec with Matchers wit
         "edga unavailable; the C reachables fixture needs the edga binary from the AppThreat/edga release on PATH or EDGA_PATH"
       )
 
-  /** phpastgen binary resolved the way php2atom does (env override, then PATH). */
-  private val phpastgen: String =
-      sys.env
-          .get("PHP_PARSER_BIN")
-          .map(_.trim)
-          .filter(_.nonEmpty)
-          .getOrElse("phpastgen")
-
-  private lazy val phpGeneratorUsable: Boolean =
-    val info =
-        Try(scala.sys.process.Process(Seq(phpastgen, "--parser-info")).lazyLines_!.toList)
-            .toOption
-            .getOrElse(Seq.empty)
-    val version = info
-        .find(_.contains("Generator version:"))
-        .map(_.split("Generator version:", 2).last.trim)
-        .filter(_.nonEmpty)
-    !info.mkString("\n").contains("PHP is not installed") &&
-    version.exists(v => v.takeWhile(_.isDigit).toIntOption.exists(_ >= 2))
-
   private def requirePhpGenerator(): Unit =
-      if !phpGeneratorUsable then
-        cancel(
-          s"phpastgen '$phpastgen' unavailable or pre-2.x; PHP reachables fixture needs a 2.x generator"
-        )
-
-  private val rbastgen: String =
-      sys.env
-          .get("RUBY_ASTGEN_BIN")
-          .orElse(sys.env.get("RBASTGEN_PATH"))
-          .map(_.trim)
-          .filter(_.nonEmpty)
-          .getOrElse("rbastgen")
-
-  private lazy val rubyGeneratorUsable: Boolean =
-      Try(scala.sys.process.Process(Seq(rbastgen, "--version")).lazyLines_!.headOption.map(_.trim))
-          .toOption
-          .flatten
-          .exists(v => v.takeWhile(_.isDigit).toDoubleOption.exists(_ >= 2.0))
+      ParserTools.phpUnavailable.foreach(reason => cancel(reason))
 
   private def requireRubyGenerator(): Unit =
-      if !rubyGeneratorUsable then
-        cancel(
-          s"rbastgen '$rbastgen' unavailable or pre-2.x; Ruby reachables fixture needs a 2.x generator"
-        )
+      ParserTools.rubyUnavailable.foreach(reason => cancel(reason))
 
 end ReachablesCrossLanguageWorkflowTests

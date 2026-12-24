@@ -197,6 +197,7 @@ class CryptoAndExpressWorkflowTests extends AnyWordSpec with Matchers:
             |""".stripMargin
 
       "resolve express() to express:default with module express even without node_modules" in {
+          ParserTools.astgenUnavailable.foreach(reason => cancel(reason))
           BFile.usingTemporaryDirectory("atomExpressNoTypes") { dir =>
             val projectDir = (dir / "proj").createDirectories()
             (projectDir / "server.js").write(expressServer)
@@ -226,6 +227,7 @@ class CryptoAndExpressWorkflowTests extends AnyWordSpec with Matchers:
       }
 
       "name app, app.get, app.listen and res.send after express when @types/express is installed" in {
+          ParserTools.astgenUnavailable.foreach(reason => cancel(reason))
           BFile.usingTemporaryDirectory("atomExpressWithTypes") { dir =>
             val projectDir = (dir / "proj").createDirectories()
             (projectDir / "server.js").write(expressServer)

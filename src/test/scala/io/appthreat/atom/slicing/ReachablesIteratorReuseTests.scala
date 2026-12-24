@@ -2,7 +2,7 @@ package io.appthreat.atom.slicing
 
 import better.files.File as BFile
 import io.shiftleft.codepropertygraph.Cpg
-import io.appthreat.atom.Atom
+import io.appthreat.atom.{Atom, ParserTools}
 import io.appthreat.dataflowengineoss.language.Path
 import io.shiftleft.codepropertygraph.cpgloading.{CpgLoader, CpgLoaderConfig}
 import io.shiftleft.codepropertygraph.generated.Languages
@@ -11,8 +11,6 @@ import io.shiftleft.semanticcpg.language.*
 import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
-
-import scala.util.Try
 
 /** `collectDynamicLanguageFlows` shares its source and sink sets between queries. When they were
   * single-use traversals, `flow1` drained them and the f2 fallback's first query (f2q1) ran on
@@ -29,12 +27,6 @@ class ReachablesIteratorReuseTests extends AnyWordSpec with Matchers with Before
 
   override def afterAll(): Unit =
       if workspace != null then workspace.delete(swallowIOExceptions = true)
-
-  private lazy val astgenUsable: Boolean =
-      Try(scala.sys.process.Process(Seq("astgen", "--version")).lazyLines_!.headOption.map(_.trim))
-          .toOption
-          .flatten
-          .exists(v => v.takeWhile(_.isDigit).toIntOption.exists(_ >= 2))
 
   /** Builds the fixture project, runs `reachables` over it (frontend, passes, taggers, engine) and
     * returns the CPG the command wrote, for direct collector queries.
@@ -73,8 +65,7 @@ class ReachablesIteratorReuseTests extends AnyWordSpec with Matchers with Before
 
   "collectDynamicLanguageFlows" should {
       "give the f2 fallback the source and sink sets flow1 also uses" in {
-          if !astgenUsable then
-            cancel("astgen 'astgen' unavailable or too old; the JS fixture needs it on PATH")
+          ParserTools.astgenUnavailable.foreach(reason => cancel(reason))
           val cpg = buildFixtureAtom()
           try
             val config = ReachablesConfig(

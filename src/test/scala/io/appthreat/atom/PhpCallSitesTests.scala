@@ -38,6 +38,7 @@ class PhpCallSitesTests extends AnyWordSpec with Matchers with BeforeAndAfterAll
     result.left.map(_.toString).map(_ => read(sliceFile))
 
   override protected def beforeAll(): Unit =
+    if ParserTools.phpUnavailable.isDefined then return
     workspace = BFile.newTemporaryDirectory("atomPhpCallsites")
     val fixture = BFile(getClass.getResource("/php-callsites").toURI)
     val project = workspace / "proj"
@@ -75,7 +76,8 @@ class PhpCallSitesTests extends AnyWordSpec with Matchers with BeforeAndAfterAll
           .toList
 
   private def in(file: String, from: List[Rec] = records): List[Rec] =
-    if !atomRan then cancel("the PHP fixture run failed")
+    if !atomRan then
+      cancel(ParserTools.phpUnavailable.getOrElse("the PHP fixture run failed"))
     from.filter(_.file == file)
 
   private def shape(rs: List[Rec]): List[Rec] = rs.sortBy(r => (r.line, r.col, r.module, r.path))
