@@ -18,7 +18,9 @@ import io.shiftleft.semanticcpg.language.*
   * name names, and tags the calls whose class the project does not declare as `library-call` sinks,
   * the vocabulary CdxPass uses for JVM calls into a `pkg:maven` component. The package URL goes on
   * the call node as a `pkg:composer/...` tag: it joins the slice's purls and matches the `pkg.*`
-  * sink pattern, so a flow can be tied back to a dependency CVE.
+  * sink pattern, so a flow can be tied back to a dependency CVE. A class whose package is not known
+  * (no Composer metadata, or a package that loads its classes itself) keeps the `library-call` tag
+  * alone.
   *
   * A call the project can answer itself stays unsunk, and a receiver whose class happens to look
   * like a vendor one in another namespace (`App\Request`, `Local\Monolog\Logger`) is the project's
