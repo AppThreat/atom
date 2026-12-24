@@ -36,7 +36,7 @@ class JsUsagesExternalCallSiteTests extends AnyWordSpec with Matchers with Befor
 
   override def beforeAll(): Unit =
     workspace = BFile.newTemporaryDirectory("atomJsUsages240")
-    if astgenUsable then
+    if ParserTools.astgenUnavailable.isEmpty then
       sliceJson = fixtureCases.map(caseName => caseName -> runUsages(caseName)).toMap
 
   override def afterAll(): Unit =
@@ -335,17 +335,6 @@ class JsUsagesExternalCallSiteTests extends AnyWordSpec with Matchers with Befor
 
   // ------------------------------------------------------------------ generator gate
 
-  /** astgen binary the way jssrc2cpg's `AstGenRunner` resolves it: plain `astgen` from `PATH`. */
-  private lazy val astgenUsable: Boolean =
-      Try(scala.sys.process.Process(Seq("astgen", "--version")).lazyLines_!.headOption.map(_.trim))
-          .toOption
-          .flatten
-          .exists(v => v.takeWhile(_.isDigit).toIntOption.exists(_ >= 2))
-
   private def requireAstgen(): Unit =
-      if !astgenUsable then
-        cancel(
-          "astgen unavailable or too old; the JavaScript usages fixtures need the astgen from " +
-              "@appthreat/atom-parsetools on PATH"
-        )
+      ParserTools.astgenUnavailable.foreach(reason => cancel(reason))
 end JsUsagesExternalCallSiteTests

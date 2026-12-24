@@ -70,7 +70,7 @@ class PhpAtomWorkflowTests extends AnyWordSpec with Matchers with BeforeAndAfter
 
   /** Raw `--parser-info` output lines, or `None` when the probe cannot even be launched. */
   private lazy val parserInfo: Option[Seq[String]] =
-      Try(scala.sys.process.Process(Seq(phpastgen, "--parser-info")).lazyLines_!.toList).toOption
+      ParserTools.output(Seq(phpastgen, "--parser-info"))
 
   /** The version reported on the generator's `Generator version:` line, when present. */
   private lazy val generatorVersion: Option[String] =

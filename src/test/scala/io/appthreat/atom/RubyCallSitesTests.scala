@@ -2,7 +2,6 @@ package io.appthreat.atom
 
 import better.files.File as BFile
 import io.appthreat.atom.slicing.callsites.RubyGemMap
-import io.appthreat.ruby2atom.parser.RubyAstGenRunner
 import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
@@ -41,22 +40,10 @@ class RubyCallSitesTests extends AnyWordSpec with Matchers with BeforeAndAfterAl
     )
     result.left.map(_.toString).map(_ => read(sliceFile))
 
-  /** Why the fixture cannot run here: the slice needs a generator with the 2.x JSON contract, and
-    * an older or missing one gives an empty atom rather than an error.
-    */
-  private var unavailable: Option[String] = None
-
-  private def generatorUnavailable(): Option[String] =
-    val rbastgen = RubyAstGenRunner.resolveProgram()
-    val version = scala.util.Try(
-      scala.sys.process.Process(Seq(rbastgen, "--version")).lazyLines_!.headOption.map(_.trim)
-    ).toOption.flatten
-    Option.when(!version.flatMap(_.takeWhile(_.isDigit).toIntOption).exists(_ >= 2))(
-      s"rbastgen '$rbastgen' reports ${version.getOrElse("no version")}; the Ruby fixture needs 2.x"
-    )
+  /** Why the fixture cannot run here, if it cannot. */
+  private def unavailable: Option[String] = ParserTools.rubyUnavailable
 
   override protected def beforeAll(): Unit =
-    unavailable = generatorUnavailable()
     if unavailable.isDefined then return
     workspace = BFile.newTemporaryDirectory("atomRubyCallsites")
     val fixture = BFile(getClass.getResource("/ruby-callsites").toURI)

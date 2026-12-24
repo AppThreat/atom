@@ -5,8 +5,6 @@ import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 
-import scala.util.Try
-
 /** `--bom-file` and `--bom-dir`: the BOM a reachables run takes purls from, given from outside the
   * project. A given BOM replaces any the project directory holds, so a stale `bom.json` there
   * contributes nothing. The JavaScript frontend needs the external `astgen` generator, so the suite
@@ -21,17 +19,8 @@ class BomOptionsTests extends AnyWordSpec with Matchers with BeforeAndAfterAll:
   override def afterAll(): Unit =
       if workspace != null then workspace.delete(swallowIOExceptions = true)
 
-  private lazy val astgenUsable: Boolean =
-      Try(scala.sys.process.Process(Seq("astgen", "--version")).lazyLines_!.headOption.map(_.trim))
-          .toOption
-          .flatten
-          .exists(v => v.takeWhile(_.isDigit).toIntOption.exists(_ >= 2))
-
   private def requireAstgen(): Unit =
-      if !astgenUsable then
-        cancel(
-          "astgen unavailable or too old; JavaScript fixture needs the astgen from @appthreat/atom-parsetools on PATH"
-        )
+      ParserTools.astgenUnavailable.foreach(reason => cancel(reason))
 
   private def bom(purls: String*): String =
       purls.map(p => s"""{ "type": "library", "purl": "$p" }""")

@@ -5,8 +5,6 @@ import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 
-import scala.util.Try
-
 /** The reachability lesson (`docs/docs/lessons/reachability.md`) shows commands and the records
   * they write. This suite runs the commands of the page, as written, on the fixtures under
   * `src/test/resources`, and checks that every record the page shows is a record of the real
@@ -28,17 +26,9 @@ class ReachabilityLessonTests extends AnyWordSpec with Matchers with BeforeAndAf
 
   private def resource(path: String): BFile = BFile(getClass.getResource(s"/$path").toURI)
 
-  private def probe(command: String*): Option[String] =
-      Try(scala.sys.process.Process(command).lazyLines_!.headOption.map(_.trim)).toOption.flatten
-
-  private def needsAstgen(name: String): Option[String] =
-      if probe(name, "--version").exists(v => v.takeWhile(_.isDigit).toIntOption.exists(_ >= 2))
-      then None
-      else Some(s"$name 2.x is not installed")
-
   /** The examples of the page: the input they prepare, keyed by name. */
   private val examples = List(
-    ("forwarded-headers", () => needsAstgen("astgen"), "forwarded-headers")
+    ("forwarded-headers", () => ParserTools.astgenUnavailable, "forwarded-headers")
   )
 
   /** The lines of the first fenced block after the `<!-- kind: name -->` marker. */
