@@ -9,7 +9,10 @@
 # frontends keep files whose AST classes they look up by name, and that every graph export format
 # writes its output.
 #
-# usage: bash ci/native-smoke.sh <atom binary>
+# With the JVM build of the same commit as second argument, the usages slice of the native program has
+# to be the same as that of the JVM, for a small project in each language.
+#
+# usage: bash ci/native-smoke.sh <atom binary> [target/universal/stage/bin/atom]
 #   JAVA_HOME  the JDK for javac and for atom to read (required)
 #   astgen     on PATH for the TypeScript and reachables checks; without it the checks fail under
 #              CI and are skipped elsewhere
@@ -21,6 +24,10 @@ set -euo pipefail
 
 ATOM_BIN="${1:?usage: bash ci/native-smoke.sh <atom binary>}"
 ATOM_BIN="$(cd "$(dirname "$ATOM_BIN")" && pwd)/$(basename "$ATOM_BIN")"
+ATOM_JVM="${2:-}"
+if [ -n "$ATOM_JVM" ]; then
+  ATOM_JVM="$(cd "$(dirname "$ATOM_JVM")" && pwd)/$(basename "$ATOM_JVM")"
+fi
 : "${JAVA_HOME:?JAVA_HOME must point at a JDK}"
 JAVAC="$JAVA_HOME/bin/javac"
 JAR="$JAVA_HOME/bin/jar"
@@ -447,6 +454,126 @@ elif [ -n "${CI:-}" ]; then
   failures=$((failures + 1))
 else
   echo "skip php-reachables: a 2.x phpastgen is not on PATH"
+fi
+
+# JDK types of Java source without a usable JAVA_HOME: 4.0.12 left out every file with a text literal,
+# because it could not resolve java.lang.String, and ended with 0. The parse report has to be empty,
+# whether JAVA_HOME is missing or names a JDK that is gone.
+mkdir -p "$WORK/owners/src/demo"
+cat > "$WORK/owners/src/demo/Owner.java" <<'EOF'
+package demo;
+
+import java.util.List;
+
+public class Owner extends Person {
+    private String city = "none";
+
+    public Owner(String city) {
+        this.city = city;
+    }
+
+    public String show(List<String> names) {
+        String first = "a" + names.get(0);
+        log("found {}", first);
+        return "owner " + first.trim() + city;
+    }
+}
+EOF
+# files <name> [env words...]: every Java file of the project stays in the graph, and a call of the
+# JDK has the signature that only the classes of a JDK give it
+files() {
+  local name="$1" out="$WORK/out/$1" rc=0
+  shift
+  mkdir -p "$out"
+  "$@" "$ATOM_BIN" usages -l java --parse-report "$out/parse.json" -o "$out/app.atom" \
+    -s "$out/usages.json" "$WORK/owners" > "$out/log.txt" 2>&1 || rc=$?
+  if [ "$rc" -eq 0 ] && grep -q '"total":0' "$out/parse.json" &&
+    grep -q 'demo.Owner.show' "$out/usages.json" &&
+    grep -qF 'java.util.List.get:java.lang.Object(int)' "$out/usages.json"; then
+    echo "ok   $name"
+  else
+    echo "FAIL $name: exit $rc"
+    head -c 600 "$out/parse.json" 2> /dev/null || true
+    failures=$((failures + 1))
+  fi
+}
+NO_HOME="env -u JAVA_HOME -u ATOM_JAVA_HOME -u JDK_HOME"
+files java-jdk-on-path $NO_HOME PATH="$JAVA_HOME/bin:/usr/bin:/bin"
+files java-stale-home $NO_HOME JAVA_HOME="$WORK/no-such-jdk"
+
+# The PHP frontend went one call deeper for each element of a list, so that a file with 1,500
+# translations in one array ended the run of the native program (Kanboard).
+mkdir -p "$WORK/phplong"
+awk 'BEGIN { print "<?php\n$words = ["; for (i = 0; i < 5000; i++) print "  \"k" i "\" => \"v" i "\","
+  print "];\nsystem($_GET[\"run\"]);" }' > "$WORK/phplong/words.php"
+
+mkdir -p "$WORK/c"
+cat > "$WORK/c/copy.c" <<'EOF'
+#include <string.h>
+
+struct line { char text[16]; };
+
+int copy(struct line *to, const char *from) {
+    if (from == NULL) return -1;
+    strcpy(to->text, from);
+    return (int) strlen(to->text);
+}
+EOF
+
+# same <name> <language> <input> [tool]: the native program and the JVM write the same slice
+same() {
+  local name="same-$1" lang="$2" input="$3" tool="${4:-}" out="$WORK/out/same-$1" kind rc=0
+  if [ -n "$tool" ] && ! command -v "$tool" > /dev/null 2>&1; then
+    if [ -n "${CI:-}" ]; then
+      echo "FAIL $name: $tool is not on PATH"
+      failures=$((failures + 1))
+    else
+      echo "skip $name: $tool is not on PATH"
+    fi
+    return
+  fi
+  mkdir -p "$out"
+  for kind in native jvm; do
+    local bin="$ATOM_BIN"
+    [ "$kind" = jvm ] && bin="$ATOM_JVM"
+    # Each run has a copy of its own, because the frontends keep caches beside the code
+    rm -rf "$out/src" && cp -R "$input" "$out/src" && rm -rf "$out/src/.chen"
+    (cd "$out/src" && "$bin" usages -l "$lang" -o "$out/$kind.atom" -s "$out/$kind.json" .) \
+      > "$out/$kind.log" 2>&1 || rc=$?
+  done
+  if [ "$rc" -eq 0 ] && node -e '
+    const read = (f) => JSON.parse(require("fs").readFileSync(f, "utf8"));
+    const lines = (v, at = "") => v !== null && typeof v === "object"
+      ? Object.entries(v).flatMap(([k, x]) => lines(x, at + "/" + (Array.isArray(v) ? "" : k)))
+      : [at + "=" + String(v).replace(/^.*\/jimple2cpg-\d+\//, "")]; // unpacked in a folder of its own
+    const [a, b] = process.argv.slice(1).map((f) => lines(read(f)).sort());
+    const only = (x, y) => { const s = new Set(y); return x.filter((l) => !s.has(l)); };
+    const [native, jvm] = [only(a, b), only(b, a)];
+    if (b.length < 5) { console.log("the slice of the JVM is empty"); process.exit(1); }
+    if (a.length !== b.length || native.length || jvm.length) {
+      console.log(`native ${a.length} values, JVM ${b.length}`);
+      native.slice(0, 5).forEach((l) => console.log("only native: " + l));
+      jvm.slice(0, 5).forEach((l) => console.log("only JVM:    " + l));
+      process.exit(1);
+    }' "$out/native.json" "$out/jvm.json"; then
+    echo "ok   $name"
+  else
+    echo "FAIL $name: exit $rc"
+    grep -v '^WARNING' "$out/native.log" | head -10
+    failures=$((failures + 1))
+  fi
+}
+if [ -n "$ATOM_JVM" ]; then
+  same java java "$WORK/owners"
+  same java-records java "$WORK/pr"
+  same lombok java "$WORK/lombok"
+  same jar jar "$WORK/jarin"
+  same python python "$WORK/py"
+  same c c "$WORK/c"
+  same javascript js "$WORK/js" astgen
+  same typescript ts "$WORK/ts" astgen
+  same php php "$WORK/php" phpastgen
+  same php-long php "$WORK/phplong" phpastgen
 fi
 
 # Without any JDK, atom still builds the atom, with phantom JDK types, and says so.
