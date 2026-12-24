@@ -146,6 +146,16 @@ The point releases after 4.0.0 changed behavior tools that drive atom should kno
 - With `--include-crypto`, atom 4.0.12 keeps the JavaScript crypto flows that no sink follows, and
   writes a call that names its own algorithm, such as PHP `md5($data)`, as a flow of its own
   ([issue 438](https://github.com/AppThreat/atom/issues/438)).
+- atom 4.0.13, built on chen 4.0.16, no longer leaves out Java files in the native binary when
+  `JAVA_HOME` is missing, names a JDK that was removed, or names JDK 27. It then uses the classes of
+  an installed JDK outside the analysed project.
+- atom 4.0.13 keeps the uses of PHP libraries that load their own classes, such as Swift Mailer 5,
+  when `vendor/` is installed. Such a record has an empty `purl`, because Composer's metadata does
+  not name the package that declares the class. Packages installed by Composer 1 are read too.
+- A PHP file with an array of a thousand entries or more no longer ends the run of the native
+  binary with a stack overflow.
+- The memory-safety command no longer reports the pointer in `p = next(p); if (p == NULL)` as
+  checked after its use.
 
 ## Requirements
 

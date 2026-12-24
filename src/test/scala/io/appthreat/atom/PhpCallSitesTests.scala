@@ -75,6 +75,19 @@ class PhpCallSitesTests extends AnyWordSpec with Matchers with BeforeAndAfterAll
           )
           .toList
 
+  /** The records of `src/Job.php` in a project made of `files` and that source. */
+  private def jobRecords(name: String, files: Map[String, String]): List[Rec] =
+    if ParserTools.phpUnavailable.isDefined then cancel(ParserTools.phpUnavailable.get)
+    val project = workspace / name
+    (files + ("src/Job.php" -> PhpCallSitesTests.jobSource)).foreach { (path, content) =>
+      val file = project / path
+      file.parent.createDirectories()
+      file.write(content)
+    }
+    runAtom(project, name) match
+      case Right(recs) => shape(recs.filter(_.file == "Job.php"))
+      case Left(error) => fail(error)
+
   private def in(file: String, from: List[Rec] = records): List[Rec] =
     if !atomRan then
       cancel(ParserTools.phpUnavailable.getOrElse("the PHP fixture run failed"))
@@ -153,6 +166,51 @@ class PhpCallSitesTests extends AnyWordSpec with Matchers with BeforeAndAfterAll
               )
           bare.foreach(_.purl shouldBe "")
       }
+
+      "keep the classes of a package that loads them itself, without a purl" in {
+          import PhpCallSitesTests.*
+          val records = jobRecords("selfloading", composer2(swift("""{"files":["a.php"]}""")))
+          records.map(_.copy(file = "")) shouldBe allJobRecords
+      }
+
+      "read the Composer 1 layout, which lists packages without install paths" in {
+          import PhpCallSitesTests.*
+          val records = jobRecords("composer1", composer1(swift("""{"files":["a.php"]}""")))
+          records.map(_.copy(file = "")) shouldBe allJobRecords
+          val without = jobRecords("composer1-psr", composer1(Nil))
+          without.map(_.copy(file = "")) shouldBe psrRecords
+      }
+
+      "give an undeclared class no record unless some package loads its classes itself" in {
+          import PhpCallSitesTests.*
+          val autoloads = List(
+            """{"files":["a.php"],"classmap":["lib/"]}""",
+            """{"files":["a.php"],"psr-4":{"Swift\\":"lib/"}}""",
+            """{"files":["a.php"],"psr-0":{"Swift_":"lib/"}}""",
+            """{"files":[],"classmap":[]}""",
+            """{"files":{},"psr-4":[]}""",
+            """{"files":null}""",
+            """{"files":false}""",
+            """[]""",
+            """null""",
+            """"files""""
+          )
+          val packages = autoloads.zipWithIndex.map((a, i) => (s"acme/odd$i", a))
+          val records  = jobRecords("noselfloading", composer2(packages))
+          records.map(_.copy(file = "")) shouldBe psrRecords
+      }
+
+      "find a self-loading package in another vendor tree, past empty autoload sections" in {
+          import PhpCallSitesTests.*
+          val tool =
+              """{"packages":[{"name":"acme/tool","version":"1.0","install-path":"../acme/tool",
+              |"autoload":{"files":"a.php","classmap":[],"psr-4":{},"psr-0":null}}]}""".stripMargin
+          val records = jobRecords(
+            "twotrees",
+            composer2(Nil) + ("tools/vendor/composer/installed.json" -> tool)
+          )
+          records.map(_.copy(file = "")) shouldBe allJobRecords
+      }
   }
 end PhpCallSitesTests
 
@@ -182,7 +240,81 @@ object PhpCallSitesTests:
       purl: String
     ): Rec = Rec("", line, col, module, path, kind, via, builtin, purl)
 
+  /** Uses of swiftmailer-like classes that no autoload map names, of a PSR-4 package class
+    * (`Acme\\Mail\\Sender`), and of two namespaced classes that nothing declares, one under the
+    * project's own prefix and one under no prefix.
+    */
+  val jobSource: String =
+      """<?php
+        |namespace Lab;
+        |class Job extends \Swift_Transport {
+        |    public function run(\Swift_Message $m) {
+        |        \Swift_Message::newInstance();
+        |        $t = new \Swift_Mailer(); $t->send($m);
+        |        try {
+        |            $s = new \Acme\Mail\Sender();
+        |        } catch (\Swift_TransportException $e) {
+        |        }
+        |        \Lab\Missing::make(); new \Optional\Missing();
+        |        new \Swift_Message();
+        |    }
+        |}
+        |""".stripMargin
+
+  private val psr4Map =
+      """<?php
+        |$vendorDir = dirname(__DIR__);
+        |$baseDir = dirname($vendorDir);
+        |return array(
+        |    'Lab\\' => array($baseDir . '/src'),
+        |    'Acme\\Mail\\' => array($vendorDir . '/acme/mail/src'),
+        |);
+        |""".stripMargin
+
+  def swift(autoload: String): List[(String, String)] =
+      List("swiftmailer/swiftmailer" -> autoload)
+
+  private val psrPackage = "acme/mail" -> """{"psr-4":{"Acme\\Mail\\":"src/"}}"""
+
+  private def packageJson(name: String, autoload: String, extra: String): String =
+      s"""{"name":"$name","version":"1.0",$extra"autoload":$autoload}"""
+
+  def composer2(packages: List[(String, String)]): Map[String, String] =
+    val entries = (psrPackage :: packages).map((name, autoload) =>
+        packageJson(name, autoload, s""""install-path":"../$name",""")
+    )
+    Map(
+      "vendor/composer/installed.json"    -> s"""{"packages":[${entries.mkString(",")}]}""",
+      "vendor/composer/autoload_psr4.php" -> psr4Map
+    )
+
+  def composer1(packages: List[(String, String)]): Map[String, String] =
+    val entries = (psrPackage :: packages).map(packageJson(_, _, ""))
+    Map(
+      "vendor/composer/installed.json"    -> entries.mkString("[", ",", "]"),
+      "vendor/composer/autoload_psr4.php" -> psr4Map
+    )
+
+  private def unknown(line: Int, col: Int, module: String, path: String, kind: String): Rec =
+      Rec(line, col, module, path, kind, "binding", false, "")
+
   // format: off
+  val selfLoadedRecords: List[Rec] = List(
+    unknown(3, 18, "Swift_Transport", "", "extends"),
+    unknown(4, 24, "Swift_Message", "", "decltype"),
+    unknown(5, 8, "Swift_Message", "newInstance", "call"),
+    unknown(6, 17, "Swift_Mailer", "", "new"),
+    Rec(6, 38, "Swift_Mailer", "send", "call", "type", false, ""),
+    unknown(9, 17, "Swift_TransportException", "", "ref"),
+    unknown(12, 12, "Swift_Message", "", "new")
+  )
+
+  val psrRecords: List[Rec] = List(
+    Rec(8, 21, "Acme\\Mail\\Sender", "", "new", "binding", false, "pkg:composer/acme/mail@1.0")
+  )
+
+  val allJobRecords: List[Rec] = (selfLoadedRecords ++ psrRecords).sortBy(r => (r.line, r.col))
+
   val expectedShapes: List[Rec] = List(
     Rec(14, 2, "Acme\\Widgets\\Mark", "", "attribute", "binding", false, "pkg:composer/acme/widgets@1.2.0"),
     Rec(15, 21, "Acme\\Widgets\\Widget", "", "extends", "binding", false, "pkg:composer/acme/widgets@1.2.0"),

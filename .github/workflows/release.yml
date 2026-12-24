@@ -137,7 +137,7 @@ jobs:
           /usr/local/bin/upx -9 --lzma target/graalvm-native-image/atom-amd64
           target/graalvm-native-image/atom-amd64 --help
           npm install -g @appthreat/atom-parsetools
-          bash ci/native-smoke.sh target/graalvm-native-image/atom-amd64
+          bash ci/native-smoke.sh target/graalvm-native-image/atom-amd64 target/universal/stage/bin/atom
           sha512sum target/graalvm-native-image/atom-amd64 > target/graalvm-native-image/atom-amd64.sha512
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -241,7 +241,7 @@ jobs:
           /usr/local/bin/upx -9 --lzma target/graalvm-native-image/atom-arm64
           target/graalvm-native-image/atom-arm64 --help
           npm install -g @appthreat/atom-parsetools
-          bash ci/native-smoke.sh target/graalvm-native-image/atom-arm64
+          bash ci/native-smoke.sh target/graalvm-native-image/atom-arm64 target/universal/stage/bin/atom
           sha512sum target/graalvm-native-image/atom-arm64 > target/graalvm-native-image/atom-arm64.sha512
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -330,7 +330,7 @@ jobs:
           bash ci/native-image.sh
           cp target/graalvm-native-image/atom target/graalvm-native-image/atom-darwin-arm64
           npm install -g @appthreat/atom-parsetools
-          bash ci/native-smoke.sh target/graalvm-native-image/atom-darwin-arm64
+          bash ci/native-smoke.sh target/graalvm-native-image/atom-darwin-arm64 target/universal/stage/bin/atom
           sha512sum target/graalvm-native-image/atom-darwin-arm64 > target/graalvm-native-image/atom-darwin-arm64.sha512
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
