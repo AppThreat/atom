@@ -1,0 +1,25 @@
+src/main/scala/io/appthreat/atom/passes/PhpDependencySinkTagger.scala
+  s_3e1709ebd3e8c3::t_b6e042857a0954 21-23
+src/main/scala/io/appthreat/atom/slicing/callsites/PhpCallSiteSource.scala
+  s_3e1709ebd3e8c3::t_3e1e50502e9414 24-27,32-35,82-84,88,90-92
+src/main/scala/io/appthreat/atom/slicing/callsites/PhpComposerMap.scala
+  s_3e1709ebd3e8c3::t_1995d28f89e661 3,18-23,26,35-37,68-72,76-77,80,82-89,92-105,147-163
+src/test/scala/io/appthreat/atom/PhpCallSitesTests.scala
+  s_3e1709ebd3e8c3::t_844f2e1fb408bc 78-90,169-213,243-300,302-317
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bce48c6b53cfeb219b3cd64a5e79f667fd5a1042",
+  "prompts": {},
+  "sessions": {
+    "s_3e1709ebd3e8c3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cadd2321-f22e-4a81-9937-549bc027ffca",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
