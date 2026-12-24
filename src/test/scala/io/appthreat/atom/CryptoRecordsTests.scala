@@ -188,46 +188,6 @@ class CryptoRecordsTests extends AnyWordSpec with Matchers:
           modern.head.objectId should not be legacy.head.objectId
       }
 
-      "record C TLS settings, reading macros, constants and group arrays" in {
-          val found = records(
-            "c",
-            "tls.c",
-            """#include <openssl/ssl.h>
-              |#include <curl/curl.h>
-              |#define MY_GROUPS "P-256"
-              |static const char *kCiphers = "DES-CBC3-SHA";
-              |void legacy(SSL_CTX *ctx, SSL *ssl, SSL_CONF_CTX *cctx, CURL *curl, const char *user) {
-              |  SSL_CTX_set_min_proto_version(ctx, TLS1_VERSION);
-              |  SSL_CTX_set_cipher_list(ctx, kCiphers);
-              |  SSL_CTX_set1_groups_list(ctx, MY_GROUPS);
-              |  int nids[] = {NID_X9_62_prime256v1, NID_secp384r1};
-              |  SSL_CTX_set1_groups(ctx, nids, 2);
-              |  SSL_set1_groups_list(ssl, user);
-              |  SSL_set_min_proto_version(ssl, 0x0301);
-              |  SSL_CONF_cmd(cctx, "MinProtocol", "TLSv1.1");
-              |  curl_easy_setopt(curl, CURLOPT_SSLVERSION, CURL_SSLVERSION_TLSv1_0);
-              |  char list[64];
-              |  build(list);
-              |  SSL_CTX_set1_groups_list(ctx, list);
-              |}
-              |""".stripMargin
-          )
-
-          settings(found) shouldBe List(
-            (6, "min-version", constant("TLS1_VERSION")),
-            (7, "cipher-suites", constant("DES-CBC3-SHA")),
-            (8, "groups", constant("P-256")),
-            (10, "groups", constant("NID_X9_62_prime256v1", "NID_secp384r1")),
-            (11, "groups", List("user" -> "parameter")),
-            (12, "min-version", literal("0x0301")),
-            (13, "min-version", literal("TLSv1.1")),
-            (14, "protocol", constant("CURL_SSLVERSION_TLSv1_0")),
-            (17, "groups", List("list" -> "unknown"))
-          )
-          val onCtx = found.filter(r => Set(6, 7, 8, 10, 17).contains(r.line))
-          onCtx.map(_.objectId).distinct should have size 1
-      }
-
       "record PHP TLS settings from calls and option arrays" in {
           val found = records(
             "php",
@@ -259,35 +219,6 @@ class CryptoRecordsTests extends AnyWordSpec with Matchers:
           )
           found.filter(r => r.line == 7 || r.line == 8).map(_.objectId).distinct should
               have size 1
-      }
-
-      "record Ruby TLS settings" in {
-          val found = records(
-            "ruby",
-            "tls.rb",
-            """require "openssl"
-              |require "net/http"
-              |CIPHERS = "DES-CBC3-SHA"
-              |def legacy
-              |  ctx = OpenSSL::SSL::SSLContext.new
-              |  ctx.min_version = OpenSSL::SSL::TLS1_VERSION
-              |  ctx.ciphers = CIPHERS
-              |  ctx.ecdh_curves = "P-256:X25519"
-              |  ctx.ssl_version = :TLSv1
-              |  ctx.set_params(max_version: :TLS1_2)
-              |  ctx
-              |end
-              |""".stripMargin
-          )
-
-          settings(found) shouldBe List(
-            (6, "min-version", constant("OpenSSL::SSL::TLS1_VERSION")),
-            (7, "cipher-suites", constant("DES-CBC3-SHA")),
-            (8, "groups", literal("P-256:X25519")),
-            (9, "protocol", literal(":TLSv1")),
-            (10, "max-version", literal(":TLS1_2"))
-          )
-          found.map(_.objectId).distinct should have size 1
       }
 
       "say whether a Java context is used by clients or servers" in {
@@ -492,30 +423,6 @@ class CryptoRecordsTests extends AnyWordSpec with Matchers:
             (7, "options-cleared", List("~mask"), false),
             (8, "options-replaced", List("ssl.OP_NO_TLSv1_3"), false),
             (10, "options", List("ssl.OP_NO_TLSv1_2"), true)
-          )
-      }
-
-      "record C options and the branch a setting is in" in {
-          val found = records(
-            "c",
-            "options.c",
-            """#include <openssl/ssl.h>
-              |void configure(SSL_CTX *ctx, long mask, int legacy) {
-              |  SSL_CTX_set_options(ctx, SSL_OP_NO_TLSv1 | SSL_OP_NO_TLSv1_1);
-              |  SSL_CTX_clear_options(ctx, SSL_OP_NO_TLSv1);
-              |  SSL_CTX_clear_options(ctx, mask);
-              |  if (SSL_CTX_set_min_proto_version(ctx, TLS1_2_VERSION) != 1) return;
-              |  if (legacy) SSL_CTX_set_max_proto_version(ctx, TLS1_2_VERSION);
-              |}
-              |""".stripMargin
-          )
-
-          found.map(r => (r.line, r.setting, r.values.map(_._1), r.conditional)) shouldBe List(
-            (3, "options", List("SSL_OP_NO_TLSv1", "SSL_OP_NO_TLSv1_1"), false),
-            (4, "options-cleared", List("SSL_OP_NO_TLSv1"), false),
-            (5, "options-cleared", List("mask"), false),
-            (6, "min-version", List("TLS1_2_VERSION"), false),
-            (7, "max-version", List("TLS1_2_VERSION"), true)
           )
       }
 

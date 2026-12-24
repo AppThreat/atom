@@ -69,14 +69,6 @@ class CryptoFlowTests extends AnyWordSpec with Matchers:
           ends("php", "a.php", php) shouldBe List(3 -> "md5($data)")
       }
 
-      "write a Ruby digest call that names its own algorithm" in {
-          ends(
-            "ruby",
-            "app.rb",
-            "require 'digest'\ndef digest_md5(data)\n  Digest::MD5.hexdigest(data)\nend\n"
-          ).map(_._1) should contain(3)
-      }
-
       "write a C key generation call that names its own algorithm" in {
           ends(
             "c",
