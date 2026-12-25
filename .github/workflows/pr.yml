@@ -84,12 +84,12 @@ jobs:
       # Before `sbt test`: the C frontend workflow tests cancel their EDG cases without edga
       - uses: ./.github/actions/edga
         if: env.CODE == 'true'
-      # rbastgen of atom-parsetools needs Ruby 3.4 or 4.0, which these runners do not come with.
+      # rbastgen of atom-parsetools needs Ruby 3.4, 4.0 or 4.1, which these runners do not come with.
       # Its Windows compiler toolchain stays out, so the C tests keep the runner's own compiler.
-      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973  # v1.349.0
+      - uses: ruby/setup-ruby@f884dc15baee04711bdc8ba045734660bee089a8  # v1.350.0
         if: env.CODE == 'true'
         with:
-          ruby-version: ${{ runner.os == 'Windows' && '3.4.13' || '4.0.10' }}
+          ruby-version: ${{ runner.os == 'Windows' && '3.4.13' || '4.1.0' }}
           bundler-cache: false
           windows-toolchain: none
       # phpastgen needs PHP, which the macOS runner does not come with

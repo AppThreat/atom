@@ -156,7 +156,7 @@ The point releases after 4.0.0 changed behavior tools that drive atom should kno
   binary with a stack overflow.
 - The memory-safety command no longer reports the pointer in `p = next(p); if (p == NULL)` as
   checked after its use.
-- atom 4.0.14, built on chen 4.0.17, names the npm package of a call on a typed value by the type's
+- atom 4.0.14, built on chen 4.0.18, names the npm package of a call on a typed value by the type's
   declaration. In a project that imports Angular anywhere, a call such as `this.cache.set(...)` on
   a class of another package had lost its package URL, and with it the reachable flow. The type is
   followed through project factories, re-exports and type aliases, also in React, Vue, Svelte,
@@ -166,9 +166,17 @@ The point releases after 4.0.0 changed behavior tools that drive atom should kno
   `next()` are gone.
 - A JavaScript variable that is assigned from itself in a guard, or barrels that export each other,
   no longer end the run with a stack overflow.
+- atom 4.0.14 analyses Ruby 4.1 code, with atom-parsetools 2.0.11 and Ruby 4.1. A method declared as
+  `def foo(&nil)` has no block parameter, and a `yield` in it is a throw. `autoload` and the new
+  `autoload_relative` are imports of the path, in projects of any Ruby version. The constants Ruby
+  4.0 and 4.1 added, such as `OpenSSL::HPKE`, are `builtin` in the callsites slice.
+- After an upgrade of Ruby, atom parses the files of a Ruby project again when it builds an atom.
+  Files with syntax that the older Ruby could not parse stayed out before, because the cache did not
+  notice. The `usages` and `callsites` commands read the atom that `-o` names when it exists, so
+  build that one again first.
 
 ## Requirements
 
 atom 4.0 needs Java 23 or later (the native images need none), and atom-parsetools 2.x for
-JavaScript, TypeScript, PHP and Ruby. The container images include atom-parsetools 2.0.6 and, in
+JavaScript, TypeScript, PHP and Ruby. The container images include atom-parsetools 2.0.11 and, in
 `atom` and `atom-sle`, edga 0.4.0.

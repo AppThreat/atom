@@ -68,7 +68,7 @@ object ParserTools:
             s"PHP needs $MinimumMajor.x or later from @appthreat/atom-parsetools on PATH"
       )
 
-  /** Why the Ruby frontend cannot parse here, if it cannot: rbastgen needs Ruby 3.4 or 4.0. An
+  /** Why the Ruby frontend cannot parse here, if it cannot: rbastgen needs Ruby 3.4, 4.0 or 4.1. An
     * older or missing parser gives an empty atom rather than an error.
     */
   lazy val rubyUnavailable: Option[String] =
@@ -76,8 +76,20 @@ object ParserTools:
     val found    = version(Seq(rbastgen))
     Option.unless(isCurrent(found))(
       s"rbastgen '$rbastgen' reports ${found.getOrElse("no version")}; Ruby needs " +
-          s"$MinimumMajor.x or later from @appthreat/atom-parsetools, and Ruby 3.4 or 4.0"
+          s"$MinimumMajor.x or later from @appthreat/atom-parsetools, and Ruby 3.4, 4.0 or 4.1"
     )
+
+  /** Why the Ruby 4.1 grammar's additions cannot be parsed here, if they cannot: they need the
+    * prism that Ruby 4.1 brings along.
+    */
+  lazy val ruby41Unavailable: Option[String] =
+      rubyUnavailable.orElse {
+          val info  = output(Seq(RubyAstGenRunner.resolveProgram(), "--parser-info")).getOrElse(Nil)
+          val found = info.find(_.startsWith("Ruby version:")).map(_.split(':').last.trim)
+          Option.unless(found.exists(_.startsWith("4.1.")))(
+            s"rbastgen runs on Ruby ${found.getOrElse("(unknown)")}; the test needs Ruby 4.1"
+          )
+      }
 
   /** Why a test of Ruby file names cannot run here, if it cannot. ruby2atom cuts `C:\project` off
     * the `C:/project/main.rb` that rbastgen reports, so on Windows it keeps the absolute path.

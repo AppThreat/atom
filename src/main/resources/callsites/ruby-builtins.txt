@@ -1,9 +1,11 @@
-# The constants Ruby 3.4.8 (arm64-darwin25) core and standard library define: classes (c, with `new`
-# when `new` is the plain Class#new), modules (m) and other constants (k), by qualified name, to a
-# depth of four names. Core is every constant reachable from Object; each standard library feature
-# is required in a subprocess of its own and the constants it adds are included. Generated once with
-# the script next to this file, never edited by hand:
+# The constants the core and standard library of Ruby 3.4.8 and 4.1.0 (arm64-darwin) define: classes
+# (c, with `new` when `new` is the plain Class#new), modules (m) and other constants (k), by qualified
+# name, to a depth of four names. Core is every constant reachable from Object; each standard library
+# feature is required in a subprocess of its own and the constants it adds are included. 3.4.8 comes
+# first and 4.1.0 adds the constants it does not name. Generated with the script next to this file,
+# never edited by hand:
 #   ruby --disable-gems -W0 gen-ruby-builtins.rb | sort -u
+c AbstractMethodError new
 c Addrinfo new
 c ArgumentError new
 c Array
@@ -281,6 +283,9 @@ c IO::Buffer::AllocationError new
 c IO::Buffer::InvalidatedError new
 c IO::Buffer::LockedError new
 c IO::Buffer::MaskError new
+c IO::Buffer::Slice
+c IO::Buffer::Storage
+c IO::Console::Mode new
 c IO::ConsoleMode new
 c IO::EAGAINWaitReadable new
 c IO::EAGAINWaitWritable new
@@ -300,15 +305,20 @@ c IndexError new
 c Integer
 c Interrupt new
 c JSON::CircularDatastructure new
+c JSON::Coder new
 c JSON::Ext::Generator::State new
 c JSON::Ext::Parser new
+c JSON::Ext::ParserConfig new
+c JSON::Fragment
 c JSON::GeneratorError new
 c JSON::GenericObject new
 c JSON::JSONError new
 c JSON::MissingUnicodeSupport new
 c JSON::NestingError new
 c JSON::Parser new
+c JSON::Parser::Config new
 c JSON::ParserError new
+c JSON::ResumableParser new
 c JSON::State new
 c JSON::UnparserError new
 c KeyError new
@@ -324,6 +334,7 @@ c Math::DomainError new
 c Method
 c Module
 c Monitor new
+c Monitor::ConditionVariable new
 c MonitorMixin::ConditionVariable new
 c Mutex new
 c NameError new
@@ -342,6 +353,7 @@ c Net::HTTP::Post new
 c Net::HTTP::Propfind new
 c Net::HTTP::Proppatch new
 c Net::HTTP::Put new
+c Net::HTTP::Query new
 c Net::HTTP::Trace new
 c Net::HTTP::Unlock new
 c Net::HTTPAccepted new
@@ -451,6 +463,7 @@ c Net::ProtocRetryError new
 c Net::Protocol new
 c Net::ProtocolError new
 c Net::ReadAdapter new
+c Net::ReadLimitExceeded new
 c Net::ReadTimeout new
 c Net::WriteAdapter new
 c Net::WriteTimeout new
@@ -499,6 +512,7 @@ c OpenSSL::Cipher::AES new
 c OpenSSL::Cipher::AES128 new
 c OpenSSL::Cipher::AES192 new
 c OpenSSL::Cipher::AES256 new
+c OpenSSL::Cipher::AuthTagError new
 c OpenSSL::Cipher::BF new
 c OpenSSL::Cipher::CAST5 new
 c OpenSSL::Cipher::Cipher new
@@ -523,6 +537,11 @@ c OpenSSL::Digest::SHA384 new
 c OpenSSL::Digest::SHA512 new
 c OpenSSL::HMAC new
 c OpenSSL::HMACError new
+c OpenSSL::HPKE::Context new
+c OpenSSL::HPKE::Context::Receiver new
+c OpenSSL::HPKE::Context::Sender new
+c OpenSSL::HPKE::HPKEError new
+c OpenSSL::HPKE::Suite new
 c OpenSSL::KDF::KDFError new
 c OpenSSL::Netscape::SPKI new
 c OpenSSL::Netscape::SPKIError new
@@ -555,6 +574,7 @@ c OpenSSL::PKey::RSAError new
 c OpenSSL::Provider new
 c OpenSSL::Provider::ProviderError new
 c OpenSSL::Random::RandomError new
+c OpenSSL::SSL::DTLSSocket new
 c OpenSSL::SSL::SSLContext new
 c OpenSSL::SSL::SSLError new
 c OpenSSL::SSL::SSLErrorWaitReadable new
@@ -842,6 +862,7 @@ c Psych::ClassLoader new
 c Psych::ClassLoader::Restricted new
 c Psych::Coder new
 c Psych::DisallowedClass new
+c Psych::DisallowedInstanceVariables new
 c Psych::Emitter new
 c Psych::Exception new
 c Psych::Handler new
@@ -884,6 +905,7 @@ c Ractor::Error new
 c Ractor::IsolationError new
 c Ractor::MovedError new
 c Ractor::MovedObject new
+c Ractor::Port
 c Ractor::RemoteError new
 c Ractor::UnsafeError new
 c Random new
@@ -998,6 +1020,7 @@ c Ripper::Filter new
 c Ripper::Lexer new
 c Ripper::Lexer::Elem new
 c Ripper::Lexer::State new
+c Ripper::LineAndColumnCache new
 c Ripper::SexpBuilder new
 c Ripper::SexpBuilderPP new
 c Ripper::TokenPattern new
@@ -1005,6 +1028,229 @@ c Ripper::TokenPattern::CompileError new
 c Ripper::TokenPattern::Error new
 c Ripper::TokenPattern::MatchData new
 c Ripper::TokenPattern::MatchError new
+c Ruby::Box
+c Ruby::Box::Entry new
+c Ruby::Prism::ASCIISource new
+c Ruby::Prism::AliasGlobalVariableNode new
+c Ruby::Prism::AliasMethodNode new
+c Ruby::Prism::AlternationPatternNode new
+c Ruby::Prism::AndNode new
+c Ruby::Prism::ArgumentsNode new
+c Ruby::Prism::ArrayNode new
+c Ruby::Prism::ArrayPatternNode new
+c Ruby::Prism::AssocNode new
+c Ruby::Prism::AssocSplatNode new
+c Ruby::Prism::BackReferenceReadNode new
+c Ruby::Prism::BasicVisitor new
+c Ruby::Prism::BeginNode new
+c Ruby::Prism::BlockArgumentNode new
+c Ruby::Prism::BlockLocalVariableNode new
+c Ruby::Prism::BlockNode new
+c Ruby::Prism::BlockParameterNode new
+c Ruby::Prism::BlockParametersNode new
+c Ruby::Prism::BreakNode new
+c Ruby::Prism::CallAndWriteNode new
+c Ruby::Prism::CallNode new
+c Ruby::Prism::CallOperatorWriteNode new
+c Ruby::Prism::CallOrWriteNode new
+c Ruby::Prism::CallTargetNode new
+c Ruby::Prism::CapturePatternNode new
+c Ruby::Prism::CaseMatchNode new
+c Ruby::Prism::CaseNode new
+c Ruby::Prism::ClassNode new
+c Ruby::Prism::ClassVariableAndWriteNode new
+c Ruby::Prism::ClassVariableOperatorWriteNode new
+c Ruby::Prism::ClassVariableOrWriteNode new
+c Ruby::Prism::ClassVariableReadNode new
+c Ruby::Prism::ClassVariableTargetNode new
+c Ruby::Prism::ClassVariableWriteNode new
+c Ruby::Prism::CodeUnitsCache new
+c Ruby::Prism::Comment new
+c Ruby::Prism::Compiler new
+c Ruby::Prism::ConstantAndWriteNode new
+c Ruby::Prism::ConstantOperatorWriteNode new
+c Ruby::Prism::ConstantOrWriteNode new
+c Ruby::Prism::ConstantPathAndWriteNode new
+c Ruby::Prism::ConstantPathNode new
+c Ruby::Prism::ConstantPathNode::DynamicPartsInConstantPathError new
+c Ruby::Prism::ConstantPathNode::ErrorRecoveryNodesInConstantPathError new
+c Ruby::Prism::ConstantPathOperatorWriteNode new
+c Ruby::Prism::ConstantPathOrWriteNode new
+c Ruby::Prism::ConstantPathTargetNode new
+c Ruby::Prism::ConstantPathWriteNode new
+c Ruby::Prism::ConstantReadNode new
+c Ruby::Prism::ConstantTargetNode new
+c Ruby::Prism::ConstantWriteNode new
+c Ruby::Prism::CurrentVersionError new
+c Ruby::Prism::DefNode new
+c Ruby::Prism::DefinedNode new
+c Ruby::Prism::DesugarCompiler new
+c Ruby::Prism::Dispatcher new
+c Ruby::Prism::DotVisitor new
+c Ruby::Prism::ElseNode new
+c Ruby::Prism::EmbDocComment new
+c Ruby::Prism::EmbeddedStatementsNode new
+c Ruby::Prism::EmbeddedVariableNode new
+c Ruby::Prism::EnsureNode new
+c Ruby::Prism::ErrorRecoveryNode new
+c Ruby::Prism::FalseNode new
+c Ruby::Prism::FindPatternNode new
+c Ruby::Prism::FlipFlopNode new
+c Ruby::Prism::FloatNode new
+c Ruby::Prism::ForNode new
+c Ruby::Prism::ForwardingArgumentsNode new
+c Ruby::Prism::ForwardingParameterNode new
+c Ruby::Prism::ForwardingSuperNode new
+c Ruby::Prism::GlobalVariableAndWriteNode new
+c Ruby::Prism::GlobalVariableOperatorWriteNode new
+c Ruby::Prism::GlobalVariableOrWriteNode new
+c Ruby::Prism::GlobalVariableReadNode new
+c Ruby::Prism::GlobalVariableTargetNode new
+c Ruby::Prism::GlobalVariableWriteNode new
+c Ruby::Prism::HashNode new
+c Ruby::Prism::HashPatternNode new
+c Ruby::Prism::IfNode new
+c Ruby::Prism::ImaginaryNode new
+c Ruby::Prism::ImplicitNode new
+c Ruby::Prism::ImplicitRestNode new
+c Ruby::Prism::InNode new
+c Ruby::Prism::IndexAndWriteNode new
+c Ruby::Prism::IndexOperatorWriteNode new
+c Ruby::Prism::IndexOrWriteNode new
+c Ruby::Prism::IndexTargetNode new
+c Ruby::Prism::InlineComment new
+c Ruby::Prism::InspectVisitor new
+c Ruby::Prism::InstanceVariableAndWriteNode new
+c Ruby::Prism::InstanceVariableOperatorWriteNode new
+c Ruby::Prism::InstanceVariableOrWriteNode new
+c Ruby::Prism::InstanceVariableReadNode new
+c Ruby::Prism::InstanceVariableTargetNode new
+c Ruby::Prism::InstanceVariableWriteNode new
+c Ruby::Prism::IntegerNode new
+c Ruby::Prism::InterpolatedMatchLastLineNode new
+c Ruby::Prism::InterpolatedRegularExpressionNode new
+c Ruby::Prism::InterpolatedStringNode new
+c Ruby::Prism::InterpolatedSymbolNode new
+c Ruby::Prism::InterpolatedXStringNode new
+c Ruby::Prism::ItLocalVariableReadNode new
+c Ruby::Prism::ItParametersNode new
+c Ruby::Prism::KeywordHashNode new
+c Ruby::Prism::KeywordRestParameterNode new
+c Ruby::Prism::LambdaNode new
+c Ruby::Prism::LexResult new
+c Ruby::Prism::LocalVariableAndWriteNode new
+c Ruby::Prism::LocalVariableOperatorWriteNode new
+c Ruby::Prism::LocalVariableOrWriteNode new
+c Ruby::Prism::LocalVariableReadNode new
+c Ruby::Prism::LocalVariableTargetNode new
+c Ruby::Prism::LocalVariableWriteNode new
+c Ruby::Prism::Location new
+c Ruby::Prism::MagicComment new
+c Ruby::Prism::MatchLastLineNode new
+c Ruby::Prism::MatchPredicateNode new
+c Ruby::Prism::MatchRequiredNode new
+c Ruby::Prism::MatchWriteNode new
+c Ruby::Prism::ModuleNode new
+c Ruby::Prism::MultiTargetNode new
+c Ruby::Prism::MultiWriteNode new
+c Ruby::Prism::MutationCompiler new
+c Ruby::Prism::NextNode new
+c Ruby::Prism::NilNode new
+c Ruby::Prism::NoBlockParameterNode new
+c Ruby::Prism::NoKeywordsParameterNode new
+c Ruby::Prism::Node new
+c Ruby::Prism::NodeFind::Find new
+c Ruby::Prism::NodeFind::LineBacktraceLocationFind new
+c Ruby::Prism::NodeFind::LineLambdaFind new
+c Ruby::Prism::NodeFind::LineMethodFind new
+c Ruby::Prism::NodeFind::LineProcFind new
+c Ruby::Prism::NodeFind::RubyVMBacktraceLocationFind new
+c Ruby::Prism::NodeFind::RubyVMCallableFind new
+c Ruby::Prism::NodeFind::SourceRangeFind new
+c Ruby::Prism::NumberedParametersNode new
+c Ruby::Prism::NumberedReferenceReadNode new
+c Ruby::Prism::OptionalKeywordParameterNode new
+c Ruby::Prism::OptionalParameterNode new
+c Ruby::Prism::OrNode new
+c Ruby::Prism::ParametersNode new
+c Ruby::Prism::ParenthesesNode new
+c Ruby::Prism::ParseError new
+c Ruby::Prism::ParseLexResult new
+c Ruby::Prism::ParseResult new
+c Ruby::Prism::ParseResult::Errors new
+c Ruby::Prism::ParseResult::Newlines new
+c Ruby::Prism::ParseWarning new
+c Ruby::Prism::Pattern new
+c Ruby::Prism::Pattern::CompilationError new
+c Ruby::Prism::PinnedExpressionNode new
+c Ruby::Prism::PinnedVariableNode new
+c Ruby::Prism::PostExecutionNode new
+c Ruby::Prism::PreExecutionNode new
+c Ruby::Prism::ProgramNode new
+c Ruby::Prism::RangeNode new
+c Ruby::Prism::RationalNode new
+c Ruby::Prism::RedoNode new
+c Ruby::Prism::Reflection::ConstantField new
+c Ruby::Prism::Reflection::ConstantListField new
+c Ruby::Prism::Reflection::Field new
+c Ruby::Prism::Reflection::FlagsField new
+c Ruby::Prism::Reflection::FloatField new
+c Ruby::Prism::Reflection::IntegerField new
+c Ruby::Prism::Reflection::LocationField new
+c Ruby::Prism::Reflection::NodeField new
+c Ruby::Prism::Reflection::NodeListField new
+c Ruby::Prism::Reflection::OptionalConstantField new
+c Ruby::Prism::Reflection::OptionalLocationField new
+c Ruby::Prism::Reflection::OptionalNodeField new
+c Ruby::Prism::Reflection::StringField new
+c Ruby::Prism::RegularExpressionNode new
+c Ruby::Prism::Relocation::CharacterColumnsField new
+c Ruby::Prism::Relocation::CharacterOffsetsField new
+c Ruby::Prism::Relocation::CodeUnitColumnsField new
+c Ruby::Prism::Relocation::CodeUnitOffsetsField new
+c Ruby::Prism::Relocation::ColumnsField new
+c Ruby::Prism::Relocation::Entry new
+c Ruby::Prism::Relocation::FilepathField new
+c Ruby::Prism::Relocation::LinesField new
+c Ruby::Prism::Relocation::OffsetsField new
+c Ruby::Prism::Relocation::Repository new
+c Ruby::Prism::Relocation::Source new
+c Ruby::Prism::Relocation::SourceFilepath new
+c Ruby::Prism::Relocation::SourceString new
+c Ruby::Prism::RequiredKeywordParameterNode new
+c Ruby::Prism::RequiredParameterNode new
+c Ruby::Prism::RescueModifierNode new
+c Ruby::Prism::RescueNode new
+c Ruby::Prism::RestParameterNode new
+c Ruby::Prism::Result new
+c Ruby::Prism::RetryNode new
+c Ruby::Prism::ReturnNode new
+c Ruby::Prism::Scope new
+c Ruby::Prism::SelfNode new
+c Ruby::Prism::ShareableConstantNode new
+c Ruby::Prism::SingletonClassNode new
+c Ruby::Prism::Source new
+c Ruby::Prism::SourceEncodingNode new
+c Ruby::Prism::SourceFileNode new
+c Ruby::Prism::SourceLineNode new
+c Ruby::Prism::SplatNode new
+c Ruby::Prism::StatementsNode new
+c Ruby::Prism::StringNode new
+c Ruby::Prism::StringQuery new
+c Ruby::Prism::SuperNode new
+c Ruby::Prism::SymbolNode new
+c Ruby::Prism::Token new
+c Ruby::Prism::Translation::Ripper new
+c Ruby::Prism::TrueNode new
+c Ruby::Prism::UndefNode new
+c Ruby::Prism::UnlessNode new
+c Ruby::Prism::UntilNode new
+c Ruby::Prism::Visitor new
+c Ruby::Prism::WhenNode new
+c Ruby::Prism::WhileNode new
+c Ruby::Prism::XStringNode new
+c Ruby::Prism::YieldNode new
+c Ruby::SourceRange
 c RubyVM
 c RubyVM::AbstractSyntaxTree::Location new
 c RubyVM::AbstractSyntaxTree::Node new
@@ -1047,6 +1293,7 @@ c ScanError new
 c ScriptError new
 c SecurityError new
 c Set new
+c Set::CoreSet new
 c SignalException new
 c SimpleDelegator new
 c SizedQueue new
@@ -1075,10 +1322,14 @@ c SyntaxSuggest::CleanDocument new
 c SyntaxSuggest::Cli new
 c SyntaxSuggest::CodeBlock new
 c SyntaxSuggest::CodeFrontier new
+c SyntaxSuggest::CodeLine new
 c SyntaxSuggest::CodeSearch new
 c SyntaxSuggest::DisplayCodeWithLineNumbers new
 c SyntaxSuggest::DisplayInvalidBlocks new
+c SyntaxSuggest::Error new
+c SyntaxSuggest::ExplainSyntax new
 c SyntaxSuggest::LeftRightLexCount new
+c SyntaxSuggest::LeftRightTokenCount new
 c SyntaxSuggest::LexValue new
 c SyntaxSuggest::MiniStringIO new
 c SyntaxSuggest::ParseBlocksFromIndentLine new
@@ -1086,7 +1337,9 @@ c SyntaxSuggest::PathnameFromMessage new
 c SyntaxSuggest::PriorityEngulfQueue new
 c SyntaxSuggest::PriorityQueue new
 c SyntaxSuggest::ScanHistory new
+c SyntaxSuggest::Token new
 c SyntaxSuggest::UnvisitedLines new
+c SyntaxSuggest::Visitor new
 c SystemCallError new
 c SystemExit new
 c SystemStackError new
@@ -1099,6 +1352,7 @@ c Thread
 c Thread::Backtrace
 c Thread::Backtrace::Location
 c Thread::ConditionVariable new
+c Thread::Monitor new
 c Thread::Mutex new
 c Thread::Queue new
 c Thread::SizedQueue new
@@ -1167,6 +1421,7 @@ k CGI::Cookie::DOMAIN_VALUE_RE
 k CGI::Cookie::PATH_VALUE_RE
 k CGI::Cookie::TOKEN_RE
 k CGI::EOL
+k CGI::Escape::TABLE_FOR_ESCAPE_HTML__
 k CGI::HTTP_STATUS
 k CGI::LF
 k CGI::MAX_MULTIPART_COUNT
@@ -1205,6 +1460,7 @@ k ERB::Compiler::Scanner::DEFAULT_ETAGS
 k ERB::Compiler::Scanner::DEFAULT_STAGS
 k ERB::Compiler::TrimScanner::ERB_STAG
 k ERB::Revision
+k ERB::VERSION
 k Encoding::ANSI_X3_4_1968
 k Encoding::ASCII
 k Encoding::ASCII_8BIT
@@ -1391,6 +1647,7 @@ k Encoding::TIS_620
 k Encoding::UCS_2BE
 k Encoding::UCS_4BE
 k Encoding::UCS_4LE
+k Encoding::UNICODE_VERSION
 k Encoding::US_ASCII
 k Encoding::UTF8_DOCOMO
 k Encoding::UTF8_DoCoMo
@@ -1697,16 +1954,22 @@ k Etc::SC_XOPEN_UNIX
 k Etc::SC_XOPEN_VERSION
 k Etc::VERSION
 k Fcntl::FD_CLOEXEC
+k Fcntl::F_ALLOCATEALL
+k Fcntl::F_ALLOCATECONTIG
+k Fcntl::F_ALLOCATEPERSIST
 k Fcntl::F_DUPFD
 k Fcntl::F_GETFD
 k Fcntl::F_GETFL
 k Fcntl::F_GETLK
+k Fcntl::F_PEOFPOSMODE
+k Fcntl::F_PREALLOCATE
 k Fcntl::F_RDLCK
 k Fcntl::F_SETFD
 k Fcntl::F_SETFL
 k Fcntl::F_SETLK
 k Fcntl::F_SETLKW
 k Fcntl::F_UNLCK
+k Fcntl::F_VOLPOSMODE
 k Fcntl::F_WRLCK
 k Fcntl::O_ACCMODE
 k Fcntl::O_APPEND
@@ -1908,11 +2171,14 @@ k IO::Buffer::INTERNAL
 k IO::Buffer::LITTLE_ENDIAN
 k IO::Buffer::LOCKED
 k IO::Buffer::MAPPED
+k IO::Buffer::MAP_ALIGNMENT
 k IO::Buffer::NETWORK_ENDIAN
 k IO::Buffer::PAGE_SIZE
 k IO::Buffer::PRIVATE
 k IO::Buffer::READONLY
 k IO::Buffer::SHARED
+k IO::Buffer::VERSION
+k IO::Console::VERSION
 k IO::ConsoleMode::VERSION
 k IO::PRIORITY
 k IO::READABLE
@@ -1999,6 +2265,9 @@ k Net::HTTP::Proppatch::RESPONSE_HAS_BODY
 k Net::HTTP::Put::METHOD
 k Net::HTTP::Put::REQUEST_HAS_BODY
 k Net::HTTP::Put::RESPONSE_HAS_BODY
+k Net::HTTP::Query::METHOD
+k Net::HTTP::Query::REQUEST_HAS_BODY
+k Net::HTTP::Query::RESPONSE_HAS_BODY
 k Net::HTTP::SSL_ATTRIBUTES
 k Net::HTTP::SSL_IVNAMES
 k Net::HTTP::STATUS_CODES
@@ -2063,6 +2332,8 @@ k Net::HTTPRequestURITooLarge::HAS_BODY
 k Net::HTTPResetContent::HAS_BODY
 k Net::HTTPResponse::CODE_CLASS_TO_OBJ
 k Net::HTTPResponse::CODE_TO_OBJ
+k Net::HTTPResponse::MAX_INFORMATIONAL_RESPONSES
+k Net::HTTPResponse::MAX_RESPONSE_HEADER_LENGTH
 k Net::HTTPSeeOther::HAS_BODY
 k Net::HTTPServerError::HAS_BODY
 k Net::HTTPServiceUnavailable::HAS_BODY
@@ -2170,16 +2441,21 @@ k OpenSSL::PKey::RSA::NO_PADDING
 k OpenSSL::PKey::RSA::PKCS1_OAEP_PADDING
 k OpenSSL::PKey::RSA::PKCS1_PADDING
 k OpenSSL::PKey::RSA::SSLV23_PADDING
+k OpenSSL::SSL::DTLS1_2_VERSION
+k OpenSSL::SSL::DTLS1_VERSION
 k OpenSSL::SSL::OP_ALL
 k OpenSSL::SSL::OP_ALLOW_CLIENT_RENEGOTIATION
 k OpenSSL::SSL::OP_ALLOW_NO_DHE_KEX
 k OpenSSL::SSL::OP_ALLOW_UNSAFE_LEGACY_RENEGOTIATION
 k OpenSSL::SSL::OP_CIPHER_SERVER_PREFERENCE
+k OpenSSL::SSL::OP_CISCO_ANYCONNECT
 k OpenSSL::SSL::OP_CLEANSE_PLAINTEXT
+k OpenSSL::SSL::OP_COOKIE_EXCHANGE
 k OpenSSL::SSL::OP_CRYPTOPRO_TLSEXT_BUG
 k OpenSSL::SSL::OP_DISABLE_TLSEXT_CA_NAMES
 k OpenSSL::SSL::OP_DONT_INSERT_EMPTY_FRAGMENTS
 k OpenSSL::SSL::OP_ENABLE_KTLS
+k OpenSSL::SSL::OP_ENABLE_KTLS_TX_ZEROCOPY_SENDFILE
 k OpenSSL::SSL::OP_ENABLE_MIDDLEBOX_COMPAT
 k OpenSSL::SSL::OP_EPHEMERAL_RSA
 k OpenSSL::SSL::OP_IGNORE_UNEXPECTED_EOF
@@ -2194,7 +2470,10 @@ k OpenSSL::SSL::OP_NETSCAPE_REUSE_CIPHER_CHANGE_BUG
 k OpenSSL::SSL::OP_NO_ANTI_REPLAY
 k OpenSSL::SSL::OP_NO_COMPRESSION
 k OpenSSL::SSL::OP_NO_ENCRYPT_THEN_MAC
+k OpenSSL::SSL::OP_NO_EXTENDED_MASTER_SECRET
+k OpenSSL::SSL::OP_NO_QUERY_MTU
 k OpenSSL::SSL::OP_NO_RENEGOTIATION
+k OpenSSL::SSL::OP_NO_RX_CERTIFICATE_COMPRESSION
 k OpenSSL::SSL::OP_NO_SESSION_RESUMPTION_ON_RENEGOTIATION
 k OpenSSL::SSL::OP_NO_SSLv2
 k OpenSSL::SSL::OP_NO_SSLv3
@@ -2203,8 +2482,10 @@ k OpenSSL::SSL::OP_NO_TLSv1
 k OpenSSL::SSL::OP_NO_TLSv1_1
 k OpenSSL::SSL::OP_NO_TLSv1_2
 k OpenSSL::SSL::OP_NO_TLSv1_3
+k OpenSSL::SSL::OP_NO_TX_CERTIFICATE_COMPRESSION
 k OpenSSL::SSL::OP_PKCS1_CHECK_1
 k OpenSSL::SSL::OP_PKCS1_CHECK_2
+k OpenSSL::SSL::OP_PREFER_NO_DHE_KEX
 k OpenSSL::SSL::OP_PRIORITIZE_CHACHA
 k OpenSSL::SSL::OP_SAFARI_ECDHE_ECDSA_BUG
 k OpenSSL::SSL::OP_SINGLE_DH_USE
@@ -2399,10 +2680,12 @@ k OptParse::OPTIONAL_ARGUMENT
 k OptParse::OctalInteger
 k OptParse::Officious
 k OptParse::OptionalArgument
+k OptParse::ParseError::DIR
 k OptParse::ParseError::Reason
 k OptParse::REQUIRED_ARGUMENT
 k OptParse::RequiredArgument
 k OptParse::SPLAT_PROC
+k OptParse::VERSION
 k OptParse::Version
 k PP::VERSION
 k PStore::EMPTY_MARSHAL_CHECKSUM
@@ -2536,11 +2819,14 @@ k Process::RLIM_SAVED_CUR
 k Process::RLIM_SAVED_MAX
 k Process::WNOHANG
 k Process::WUNTRACED
+k Psych::BACKEND
 k Psych::ClassLoader::BIG_DECIMAL
 k Psych::ClassLoader::CACHE
 k Psych::ClassLoader::COMPLEX
+k Psych::ClassLoader::DATA
 k Psych::ClassLoader::DATE
 k Psych::ClassLoader::DATE_TIME
+k Psych::ClassLoader::ENCODING
 k Psych::ClassLoader::EXCEPTION
 k Psych::ClassLoader::OBJECT
 k Psych::ClassLoader::PSYCH_OMAP
@@ -2548,6 +2834,7 @@ k Psych::ClassLoader::PSYCH_SET
 k Psych::ClassLoader::RANGE
 k Psych::ClassLoader::RATIONAL
 k Psych::ClassLoader::REGEXP
+k Psych::ClassLoader::Restricted::BUILTIN_CLASSES
 k Psych::ClassLoader::STRUCT
 k Psych::ClassLoader::SYMBOL
 k Psych::Handler::EVENTS
@@ -2574,12 +2861,15 @@ k Psych::Parser::ANY
 k Psych::Parser::UTF16BE
 k Psych::Parser::UTF16LE
 k Psych::Parser::UTF8
+k Psych::ScalarScanner::BOOLEAN_FALSE
+k Psych::ScalarScanner::BOOLEAN_TRUE
 k Psych::ScalarScanner::FLOAT
 k Psych::ScalarScanner::INTEGER_LEGACY
 k Psych::ScalarScanner::INTEGER_STRICT
 k Psych::ScalarScanner::TIME
 k Psych::VERSION
 k Psych::Visitors::RestrictedYAMLTree::DEFAULT_PERMITTED_CLASSES
+k Psych::Visitors::ToRuby::DATA_INITIALIZE
 k RUBY_COPYRIGHT
 k RUBY_DESCRIPTION
 k RUBY_ENGINE
@@ -2696,7 +2986,9 @@ k Resolv::IPv6::Regex_8HexLinkLocal
 k Resolv::IPv6::Regex_CompressedHex
 k Resolv::IPv6::Regex_CompressedHex4Dec
 k Resolv::IPv6::Regex_CompressedHexLinkLocal
+k Resolv::LOC::Alt::Bias
 k Resolv::LOC::Alt::Regex
+k Resolv::LOC::Coord::Bias
 k Resolv::LOC::Coord::Regex
 k Resolv::LOC::Size::Regex
 k Resolv::MDNS::AddressV4
@@ -2729,6 +3021,72 @@ k Ripper::SCANNER_EVENTS
 k Ripper::SCANNER_EVENT_TABLE
 k Ripper::TokenPattern::MAP
 k Ripper::Version
+k Ruby::COPYRIGHT
+k Ruby::DESCRIPTION
+k Ruby::ENGINE
+k Ruby::ENGINE_VERSION
+k Ruby::PATCHLEVEL
+k Ruby::PLATFORM
+k Ruby::Prism::AST_VERSION
+k Ruby::Prism::ArgumentsNodeFlags::CONTAINS_FORWARDING
+k Ruby::Prism::ArgumentsNodeFlags::CONTAINS_KEYWORDS
+k Ruby::Prism::ArgumentsNodeFlags::CONTAINS_KEYWORD_SPLAT
+k Ruby::Prism::ArgumentsNodeFlags::CONTAINS_MULTIPLE_SPLATS
+k Ruby::Prism::ArgumentsNodeFlags::CONTAINS_SPLAT
+k Ruby::Prism::ArrayNodeFlags::CONTAINS_SPLAT
+k Ruby::Prism::BACKEND
+k Ruby::Prism::CallNodeFlags::ATTRIBUTE_WRITE
+k Ruby::Prism::CallNodeFlags::IGNORE_VISIBILITY
+k Ruby::Prism::CallNodeFlags::SAFE_NAVIGATION
+k Ruby::Prism::CallNodeFlags::VARIABLE_CALL
+k Ruby::Prism::EmbeddedStatementsNodeFlags::LITERAL_CONTENT
+k Ruby::Prism::EncodingFlags::FORCED_BINARY_ENCODING
+k Ruby::Prism::EncodingFlags::FORCED_UTF8_ENCODING
+k Ruby::Prism::IntegerBaseFlags::BINARY
+k Ruby::Prism::IntegerBaseFlags::DECIMAL
+k Ruby::Prism::IntegerBaseFlags::HEXADECIMAL
+k Ruby::Prism::IntegerBaseFlags::OCTAL
+k Ruby::Prism::InterpolatedStringNodeFlags::FROZEN
+k Ruby::Prism::InterpolatedStringNodeFlags::LITERAL_CONTENT
+k Ruby::Prism::InterpolatedStringNodeFlags::MUTABLE
+k Ruby::Prism::InterpolatedSymbolNodeFlags::CONTAINS_INTERPOLATION
+k Ruby::Prism::InterpolatedXStringNodeFlags::LITERAL_CONTENT
+k Ruby::Prism::KeywordHashNodeFlags::CONTAINS_ONLY_SPLATS
+k Ruby::Prism::KeywordHashNodeFlags::SYMBOL_KEYS
+k Ruby::Prism::LoopFlags::BEGIN_MODIFIER
+k Ruby::Prism::NodeFlags::NEWLINE
+k Ruby::Prism::NodeFlags::STATIC_LITERAL
+k Ruby::Prism::ParameterFlags::REPEATED_PARAMETER
+k Ruby::Prism::ParenthesesNodeFlags::MULTIPLE_STATEMENTS
+k Ruby::Prism::RangeFlags::EXCLUDE_END
+k Ruby::Prism::RegularExpressionFlags::ASCII_8BIT
+k Ruby::Prism::RegularExpressionFlags::CONTAINS_INTERPOLATION
+k Ruby::Prism::RegularExpressionFlags::EUC_JP
+k Ruby::Prism::RegularExpressionFlags::EXTENDED
+k Ruby::Prism::RegularExpressionFlags::FORCED_BINARY_ENCODING
+k Ruby::Prism::RegularExpressionFlags::FORCED_US_ASCII_ENCODING
+k Ruby::Prism::RegularExpressionFlags::FORCED_UTF8_ENCODING
+k Ruby::Prism::RegularExpressionFlags::IGNORE_CASE
+k Ruby::Prism::RegularExpressionFlags::MULTI_LINE
+k Ruby::Prism::RegularExpressionFlags::ONCE
+k Ruby::Prism::RegularExpressionFlags::UTF_8
+k Ruby::Prism::RegularExpressionFlags::WINDOWS_31J
+k Ruby::Prism::ShareableConstantNodeFlags::EXPERIMENTAL_COPY
+k Ruby::Prism::ShareableConstantNodeFlags::EXPERIMENTAL_EVERYTHING
+k Ruby::Prism::ShareableConstantNodeFlags::LITERAL
+k Ruby::Prism::StatementsFlags::CONTAINS_PRE_EXECUTION
+k Ruby::Prism::StatementsFlags::LEADING_SEMICOLON
+k Ruby::Prism::StringFlags::FORCED_BINARY_ENCODING
+k Ruby::Prism::StringFlags::FORCED_UTF8_ENCODING
+k Ruby::Prism::StringFlags::FROZEN
+k Ruby::Prism::StringFlags::MUTABLE
+k Ruby::Prism::SymbolFlags::FORCED_BINARY_ENCODING
+k Ruby::Prism::SymbolFlags::FORCED_US_ASCII_ENCODING
+k Ruby::Prism::SymbolFlags::FORCED_UTF8_ENCODING
+k Ruby::Prism::VERSION
+k Ruby::RELEASE_DATE
+k Ruby::REVISION
+k Ruby::VERSION
 k RubyVM::DEFAULT_PARAMS
 k RubyVM::INSTRUCTION_NAMES
 k RubyVM::OPTS
@@ -3359,12 +3717,18 @@ k StringIO::VERSION
 k StringScanner::Id
 k StringScanner::Version
 k SyntaxSuggest::CodeBlock::UNSET
+k SyntaxSuggest::CodeLine::TRAILING_SLASH
+k SyntaxSuggest::DEFAULT_VALUE
 k SyntaxSuggest::DisplayCodeWithLineNumbers::TERMINAL_END
 k SyntaxSuggest::DisplayCodeWithLineNumbers::TERMINAL_HIGHLIGHT
+k SyntaxSuggest::ExplainSyntax::INVERSE
 k SyntaxSuggest::LeftRightLexCount::PAIRS
+k SyntaxSuggest::LeftRightTokenCount::PAIRS
 k SyntaxSuggest::MiniStringIO::EMPTY_ARG
 k SyntaxSuggest::PathnameFromMessage::EVAL_RE
 k SyntaxSuggest::PathnameFromMessage::STREAMING_RE
+k SyntaxSuggest::TIMEOUT_DEFAULT
+k SyntaxSuggest::VERSION
 k TOPLEVEL_BINDING
 k TSort::VERSION
 k Tempfile::VERSION
@@ -3399,6 +3763,7 @@ k URI::MailTo::DEFAULT_PORT
 k URI::MailTo::EMAIL_REGEXP
 k URI::MailTo::HEADER_REGEXP
 k URI::OPAQUE
+k URI::PARSER
 k URI::PORT
 k URI::Parser::FRAGMENT
 k URI::Parser::HOST
@@ -3531,6 +3896,7 @@ k Zlib::VERSION
 k Zlib::ZLIB_VERSION
 m Benchmark
 m CGI::Escape
+m CGI::EscapeExt
 m CGI::Html3
 m CGI::Html4
 m CGI::Html4Fr
@@ -3557,6 +3923,8 @@ m Enumerable
 m Errno
 m ErrorHighlight
 m ErrorHighlight::CoreExt
+m ErrorHighlight::PrismCompat
+m ErrorHighlight::PrismCompat::Prism
 m Etc
 m Fcntl
 m Fiddle
@@ -3580,12 +3948,14 @@ m Find
 m Forwardable
 m GC
 m GC::Profiler
+m IO::Console
 m IO::WaitReadable
 m IO::WaitWritable
 m JSON
 m JSON::Ext
 m JSON::Ext::Generator
 m JSON::Ext::Generator::GeneratorMethods
+m JSON::GeneratorMethods
 m Kernel
 m Logger::Period
 m Logger::Severity
@@ -3603,6 +3973,7 @@ m OpenSSL
 m OpenSSL::ASN1
 m OpenSSL::ASN1::TaggedASN1Data
 m OpenSSL::Buffering
+m OpenSSL::HPKE
 m OpenSSL::KDF
 m OpenSSL::Marshal
 m OpenSSL::Marshal::ClassMethods
@@ -3678,6 +4049,35 @@ m Resolv::DNS::RCode
 m Resolv::DNS::Resource::ClassHash
 m Resolv::DNS::Resource::IN
 m Resolv::LOC
+m Ruby
+m Ruby::Box::Loader
+m Ruby::Prism
+m Ruby::Prism::ArgumentsNodeFlags
+m Ruby::Prism::ArrayNodeFlags
+m Ruby::Prism::CallNodeFlags
+m Ruby::Prism::DSL
+m Ruby::Prism::EmbeddedStatementsNodeFlags
+m Ruby::Prism::EncodingFlags
+m Ruby::Prism::IntegerBaseFlags
+m Ruby::Prism::InterpolatedStringNodeFlags
+m Ruby::Prism::InterpolatedSymbolNodeFlags
+m Ruby::Prism::InterpolatedXStringNodeFlags
+m Ruby::Prism::KeywordHashNodeFlags
+m Ruby::Prism::LoopFlags
+m Ruby::Prism::NodeFind
+m Ruby::Prism::NodeFlags
+m Ruby::Prism::ParameterFlags
+m Ruby::Prism::ParenthesesNodeFlags
+m Ruby::Prism::RangeFlags
+m Ruby::Prism::Reflection
+m Ruby::Prism::RegularExpressionFlags
+m Ruby::Prism::Relocation
+m Ruby::Prism::Serialize
+m Ruby::Prism::ShareableConstantNodeFlags
+m Ruby::Prism::StatementsFlags
+m Ruby::Prism::StringFlags
+m Ruby::Prism::SymbolFlags
+m Ruby::Prism::Translation
 m RubyVM::AbstractSyntaxTree
 m RubyVM::RJIT
 m RubyVM::RJIT::CPointer
@@ -3692,6 +4092,7 @@ m RubyVM::RJIT::Hooks
 m RubyVM::RJIT::OperandMatcher
 m RubyVM::RJIT::TypeDiff
 m RubyVM::YJIT
+m RubyVM::ZJIT
 m SecureRandom
 m Shellwords
 m Signal
@@ -3703,6 +4104,7 @@ m Singleton::SingletonInstanceMethods
 m Socket::Constants
 m SyntaxSuggest
 m SyntaxSuggest::Capture
+m SyntaxSuggest::Prism
 m TSort
 m Timeout
 m URI

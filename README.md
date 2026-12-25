@@ -50,7 +50,7 @@ The [slices specification](./specification/docs/slices.md) and the
 | JavaScript and TypeScript | `js`, `ts`      | JavaScript, TypeScript and Flow, Vue, Svelte and SvelteKit, and Astro components. Needs `astgen` from [atom-parsetools](https://github.com/AppThreat/atom-parsetools) 2.x (1.x also works).                                                                       |
 | Python                    | `python`        | Python 3 up to 3.15.                                                                                                                                                                                                                                              |
 | PHP                       | `php`           | PHP 7.0 to 8.5, limited 5.x. Needs PHP 7.4 or later and `phpastgen` from atom-parsetools.                                                                                                                                                                         |
-| Ruby                      | `ruby`          | Ruby 1.8 to 4.0 syntax. Needs `rbastgen` from atom-parsetools and a Ruby 3.4 or 4.0 runtime.                                                                                                                                                                      |
+| Ruby                      | `ruby`          | Ruby 1.8 to 4.1 syntax. Needs `rbastgen` from atom-parsetools and a Ruby 3.4, 4.0 or 4.1 runtime.                                                                                                                                                                      |
 | Scala                     | `scala`         | Work in progress.                                                                                                                                                                                                                                                 |
 
 ## Installation
@@ -819,8 +819,8 @@ to use depends on which one you are replacing:
   RUBY_ASTGEN_BIN=/path/to/ruby_ast_gen/exe/ruby_ast_gen sbt test
   ```
 
-  `RUBY_CMD` and `ATOM_RUBY_HOME` select the interpreter the wrapper uses; it needs Ruby 3.4.x or
-  4.0.x.
+  `RUBY_CMD` and `ATOM_RUBY_HOME` select the interpreter the wrapper uses; it needs Ruby 3.4.x,
+  4.0.x or 4.1.x.
 
 - **`RBASTGEN_PATH`** (or `-Drbastgen.path=`) replaces the `rbastgen` executable itself, for a
   generator that is not driven by that wrapper. Because atom loads the Ruby frontend in-process it
