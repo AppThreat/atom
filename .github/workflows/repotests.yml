@@ -158,12 +158,12 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: '3.12'
-      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973  # v1.349.0
+      - uses: ruby/setup-ruby@f884dc15baee04711bdc8ba045734660bee089a8  # v1.350.0
         with:
-          ruby-version: '4.0.10'
+          ruby-version: '4.1.0'
           bundler-cache: false
         if: runner.os != 'Windows'
-      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973  # v1.349.0
+      - uses: ruby/setup-ruby@f884dc15baee04711bdc8ba045734660bee089a8  # v1.350.0
         with:
           ruby-version: '3.4.13'
           bundler-cache: false

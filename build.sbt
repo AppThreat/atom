@@ -3,7 +3,7 @@ ThisBuild / organization := "io.appthreat"
 ThisBuild / version      := "4.0.14"
 ThisBuild / scalaVersion := "3.10.1"
 
-val chenVersion = "4.0.17"
+val chenVersion = "4.0.18"
 
 lazy val atom = Projects.atom
 resolvers ++= Seq(

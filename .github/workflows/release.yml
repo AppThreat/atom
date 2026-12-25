@@ -639,7 +639,7 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '23'
-      # rbastgen exits with an error when it finds no supported Ruby (3.4.x or 4.0.x), and the
+      # rbastgen exits with an error when it finds no supported Ruby (3.4.x, 4.0.x or 4.1.x), and the
       # runner images ship none.
       - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973  # v1.349.0
         with:
