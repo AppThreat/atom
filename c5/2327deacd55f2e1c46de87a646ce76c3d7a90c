@@ -1,0 +1,20 @@
+src/main/resources/callsites/gen-ruby-builtins.rb
+  h_6a4cc5cdf68def 5-7,20-23,34-39,103
+src/main/resources/callsites/ruby-builtins.txt
+  h_6a4cc5cdf68def 1-6,8,286-288,308,311-312,319,321,337,356,466,515,540-544,577,865,908,1023,1031-1253,1296,1325,1329-1330,1332,1340,1342,1355,1424,1463,1650,1957-1959,1964-1965,1972,2174,2180-2181,2268-2270,2335-2336,2444-2445,2451,2453,2458,2473-2474,2476,2485,2488,2683,2688,2822,2826,2829,2837,2864-2865,2872,2989,2991,3024-3089,3720-3721,3724,3726,3730-3731,3766,3899,3926-3927,3951,3958,3976,4052-4080,4095,4107
+src/test/resources/ruby-callsites/lib/newer.rb
+  h_6a4cc5cdf68def 1-6
+src/test/scala/io/appthreat/atom/RubyCallSitesTests.scala
+  h_6a4cc5cdf68def 244-253
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c52327deacd55f2e1c46de87a646ce76c3d7a90c",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
