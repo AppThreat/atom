@@ -1,0 +1,46 @@
+.github/workflows/pr.yml
+  h_6a4cc5cdf68def 87,89,92
+.github/workflows/release.yml
+  h_6a4cc5cdf68def 642
+.github/workflows/repotests.yml
+  h_6a4cc5cdf68def 161,163,166
+README.md
+  h_6a4cc5cdf68def 53,822-823
+build.sbt
+  h_6a4cc5cdf68def 6
+ci/Dockerfile
+  h_6a4cc5cdf68def 116
+ci/Dockerfile-alpine-ruby
+  h_6a4cc5cdf68def 20
+ci/Dockerfile-alpine-ruby3
+  h_6a4cc5cdf68def 20
+ci/Dockerfile-ruby
+  h_6a4cc5cdf68def 55
+ci/Dockerfile-ruby3
+  h_6a4cc5cdf68def 55
+ci/Dockerfile-sle
+  h_6a4cc5cdf68def 93
+docs/docs/languages.md
+  h_6a4cc5cdf68def 33-34
+docs/docs/whats-new-4.md
+  h_6a4cc5cdf68def 159,169-176,181
+src/test/scala/io/appthreat/atom/ParserTools.scala
+  h_6a4cc5cdf68def 71,79,82-93
+src/test/scala/io/appthreat/atom/Ruby41Tests.scala
+  h_6a4cc5cdf68def 1-43
+wrapper/nodejs/README.md
+  h_6a4cc5cdf68def 33-34
+wrapper/nodejs/packages/atom/README.md
+  h_6a4cc5cdf68def 33-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "515ce7aa38c58dd3825f0332857a4df37096c28d",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
