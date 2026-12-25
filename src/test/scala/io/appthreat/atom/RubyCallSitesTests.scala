@@ -241,6 +241,16 @@ class RubyCallSitesTests extends AnyWordSpec with Matchers with BeforeAndAfterAl
           builtin.foreach(_.purl shouldBe "")
       }
 
+      "know the constants of older and newer Rubies, but leave a gem its own" in {
+          if !atomRan then cancel(unavailable.getOrElse("the Ruby fixture run failed"))
+          records.filter(_.file == "newer.rb").map(r => (r.line, r.module, r.builtin)) shouldBe
+              List(
+                (3, "OpenSSL::HPKE::Suite", true),
+                (4, "CGI::Cookie", true),
+                (5, "Digest::CRC32", false)
+              )
+      }
+
       "name a gem only when exactly one gem with installed sources defines the constant" in {
           val purls = shapes().filter(_.purl.nonEmpty).map(r => (r.module, r.purl)).toSet
           purls shouldBe Set(
