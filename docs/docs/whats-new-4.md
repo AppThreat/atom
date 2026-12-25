@@ -156,6 +156,16 @@ The point releases after 4.0.0 changed behavior tools that drive atom should kno
   binary with a stack overflow.
 - The memory-safety command no longer reports the pointer in `p = next(p); if (p == NULL)` as
   checked after its use.
+- atom 4.0.14, built on chen 4.0.17, names the npm package of a call on a typed value by the type's
+  declaration. In a project that imports Angular anywhere, a call such as `this.cache.set(...)` on
+  a class of another package had lost its package URL, and with it the reachable flow. The type is
+  followed through project factories, re-exports and type aliases, also in React, Vue, Svelte,
+  Solid and NestJS projects.
+- A value taken out of a container, such as `useContext(Ctx)` or `inject(token)`, is no longer
+  credited to the package of the container, and names like `RequestWithBody:next` for a plain
+  `next()` are gone.
+- A JavaScript variable that is assigned from itself in a guard, or barrels that export each other,
+  no longer end the run with a stack overflow.
 
 ## Requirements
 
