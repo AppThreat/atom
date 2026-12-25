@@ -1,0 +1,49 @@
+build.sbt
+  s_bb8eba3b7c24e4::t_97915748fd68c0 3,6
+ci/Dockerfile
+  s_bb8eba3b7c24e4::t_31597c1d15f5a5 20
+ci/Dockerfile-alpine-ruby
+  s_bb8eba3b7c24e4::t_54182bf2b0827a 7
+ci/Dockerfile-alpine-ruby3
+  s_bb8eba3b7c24e4::t_1fbc7b7203e9b6 7
+ci/Dockerfile-ruby
+  s_bb8eba3b7c24e4::t_fe01c25a712243 7
+ci/Dockerfile-ruby3
+  s_bb8eba3b7c24e4::t_ca88753385951e 7
+ci/Dockerfile-sle
+  s_bb8eba3b7c24e4::t_64868db9b59088 20
+codemeta.json
+  s_bb8eba3b7c24e4::t_55dcdce6c9da8e 10
+docs/docs/whats-new-4.md
+  s_bb8eba3b7c24e4::t_5d229506aee552 159-168
+src/test/scala/io/appthreat/atom/JsReceiverPurlTests.scala
+  s_a473f3fa4e8177::t_6db14140865d3a 1-128
+wrapper/nodejs/package-lock.json
+  s_bb8eba3b7c24e4::t_dfa5549c5bd32f 1294,1303-1311,1316,1327,1338,1343,1357,1371,1385,1399,1410
+wrapper/nodejs/packages/atom/package.json
+  s_bb8eba3b7c24e4::t_9ad751386a601e 3,40-48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b6d93d20a621131183e86909713c14ec91fce1d5",
+  "prompts": {},
+  "sessions": {
+    "s_a473f3fa4e8177": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a855ae9b-7763-4e23-b52c-85544dd8dd8e",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_bb8eba3b7c24e4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "97122f98-9f19-408a-bf71-412b694e258d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
