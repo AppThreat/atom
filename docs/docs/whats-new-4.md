@@ -174,6 +174,9 @@ The point releases after 4.0.0 changed behavior tools that drive atom should kno
   Files with syntax that the older Ruby could not parse stayed out before, because the cache did not
   notice. The `usages` and `callsites` commands read the atom that `-o` names when it exists, so
   build that one again first.
+- With `--include-crypto`, atom 4.0.14 reports an algorithm that reaches no operation in the analysed
+  code, such as `SHA1()` kept in a class attribute or a `Cipher` that is only stored or returned, as
+  a flow of one node.
 
 ## Requirements
 
