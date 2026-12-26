@@ -89,6 +89,11 @@ object Atom:
     */
   val MemorySafetyOverlayFileName = "atom-memory-safety-overlay.json"
 
+  /** The config file that records, as a hash, the BOMs a fresh build tagged the atom with. Its name
+    * must not look like a BOM's to chen.
+    */
+  val BuildBomsFileName = "atom-build-inputs.json"
+
   /** The tagger's own project-level config, read by ChennaiTagsPass from the atom's config files;
     * its content is part of the tagger input state.
     */
@@ -790,7 +795,9 @@ object Atom:
         .text(
           "reuse existing atom file - defaults to `false`. The memory-safety command reuses an " +
               "atom any command built: when the atom carries no memory-safety overlay tags, the " +
-              "overlay runs over the loaded graph in memory and the atom file itself is not changed."
+              "overlay runs over the loaded graph in memory and the atom file itself is not changed. " +
+              "reachables and data-flow build an atom made with other BOMs than those given with " +
+              "--bom-file or --bom-dir again from its source, which has to be the input."
         )
         .action((_, c) =>
             c match
@@ -1292,13 +1299,27 @@ object Atom:
   end runParsed
 
   private def run(config: AtomConfig, language: String): Either[String, String] =
-      for
-        _ <- givenBoms(config)
-        _ <- generateAtom(config, language)
-      yield newAtomCreatedString(config)
+    placeDefaultOutputs(config, File.currentWorkingDirectory)
+    for
+      _ <- givenBoms(config)
+      _ <- generateAtom(config, language)
+    yield newAtomCreatedString(config)
+
+  /** Moves the outputs the run did not name out of a current directory that cannot be written (a
+    * run started inside a read-only source): the slices file and the export directory then go
+    * beside the atom named with `-o`.
+    */
+  private[atom] def placeDefaultOutputs(config: AtomConfig, cwd: File): Unit =
+      if config.outputAtomFileGiven && !java.nio.file.Files.isWritable(cwd.path) then
+        val beside = config.outputAtomFile.parentOption.getOrElse(cwd)
+        if !config.outputSliceFileGiven then
+          config.withOutputSliceFile(beside / DEFAULT_SLICE_OUT_FILE)
+        if config.exportDir == DEFAULT_EXPORT_DIR then
+          config.withExportDir((beside / DEFAULT_EXPORT_DIR).pathAsString)
 
   /** The BOMs given with `--bom-file` or `--bom-dir`: none when neither was, and an error when both
-    * were or the directory holds no BOM.
+    * were, the directory holds no BOM, or a given file is not a JSON BOM, which would otherwise be
+    * read as a BOM without components.
     */
   private def givenBoms(config: AtomConfig): Either[String, List[File]] =
       (config.bomFile, config.bomDir) match
@@ -1306,35 +1327,129 @@ object Atom:
             Left(
               "The arguments `--bom-file`, `--bom-dir` are mutually exclusive. Pass only one of them."
             )
-        case (Some(file), None) => Right(List(file))
+        case (Some(file), None) =>
+            if isJsonObject(file) then Right(List(file))
+            else
+              Left(
+                s"`${file.pathAsString}` is not a CycloneDX BOM in JSON. Pass the JSON form of the BOM."
+              )
         case (None, Some(dir)) =>
             val boms = dir.listRecursively
                 .filter(f => f.isRegularFile && BomFiles.isBom(f.pathAsString))
                 .toList
                 .sortBy(_.pathAsString)
-            if boms.isEmpty then
+            val (readable, unreadable) = boms.partition(isJsonObject)
+            unreadable.foreach(f =>
+                System.err.println(s"Skipping `${f.pathAsString}`: it is not a JSON BOM.")
+            )
+            if readable.isEmpty then
               Left(
                 s"No BOM (*bom*.json, *.cdx.json, *.vdr.json) found under `${dir.pathAsString}`."
               )
-            else Right(boms)
+            else Right(readable)
         case (None, None) => Right(Nil)
 
+  private def isJsonObject(file: File): Boolean =
+      Try(io.circe.parser.parse(file.contentAsString).exists(_.isObject)).getOrElse(false)
+
   /** Stores the given BOMs in the atom in place of any the project directory held, so the tag
-    * passes read exactly these. A reused atom keeps the tags it was built with; only the slices
-    * that tag again (usages, callsites) see a BOM given on the re-run.
+    * passes read exactly these. On a reused atom this reaches the commands that tag again (usages,
+    * callsites); for the tags of reachables and data-flow see [[rebuildsForBoms]].
     */
   private def storeBoms(config: AtomConfig, atom: Cpg): Either[String, Unit] =
       givenBoms(config).map { boms =>
           if boms.nonEmpty then
             val diff = new BatchedUpdate.DiffGraphBuilder
             atom.configFile.filter(f => BomFiles.isBom(f.name)).foreach(diff.removeNode)
-            boms.foreach(bom =>
+            boms.zipWithIndex.foreach { (bom, index) =>
                 diff.addNode(
-                  NewConfigFile().name(bom.pathAsString).content(bom.contentAsString)
+                  NewConfigFile().name(bomConfigName(bom, index)).content(bom.contentAsString)
                 )
-            )
+            }
             BatchedUpdate.applyDiff(atom.graph, diff)
       }
+
+  /** The name a given BOM is stored under: its path, unless the tag passes would not take that name
+    * for a BOM (another file name, or a path below `node_modules`).
+    */
+  private def bomConfigName(bom: File, index: Int): String =
+      if BomFiles.isBom(bom.pathAsString) then bom.pathAsString
+      else s"given-$index/${bom.name.replace("node_modules", "modules")}.cdx.json"
+
+  /** One hash over BOM contents, compared as JSON, so a copy of the same BOM at another path, or
+    * formatted differently, is the same BOM.
+    */
+  private def bomHash(contents: List[String]): String =
+    val digest = java.security.MessageDigest.getInstance("SHA-256")
+    contents
+        .map(c => io.circe.parser.parse(c).fold(_ => c, _.noSpacesSortKeys))
+        .sorted
+        .foreach(c => digest.update(s"$c\u0000".getBytes(java.nio.charset.StandardCharsets.UTF_8)))
+    digest.digest().map(b => f"$b%02x").mkString
+
+  private def bomContents(atom: Cpg): List[String] =
+      atom.configFile.filter(f => BomFiles.isBom(f.name)).content.l
+
+  /** Records the BOMs a fresh atom was tagged with. The BOMs among its config files cannot say: a
+    * later run that reuses the atom replaces them without tagging everything again.
+    */
+  private def storeBuildBoms(atom: Cpg): Either[String, Unit] =
+    val diff = new BatchedUpdate.DiffGraphBuilder
+    atom.configFile.name(Atom.BuildBomsFileName).foreach(diff.removeNode)
+    diff.addNode(
+      NewConfigFile().name(Atom.BuildBomsFileName).content(bomHash(bomContents(atom)))
+    )
+    BatchedUpdate.applyDiff(atom.graph, diff)
+    Right(())
+
+  /** Whether BOMs were given that are not the ones the atom was built with. An atom from a version
+    * that did not record them is compared by the BOMs it holds.
+    */
+  private def holdsOtherBoms(config: AtomConfig, atom: Cpg): Boolean =
+    val boms = givenBoms(config).getOrElse(Nil)
+    boms.nonEmpty && {
+        val built = atom.configFile.name(Atom.BuildBomsFileName).content.headOption
+            .getOrElse(bomHash(bomContents(atom)))
+        built != bomHash(boms.map(_.contentAsString))
+    }
+
+  /** Whether this run has its reused atom built again because of the BOMs given. Only reachables
+    * and data-flow read the purl tags of the atom without tagging it again, and only `--reuse-atom`
+    * asks for the atom file to be reused: export and algorithms reuse one unasked, and must not
+    * overwrite it. A run that cannot be given what it asked for says so.
+    */
+  private def rebuildsForBoms(config: AtomConfig, atom: Cpg, outputAtomFile: String): Boolean =
+    val slicesTags = config match
+      case _: AtomReachablesConfig | _: AtomDataFlowConfig => true
+      case _                                               => false
+    if !slicesTags || !holdsOtherBoms(config, atom) then false
+    else
+      def canonical(path: String): Option[String] =
+          Option.when(path.nonEmpty && File(path).exists)(File(path).canonicalPath)
+      val root = atom.metaData.root.headOption.getOrElse("")
+      val reason =
+          if !config.reuseAtom then Some("the atom is only rebuilt with --reuse-atom")
+          else if canonical(root) != canonical(config.inputPath.pathAsString) then
+            Some(
+              s"the atom can only be built again from its own source, `$root`, and the input " +
+                  s"is `${config.inputPath.pathAsString}`"
+            )
+          else None
+      reason match
+        case Some(why) =>
+            Console.err.println(
+              s"Warning: the BOM given is not used to tag $outputAtomFile, which was built with " +
+                  s"another, because $why. The purls are those of the BOM it was built with."
+            )
+            false
+        case None =>
+            println(
+              s"The BOM given is not the one $outputAtomFile was built with, so the atom is " +
+                  "built again."
+            )
+            true
+    end if
+  end rebuildsForBoms
 
   /** `--android-sdk` takes the `android.jar` file; a directory is accepted when it holds one,
     * either directly (a platform directory) or under `platforms/<name>` (an SDK root, whose newest
@@ -1580,8 +1695,10 @@ object Atom:
           s"${config.language}-openapi.json"
         )
         val openapiFormat = sys.env.getOrElse("ATOM_TOOLS_OPENAPI_FORMAT", "openapi3.1.0")
+        // beside the outputs the run named, so nothing lands in the analysed project then
+        val workDirFromEnv = sys.env.get("ATOM_TOOLS_WORK_DIR")
         val atomToolsWorkDir =
-            sys.env.getOrElse("ATOM_TOOLS_WORK_DIR", config.inputPath.pathAsString)
+            workDirFromEnv.getOrElse(scalaSemanticsSliceDir(config).pathAsString)
         // The scalasem report is where handleScalaSemantics wrote it. Only a
         // run that names no output location falls back to a report kept in
         // the atom-tools work directory.
@@ -1607,7 +1724,7 @@ object Atom:
           "atom-tools",
           toolArgs,
           atomToolsWorkDir,
-          excluded = Seq(config.inputPath.path, File(atomToolsWorkDir).path)
+          excluded = config.inputPath.path +: workDirFromEnv.map(File(_).path).toSeq
         ) match
           case Success(_) =>
               println(s"$openapiFileName created successfully.")
@@ -1787,6 +1904,13 @@ object Atom:
     // share this path so they never require a manual pre-build step.
     val reusing = shouldReuseExistingAtom(config, outputAtomFile)
     getOrCreateAtom(language, config, outputAtomFile, reusing) match
+      case Success((ag, _)) if reusing && rebuildsForBoms(config, ag, outputAtomFile) =>
+          // tags cannot be taken back, so tagging the loaded graph again would keep the old purls
+          Try(ag.close())
+          createNewAtom(language, config, outputAtomFile) match
+            case Failure(exception) => Left(describeFailure(exception))
+            case Success(rebuilt) =>
+                generateFromAtom(config, rebuilt, reusing = false, onlyAstCache, outputAtomFile)
       case Failure(exception) =>
           // The message first: a frontend failure a script can grep for - the
           // no-source diagnostic lives in the message, and a bare stack trace hides it.
@@ -1800,6 +1924,7 @@ object Atom:
             Try(scratch.delete(swallowIOExceptions = true))
       case Success((ag, None)) =>
           generateFromAtom(config, ag, reusing, onlyAstCache, outputAtomFile)
+    end match
   end generateForLanguage
 
   private def generateFromAtom(
@@ -1816,6 +1941,7 @@ object Atom:
       else
         for
           _ <- storeBoms(config, ag)
+          _ <- if reusing then Right(()) else storeBuildBoms(ag)
           _ <- storeAppBoundary(config, ag)
           _ <- storeCProjectLayout(config, ag)
           _ <- storeVendoredCode(config, ag)
@@ -2079,6 +2205,11 @@ object Atom:
 
     if isScalaSemanticsSliceReusable(semanticSlicesFile, workDir) then
       println(s"Semantic slices file '$semanticSlicesFile' reused.")
+    else if !java.nio.file.Files.isWritable(File(workDir).path) then
+      println(
+        s"scalasem not run: sbt cannot build in $workDir, which cannot be written. Set " +
+            "ATOM_SCALASEM_WORK_DIR to a writable copy of the project to have the report."
+      )
     else
       HelperCommand.run(
         "scalasem",
@@ -2096,6 +2227,7 @@ object Atom:
             println(
               s"Failed to run scalasem. Use the atom container image and re-run this command. Exception: ${exception.getMessage}"
             )
+    end if
   end handleScalaSemantics
 
   private def scalaSemanticsWorkDir(config: BaseConfig): String =
@@ -2557,7 +2689,7 @@ object Atom:
       new AndroidServicesTagsPass(atom).createAndApply()
 
   private def needsDataFlowEnhancement(config: AtomConfig, reusing: Boolean): Boolean =
-      !reusing && !config.reuseAtom && (config.dataDeps ||
+      !reusing && (config.dataDeps ||
           config.isInstanceOf[AtomDataFlowConfig] ||
           config.isInstanceOf[AtomReachablesConfig] ||
           config.isInstanceOf[AtomExportConfig] ||
