@@ -1,0 +1,24 @@
+src/main/scala/io/appthreat/atom/dataflows/DataFlowGraph.scala
+  h_6a4cc5cdf68def 18-22,46
+README.md
+  h_6a4cc5cdf68def 185,623
+src/test/scala/io/appthreat/atom/BomOptionsTests.scala
+  h_6a4cc5cdf68def 50-61,64,70,73-84,128-185,187-188,191-192,206,212,214,220,241-244
+  h_6a4cc5cdf68def 186,189-190,193-205,207-211,213,215-219,221-240
+src/main/scala/io/appthreat/atom/Atom.scala
+  h_6a4cc5cdf68def 798-799,1302,1304,1308-1318,1321-1322,1330-1335,1341-1345,1349,1352-1354,1356-1357,1364,1366,1368,1372-1377,1404-1413,1431,1449,1453,1698-1699,1701,1727,1907,1909-1910,1913,1944,2208-2212,2230,2692
+  h_6a4cc5cdf68def 90-94,800,1303,1305-1307,1378-1403,1414-1430,1432-1448,1450-1452,1908,1911-1912,1927
+docs/docs/cli.md
+  h_6a4cc5cdf68def 62,648-661,663-672,695
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "433a347d119135fb059d58688308f08cd2acb313",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
