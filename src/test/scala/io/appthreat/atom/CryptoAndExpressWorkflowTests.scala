@@ -150,6 +150,101 @@ class CryptoAndExpressWorkflowTests extends AnyWordSpec with Matchers:
           }
       }
 
+      "report a named algorithm that reaches no operation as a flow of its own" in {
+          BFile.usingTemporaryDirectory("atomCryptoStandalone") { dir =>
+            (dir / "app.py").write(
+              """import hashlib
+                |from cryptography.hazmat.primitives.hashes import SHA1, SHA512
+                |from cryptography.hazmat.primitives.twofactor.hotp import HOTP
+                |
+                |class H:
+                |    ALG = SHA1()
+                |    def __init__(self, k):
+                |        self._h = HOTP(k, 6, self.ALG)
+                |
+                |def nested(k):
+                |    return HOTP(k, 8, SHA512())
+                |
+                |def digest(data):
+                |    signer = hashlib.sha1(data)
+                |    signer.update(data)
+                |    return signer.digest()
+                |""".stripMargin
+            )
+            val atomOut  = dir / "app.atom"
+            val sliceOut = dir / "reachables.json"
+            val args = Seq(
+              "reachables",
+              "--cache",
+              "none",
+              "-l",
+              "python",
+              "-o",
+              atomOut.pathAsString,
+              "-s",
+              sliceOut.pathAsString,
+              dir.pathAsString
+            )
+            runAtom(args :+ "--include-crypto")
+            val flows = flowTexts(sliceOut)
+            // the class attribute, which no flow reaches
+            flows.count(_ == "SHA1()") shouldBe 1
+            flows.count(_ == "HOTP(k, 6, self.ALG)") shouldBe 1
+            // an algorithm written inside a reported algorithm call has no entry of its own
+            flows.count(_ == "HOTP(k, 8, SHA512())") shouldBe 1
+            flows should not contain "SHA512()"
+            // `sha1(data)` starts the flows into `update` and `digest`, so it is not repeated alone
+            flows should not contain "hashlib.sha1(data)"
+            flows.exists(_.startsWith("hashlib.sha1(data) -> ")) shouldBe true
+            // the standalone entries follow the source order
+            flows.filter(f => f == "SHA1()" || f.startsWith("HOTP")) shouldBe
+                Seq("SHA1()", "HOTP(k, 6, self.ALG)", "HOTP(k, 8, SHA512())")
+
+            runAtom(args)
+            flowTexts(sliceOut).filter(f => f == "SHA1()" || f.startsWith("HOTP")) shouldBe empty
+          }
+      }
+
+      "report a Cipher that nothing consumes, showing its algorithm and mode" in {
+          BFile.usingTemporaryDirectory("atomCryptoCipher") { dir =>
+            (dir / "app.py").write(
+              """import os
+                |from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+                |from cryptography.hazmat.primitives.ciphers.algorithms import AES
+                |from cryptography.hazmat.primitives.ciphers.modes import CTR
+                |
+                |def build():
+                |    return Cipher(AES(os.urandom(32)), CTR(os.urandom(16)))
+                |
+                |class Holder:
+                |    def __init__(self, key, iv):
+                |        self.cipher = Cipher(algorithms.AES(key), modes.CTR(iv))
+                |""".stripMargin
+            )
+            val atomOut  = dir / "app.atom"
+            val sliceOut = dir / "reachables.json"
+            runAtom(Seq(
+              "reachables",
+              "--cache",
+              "none",
+              "--include-crypto",
+              "-l",
+              "python",
+              "-o",
+              atomOut.pathAsString,
+              "-s",
+              sliceOut.pathAsString,
+              dir.pathAsString
+            ))
+            val flows = flowTexts(sliceOut)
+            // the outer call states the cipher and the mode, so its parts are not repeated
+            (flows should contain).theSameElementsInOrderAs(Seq(
+              "Cipher(AES(os.urandom(32)), CTR(os.urandom(16)))",
+              "Cipher(algorithms.AES(key), modes.CTR(iv))"
+            ))
+          }
+      }
+
       "report C OpenSSL crypto flows" in {
           BFile.usingTemporaryDirectory("atomCryptoC") { dir =>
             (dir / "crypto.c").write(
