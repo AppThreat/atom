@@ -32,6 +32,14 @@ Which libraries the taggers read:
 
 The per-language flows differ in how the algorithm node is typed: on the JVM the algorithm rides on string literals, in Python it can be a call (`hashlib.sha256`), and everywhere else it can be a call, a literal or an identifier. Atom picks the node kinds per language family, so the same command needs no per-language flags.
 
+### Algorithms that reach no operation
+
+A project can name an algorithm that no operation in the analysed code consumes: a class attribute such as `ALG = SHA1()` that is handed to a library, or a method that only builds and returns a `Cipher(AES(key), CTR(iv))`. With `--include-crypto`, every call tagged `crypto-algorithm` that is part of no other flow is reported as a flow of one node. Calls in dependency code are left out.
+
+A call written inside another reported `crypto-algorithm` call has no entry of its own, because the outer call's code already states it: an unused `HOTP(key, 6, SHA1())` is one entry. A call that appears anywhere in a longer flow is not repeated either.
+
+The rule applies to calls only. Where the taggers put the tag on a string literal, as they do for Java (`MessageDigest.getInstance("SHA-256")`), JavaScript and TypeScript, a literal that reaches no operation is not reported.
+
 ### Real Commands
 
 ```bash
@@ -127,5 +135,5 @@ literal at all, because the algorithm rides on the call name, and on a C project
 - An algorithm constant held in a field or a configuration table reaches the operation only when
   the type propagation can connect them; the taggers tag what the graph records.
 - `crypto` alone does not make a flow: the engine joins `crypto-algorithm` to `crypto-generate`
-  only. Calls tagged just `crypto` (set up, context management) appear as path nodes, never as
-  endpoints.
+  only, and an entry of one node is always a `crypto-algorithm` call. Calls tagged just `crypto`
+  (set up, context management) appear as path nodes, never as endpoints.

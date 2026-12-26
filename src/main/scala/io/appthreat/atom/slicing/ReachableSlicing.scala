@@ -283,9 +283,12 @@ object ReachableSlicing:
           case _          => false
       }
 
-  /** A call that names its own algorithm, such as `md5($data)`, is a flow of its own: there is no
-    * second node to reach it from. One entry for each such call that no other flow ends at
-    * (atom#438).
+  /** A call tagged `crypto-algorithm` states an algorithm the project uses, whether or not the
+    * algorithm reaches an operation inside the analysed code: `md5($data)` is both at once
+    * (atom#438), and `ALG = SHA1()` kept in a class attribute is handed to code no flow follows
+    * (cdxgen#1047). One entry for each such call that is part of no other flow. A call written
+    * inside another call that is reported and tagged `crypto-algorithm` itself, such as the
+    * `SHA1()` of an unreached `HOTP(key, 6, SHA1())`, is already stated by the outer call's code.
     */
   private def standaloneCryptoFlows(
     atom: Cpg,
@@ -296,21 +299,43 @@ object ReachableSlicing:
   ): Vector[ReachableFlows] =
       if !config.includeCryptoFlows then Vector.empty
       else
-        val reached = flows.flatMap(_.flows.lastOption.map(_.id)).toSet
-        atom.tag.nameExact(CRYPTO_GENERATE_TAG).call
-            .filter(_.tag.name.l.contains(CRYPTO_ALGORITHM_TAG))
+        val reported = flows.iterator.flatMap(_.flows.iterator.map(_.id)).toSet
+        val algorithmCalls = atom.tag.nameExact(CRYPTO_ALGORITHM_TAG).call
+            // the same scope as the flows: the project's code, not its dependencies'
+            .filterNot(_.method.isExternal)
             .l.distinctBy(_.id)
-            .sortBy(c =>
+        // An operator call (`hashlib.sha256` read as a value) is not rendered unless a source or
+        // sink tag names it, so it yields no entry and cannot stand for the calls inside it.
+        val standalone = algorithmCalls
+            .map(call => call -> toSlice(Path(List(call)), tagPattern, renderedNodes))
+            .filter { case (call, entry) => entry.flows.nonEmpty && !reported.contains(call.id) }
+        val stating = algorithmCalls.iterator.map(_.id)
+            .filter(id => reported.contains(id)).toSet ++ standalone.map(_._1.id)
+        standalone
+            .filterNot { case (call, _) => isWrittenInside(call, stating) }
+            .sortBy { case (c, _) =>
                 (
                   c.method.filename,
                   c.lineNumber.map(_.intValue).getOrElse(0),
                   c.columnNumber.map(_.intValue).getOrElse(0),
                   c.code
                 )
-            )
-            .map(call => toSlice(Path(List(call)), tagPattern, renderedNodes))
-            .filter(entry => entry.flows.nonEmpty && !reached.contains(entry.flows.last.id))
+            }
+            .map(_._2)
             .toVector
+
+  /** Whether one of the calls around this one, within its method, is among `ids` and shows this
+    * call's code in its own.
+    */
+  private def isWrittenInside(call: Call, ids: Set[Long]): Boolean =
+      Iterator
+          .iterate(call.astParentOption)(_.flatMap(_.astParentOption))
+          .takeWhile(_.exists(!_.isInstanceOf[Method]))
+          .flatten
+          .exists {
+              case outer: Call => ids.contains(outer.id) && outer.code.contains(call.code)
+              case _           => false
+          }
 
   /** Delete the numbered chunks (`<base>_1.json`, `<base>_2.json`, ...) written for this base path.
     */
