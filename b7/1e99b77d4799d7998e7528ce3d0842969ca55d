@@ -1,0 +1,14 @@
+docs/docs/whats-new-4.md
+  h_6a4cc5cdf68def 177-179
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b71e99b77d4799d7998e7528ce3d0842969ca55d",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
