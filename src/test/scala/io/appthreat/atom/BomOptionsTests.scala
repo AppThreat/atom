@@ -47,26 +47,41 @@ class BomOptionsTests extends AnyWordSpec with Matchers with BeforeAndAfterAll:
     dir
 
   private def reachables(dir: BFile, bomArgs: String*): Either[String, Set[String]] =
-    val slices = workspace / s"${dir.name}-reachables.json"
+      slice("reachables", dir, dir, bomArgs*)
+
+  /** Runs `command` over `input` with the atom and the slices of `dir`, and returns the purls the
+    * slices file names.
+    */
+  private def slice(
+    command: String,
+    dir: BFile,
+    input: BFile,
+    extra: String*
+  ): Either[String, Set[String]] =
+    val slices = workspace / s"${dir.name}-$command.json"
     Atom.run(
       (Seq(
-        "reachables",
+        command,
         "--cache",
         "none",
         "-l",
         "js",
         "-o",
-        (workspace / s"${dir.name}.atom")
-            .pathAsString,
+        (workspace / s"${dir.name}.atom").pathAsString,
         "-s",
         slices.pathAsString
-      ) ++ bomArgs :+ dir.pathAsString).toArray
-    ).map(_ =>
-        ujson.read(slices.contentAsString).arr.flatMap(f =>
-            f.obj.get("purls").toSeq.flatMap(_.arr.map(_.str))
-        ).toSet
-    )
-  end reachables
+      ) ++ extra :+ input.pathAsString).toArray
+    ).map(_ => Purl.findAllIn(slices.contentAsString).toSet)
+  end slice
+
+  /** The result of `body`, and what it wrote to stdout and to stderr. */
+  private def capturing[A](body: => A): (A, String, String) =
+    val out    = new java.io.ByteArrayOutputStream()
+    val err    = new java.io.ByteArrayOutputStream()
+    val result = scala.Console.withOut(out)(scala.Console.withErr(err)(body))
+    (result, out.toString, err.toString)
+
+  private val Purl = """pkg:npm/[^"\\]+""".r
 
   "atom reachables" should {
 
@@ -109,6 +124,123 @@ class BomOptionsTests extends AnyWordSpec with Matchers with BeforeAndAfterAll:
           reachables(dir, "--bom-dir", empty.pathAsString).left.toOption.get should include(
             "No BOM"
           )
+      }
+      "read a given BOM whatever its file is called" in {
+          requireAstgen()
+          val dir = project("any-name")
+          val sbom = (workspace / "node_modules" / "deps.json").createIfNotExists(createParents =
+              true
+          ).overwrite(bom("pkg:npm/axios@1.7.9"))
+          val purls = reachables(dir, "--bom-file", sbom.pathAsString)
+          purls.map(_.filter(_.startsWith("pkg:npm/axios"))) shouldBe
+              Right(Set("pkg:npm/axios@1.7.9"))
+      }
+
+      "refuse a --bom-file that is not JSON, instead of running without it" in {
+          val dir = project("not-json")
+          val xml = (workspace / "bom.xml").overwrite("<bom/>")
+          reachables(dir, "--bom-file", xml.pathAsString).left.toOption.get should include(
+            "not a CycloneDX BOM in JSON"
+          )
+      }
+
+      "build a reused atom again when another BOM is given" in {
+          requireAstgen()
+          val dir    = project("reused")
+          val first  = (workspace / "first.cdx.json").overwrite(bom("pkg:npm/axios@1.0.0"))
+          val second = (workspace / "second.cdx.json").overwrite(bom("pkg:npm/axios@2.0.0"))
+          reachables(dir, "--bom-file", first.pathAsString).map(
+            _.contains("pkg:npm/axios@1.0.0")
+          ) shouldBe Right(true)
+
+          Seq("reachables", "data-flow", "usages", "callsites").foreach { command =>
+            val (result, printed, _) = capturing(
+              slice(command, dir, dir, "--reuse-atom", "--bom-file", first.pathAsString)
+            )
+            withClue(s"$command with the same BOM: ") {
+                result.isRight shouldBe true
+                (printed should not).include("built again")
+            }
+          }
+
+          val (purls, printed, _) = capturing(
+            slice("reachables", dir, dir, "--reuse-atom", "--bom-file", second.pathAsString)
+          )
+          printed should include("built again")
+          purls.toOption.get should contain("pkg:npm/axios@2.0.0")
+          purls.toOption.get should not contain "pkg:npm/axios@1.0.0"
+
+          // without a BOM the reused atom is taken as it is
+          slice("reachables", dir, dir, "--reuse-atom").map(
+            _.contains("pkg:npm/axios@2.0.0")
+          ) shouldBe Right(true)
+      }
+
+      "warn and keep the atom when the input is not the atom's source" in {
+          requireAstgen()
+          val dir   = project("other-input")
+          val other = (workspace / "other-input-cwd").createDirectories()
+          val first = (workspace / "first-other.cdx.json").overwrite(bom("pkg:npm/axios@1.0.0"))
+          val next  = (workspace / "next-other.cdx.json").overwrite(bom("pkg:npm/axios@2.0.0"))
+          reachables(dir, "--bom-file", first.pathAsString).isRight shouldBe true
+
+          val (purls, _, warned) = capturing(
+            slice("reachables", dir, other, "--reuse-atom", "--bom-file", next.pathAsString)
+          )
+          warned should include("is not used")
+          warned should include("own source")
+          purls.map(_.contains("pkg:npm/axios@1.0.0")) shouldBe Right(true)
+      }
+
+      "tag callsites of a reused atom with a new BOM, without building it again" in {
+          requireAstgen()
+          val dir = project("callsites-reuse")
+          (dir / "bom.json").delete()
+          slice("callsites", dir, dir).isRight shouldBe true
+          val sbom  = (workspace / "callsites.cdx.json").overwrite(bom("pkg:npm/axios@3.0.0"))
+          val other = (workspace / "callsites-cwd").createDirectories()
+
+          val (purls, printed, warned) = capturing(
+            slice("callsites", dir, other, "--reuse-atom", "--bom-file", sbom.pathAsString)
+          )
+          purls.map(_.contains("pkg:npm/axios@3.0.0")) shouldBe Right(true)
+          ((printed + warned) should not).include("built again")
+          (warned should not).include("is not used")
+
+          // the BOM callsites left in the atom did not tag it, so reachables still rebuilds
+          val (_, rebuilt, _) = capturing(
+            slice("reachables", dir, dir, "--reuse-atom", "--bom-file", sbom.pathAsString)
+          )
+          rebuilt should include("built again")
+      }
+
+      "not build the atom again for an export with another BOM" in {
+          requireAstgen()
+          val dir   = project("export-reuse")
+          val first = (workspace / "first-export.cdx.json").overwrite(bom("pkg:npm/axios@1.0.0"))
+          val next  = (workspace / "next-export.cdx.json").overwrite(bom("pkg:npm/axios@2.0.0"))
+          reachables(dir, "--bom-file", first.pathAsString).isRight shouldBe true
+
+          // the default input is the current directory, which is not the atom's source
+          val (result, printed, _) = capturing(
+            Atom.run(Array(
+              "export",
+              "-l",
+              "js",
+              "-o",
+              (workspace / "export-reuse.atom").pathAsString,
+              "--export-dir",
+              (workspace / "export-out").pathAsString,
+              "--bom-file",
+              next.pathAsString,
+              dir.pathAsString
+            ))
+          )
+          result.isRight shouldBe true
+          (printed should not).include("built again")
+          slice("reachables", dir, dir, "--reuse-atom").map(
+            _.contains("pkg:npm/axios@1.0.0")
+          ) shouldBe Right(true)
       }
   }
 end BomOptionsTests

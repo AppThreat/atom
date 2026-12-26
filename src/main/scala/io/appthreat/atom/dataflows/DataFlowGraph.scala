@@ -15,9 +15,11 @@ private class DataFlowGraph(nodes: Set[Option[DFNode]]):
   def paths: Set[Path] =
     implicit val finalSet: mutable.Set[Path] = mutable.Set.empty
     implicit val nMap: Map[Long, DFNode]     = nodes.map(x => x.get.id -> x.get).toMap
-    nodes.foreach { n =>
-      val currPath = List(n.get.id)
-      follow(currPath, n.get.out.flatMap(nMap.get))
+    // Which of two overlapping paths is kept depends on the order they are found in, so the nodes
+    // are walked by id, not in the order of a hash set
+    nodes.toSeq.flatten.sortBy(_.id).foreach { n =>
+      val currPath = List(n.id)
+      follow(currPath, n.out.flatMap(nMap.get))
     }
     finalSet.toSet
 
@@ -41,7 +43,7 @@ private class DataFlowGraph(nodes: Set[Option[DFNode]]):
     nMap: Map[Long, DFNode],
     finalSet: mutable.Set[Path]
   ): Unit =
-      outNodes.foreach { x =>
+      outNodes.toSeq.sortBy(_.id).foreach { x =>
         val path  = currPath :+ x.id
         val queue = x.out.filterNot(currPath.contains)
         if queue.isEmpty then
