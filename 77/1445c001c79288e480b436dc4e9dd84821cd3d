@@ -1,0 +1,35 @@
+build.sbt
+  s_c2b70952bd4137::t_20c0cff7b22f7d 25-32,34-37,108-109,169,200-201,209
+project/Environment.scala
+  s_6d9b79d23cc192::t_e460d9ee3a8eeb 3,5-6,8,10-11,13,15-19,21-26
+project/GithubPackages.scala
+  s_6d9b79d23cc192::t_5d0d576a7fd878 12,14-16,18-22,24-25,27-43
+project/Projects.scala
+  s_6d9b79d23cc192::t_88b388760aaa93 2-3
+project/Versions.scala
+  s_6d9b79d23cc192::t_bb8bc8a51dff10 1-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "771445c001c79288e480b436dc4e9dd84821cd3d",
+  "prompts": {},
+  "sessions": {
+    "s_6d9b79d23cc192": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e8d1701a-3470-493a-83d2-bf94a6da4961",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_c2b70952bd4137": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9c471f68-c3d9-42aa-a7ed-e3dd8624eccd",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
