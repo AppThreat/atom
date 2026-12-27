@@ -59,7 +59,7 @@ Usage: atom [parsedeps|data-flow|usages|callsites|reachables|memory-safety|expor
   --with-data-deps         generate the atom with data-dependencies - defaults to `false`
   --remove-atom            do not persist the atom file - defaults to `false`
   -x, --export-atom        export the atom file with data-dependencies to graphml - defaults to `false`
-  --reuse-atom             reuse existing atom file - defaults to `false`. The memory-safety command reuses an atom any command built: when the atom carries no memory-safety overlay tags, the overlay runs over the loaded graph in memory and the atom file itself is not changed.
+  --reuse-atom             reuse existing atom file - defaults to `false`. The memory-safety command reuses an atom any command built: when the atom carries no memory-safety overlay tags, the overlay runs over the loaded graph in memory and the atom file itself is not changed. reachables and data-flow build an atom made with other BOMs than those given with --bom-file or --bom-dir again from its source, which has to be the input.
   --export-dir <value>     export directory. Default: atom-exports
   --export-format <value>  export format graphml or dot. Default: graphml
   --config <value>         path to a JSON config file with frontend options and settings for the export and algorithms commands. An empty file sets nothing.
@@ -645,6 +645,33 @@ reports the same picture: tools found inside the analysed input are excluded fro
 vendored copy cannot make a version report claim a different atom-tools or Scala than the one that
 ran.
 
+## Scanning a read-only source
+
+atom can analyse a source tree that it may not write to, such as a read-only volume. Name every
+output outside the tree:
+
+```bash
+atom reachables -l python --bom-file /work/out/bom.json --cache-dir /work/cache \
+  -o /work/out/app.atom -s /work/out/reachables.json /src/project
+```
+
+- `-o` names the atom and `-s` the slices file. Without them both are written to the current
+  directory. A run started inside the read-only tree with only `-o` writes the slices file, and
+  the export directory, beside the atom. Give `export` and `algorithms` their `--out` as well.
+- `--cache-dir` names the directory for the AST caches. Without it the caches stay in
+  `<input>/.chen`: on a read-only tree nothing is cached there and the results are the same.
+  JavaScript, TypeScript and Ruby keep their caches in `<input>/.chen` whatever `--cache-dir`
+  says. Several projects can share one cache directory.
+- `--bom-file` or `--bom-dir` passes a BOM kept outside the tree, with the same results as a
+  `bom.json` inside it. `reachables` and `data-flow` with `--reuse-atom` build an atom that was
+  made with another BOM, or with none, again. Pass the source the atom was built from as the
+  input: with any other input they warn that the BOM is not used and keep the atom's purls.
+- `usages --extract-endpoints` writes the OpenAPI file beside the slices file, or in
+  `ATOM_TOOLS_WORK_DIR`.
+- Build tools write into the project they build. `--no-build-tools` keeps Maven, Gradle and
+  scalasem from running. scalasem is also skipped, with a message, when its work directory cannot
+  be written: set `ATOM_SCALASEM_WORK_DIR` to a writable copy of the project to have its report.
+
 ## Environment variables
 
 | Variable                                | Description                                                                                                                                                                                                  |
@@ -667,7 +694,7 @@ ran.
 | **CHEN_ASTGEN_OUT**                     | Existing astgen output directory. Improves performance for JavaScript, TypeScript, and Flow during repeated invocations by reusing existing AST json data.                                                   |
 | **ATOM_TOOLS_OPENAPI_FORMAT**           | OpenAPI format for atom-tools. Default: `openapi3.1.0`; alternative: `openapi3.0.1`.                                                                                                                         |
 | **ATOM_TOOLS_OPENAPI_FILENAME**         | Output file name for the `--extract-endpoints` OpenAPI conversion. Default: `<language>-openapi.json` in the working directory.                                                                              |
-| **ATOM_TOOLS_WORK_DIR**                 | Working directory for atom-tools. Defaults to atom input path.                                                                                                                                               |
+| **ATOM_TOOLS_WORK_DIR**                 | Working directory for atom-tools. Defaults to the directory of `-s`, else of `-o`, else the input.                                                                                                           |
 | **ATOM_SCALASEM_WORK_DIR**              | Working directory for scalasem. Defaults to atom input path.                                                                                                                                                 |
 | **ATOM_SCALASEM_REUSE**                 | Set to `true` to reuse an existing scalasem version 2 report of the same project instead of running scalasem again.                                                                                          |
 | **ATOM_SCALASEM_SLICES_FILE**           | scalasem report path; a relative path resolves against the scalasem work directory. When unset, the report is written beside the `-s` slices file, else beside the `-o` atom file, else into the input path. |
