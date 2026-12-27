@@ -177,9 +177,12 @@ The point releases after 4.0.0 changed behavior tools that drive atom should kno
 - With `--include-crypto`, atom 4.0.14 reports an algorithm that reaches no operation in the analysed
   code, such as `SHA1()` kept in a class attribute or a `Cipher` that is only stored or returned, as
   a flow of one node.
+- A PHP file with a string literal whose bytes are not valid UTF-8, such as `"\x80"`, is no longer
+  missing from the atom of a small project. This needs atom-parsetools 2.0.12, which the container
+  images include.
 
 ## Requirements
 
 atom 4.0 needs Java 23 or later (the native images need none), and atom-parsetools 2.x for
-JavaScript, TypeScript, PHP and Ruby. The container images include atom-parsetools 2.0.11 and, in
+JavaScript, TypeScript, PHP and Ruby. The container images include atom-parsetools 2.0.12 and, in
 `atom` and `atom-sle`, edga 0.4.0.
