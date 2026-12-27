@@ -111,9 +111,6 @@ jobs:
           distribution: 'temurin'
           java-version: ${{ matrix.java-version }}
       - uses: sbt/setup-sbt@9491e4c02f17d1c7117b88ca1d882a6eb61c1895  # v1.6.1
-      - uses: coursier/setup-action@6eefb29fad2c9de9f52a5f2cef1154195c9d4609  # v3.1.1
-        with:
-          apps: scala3 scalac
       - name: "Install PHP"
         uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a  # 2.41.0
         with:
@@ -224,9 +221,6 @@ jobs:
           distribution: 'temurin'
           java-version: ${{ matrix.java-version }}
       - uses: sbt/setup-sbt@9491e4c02f17d1c7117b88ca1d882a6eb61c1895  # v1.6.1
-      - uses: coursier/setup-action@6eefb29fad2c9de9f52a5f2cef1154195c9d4609  # v3.1.1
-        with:
-          apps: scala3 scalac
       - uses: ./.github/actions/github-packages
       - name: build
         shell: pwsh

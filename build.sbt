@@ -134,6 +134,15 @@ createDistribution := Def.uncached {
     distributionFile
 }
 
+lazy val scalaCompilerClasspath =
+    taskKey[File]("Write the classpath of the Scala compiler for ci/native-smoke.sh")
+scalaCompilerClasspath := Def.uncached {
+    val classpathFile = file("target/scala-compiler.classpath")
+    val jars          = (atom / Compile / scalaInstance).value.allJars
+    IO.write(classpathFile, jars.mkString(java.io.File.pathSeparator))
+    classpathFile
+}
+
 ThisBuild / resolvers ++= Seq(
   Resolver.mavenLocal,
   githubPackagesResolver("appthreat", "chen"),

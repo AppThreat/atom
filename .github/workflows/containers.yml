@@ -85,9 +85,6 @@ jobs:
           distribution: 'temurin'
           java-version: '25'
       - uses: sbt/setup-sbt@9491e4c02f17d1c7117b88ca1d882a6eb61c1895  # v1.6.1
-      - uses: coursier/setup-action@6eefb29fad2c9de9f52a5f2cef1154195c9d4609  # v3.1.1
-        with:
-          apps: scala3 scalac
       - name: Use Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
