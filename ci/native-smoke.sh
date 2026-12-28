@@ -526,6 +526,33 @@ int copy(struct line *to, const char *from) {
 }
 EOF
 
+# CDT reports a problem in a C++ header through the message classes of Eclipse, whose initializers write
+# their fields by reflection. The native program left out every file with <iostream> on macOS.
+mkdir -p "$WORK/cpp" "$WORK/out/cpp-messages"
+cat > "$WORK/cpp/run.cpp" <<'EOF'
+#include <cstdlib>
+#include <iostream>
+
+int main(int argc, char **argv) {
+    if (argc < 2) return 1;
+    std::cout << argv[1] << std::endl;
+    return std::system(argv[1]);
+}
+EOF
+rc=0
+"$ATOM_BIN" usages -l cpp --parse-report "$WORK/out/cpp-messages/parse.json" -o "$WORK/out/cpp-messages/app.atom" \
+  -s "$WORK/out/cpp-messages/usages.json" "$WORK/cpp" > "$WORK/out/cpp-messages/log.txt" 2>&1 || rc=$?
+if [ "$rc" -eq 0 ] && grep -q '"name":"system"' "$WORK/out/cpp-messages/usages.json" &&
+  ! grep -q '"outcome":"\(unparsed\|dropped\)"' "$WORK/out/cpp-messages/parse.json" &&
+  ! grep -q 'NLS missing message' "$WORK/out/cpp-messages/log.txt"; then
+  echo "ok   cpp-messages"
+else
+  echo "FAIL cpp-messages: exit $rc"
+  grep -v '^WARNING' "$WORK/out/cpp-messages/log.txt" | head -5
+  head -c 600 "$WORK/out/cpp-messages/parse.json" 2> /dev/null || true
+  failures=$((failures + 1))
+fi
+
 # same <name> <language> <input> [tool]: the native program and the JVM write the same slice
 same() {
   local name="same-$1" lang="$2" input="$3" tool="${4:-}" out="$WORK/out/same-$1" kind rc=0
@@ -576,6 +603,7 @@ if [ -n "$ATOM_JVM" ]; then
   same jar jar "$WORK/jarin"
   same python python "$WORK/py"
   same c c "$WORK/c"
+  same cpp cpp "$WORK/cpp"
   same javascript js "$WORK/js" astgen
   same typescript ts "$WORK/ts" astgen
   same php php "$WORK/php" phpastgen

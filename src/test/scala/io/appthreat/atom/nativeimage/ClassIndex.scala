@@ -30,12 +30,15 @@ final case class ClassInfo(
   */
 final case class ConstantSite(caller: String, kind: String, owner: String, member: String)
 
-/** The classes, `META-INF/services` files and bundled resources of a classpath. */
+/** The classes, `META-INF/services` files and bundled resources of a classpath. `resources` are
+  * those of the chen and atom jars, `properties` the property files of every jar.
+  */
 final case class ClassIndex(
   classes: Map[String, ClassInfo],
   sites: List[ConstantSite],
   services: Map[String, List[String]],
-  resources: Map[String, List[String]]
+  resources: Map[String, List[String]],
+  properties: Set[String] = Set.empty
 ):
 
   /** The packages that the classes of the classpath belong to. */
@@ -67,10 +70,11 @@ object ClassIndex:
     * winning as it does for a class loader.
     */
   def build(classpath: List[Path]): ClassIndex =
-    val classes   = mutable.LinkedHashMap.empty[String, ClassInfo]
-    val sites     = mutable.ArrayBuffer.empty[ConstantSite]
-    val services  = mutable.TreeMap.empty[String, List[String]]
-    val resources = mutable.TreeMap.empty[String, List[String]]
+    val classes    = mutable.LinkedHashMap.empty[String, ClassInfo]
+    val sites      = mutable.ArrayBuffer.empty[ConstantSite]
+    val services   = mutable.TreeMap.empty[String, List[String]]
+    val resources  = mutable.TreeMap.empty[String, List[String]]
+    val properties = mutable.TreeSet.empty[String]
 
     def addClass(bytes: Array[Byte]): Unit =
       val reader = ClassReader(bytes)
@@ -142,11 +146,12 @@ object ClassIndex:
           val bundled = names.filterNot(n =>
               n.endsWith(".class") || n.startsWith("META-INF/") || n.endsWith(".tasty")
           )
+          properties ++= bundled.filter(_.endsWith(".properties"))
           if names.exists(n => n.startsWith("io/appthreat/") && n.endsWith(".class")) then
             bundled.foreach(n => resources(n) = List(path.getFileName.toString))
         }
     end for
-    ClassIndex(classes.toMap, sites.toList, services.toMap, resources.toMap)
+    ClassIndex(classes.toMap, sites.toList, services.toMap, resources.toMap, properties.toSet)
   end build
 
   /** Finds the constant-argument reflective calls of one method. Only the instruction sequences

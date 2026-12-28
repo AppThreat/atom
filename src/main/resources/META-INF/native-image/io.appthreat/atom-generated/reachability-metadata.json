@@ -6155,9 +6155,219 @@
     },
     {
       "condition" : {
+        "typeReached" : "org.eclipse.cdt.core.formatter.Messages"
+      },
+      "type" : "org.eclipse.cdt.core.formatter.Messages",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.cdt.core.index.export.Messages"
+      },
+      "type" : "org.eclipse.cdt.core.index.export.Messages",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.cdt.core.resources.Messages"
+      },
+      "type" : "org.eclipse.cdt.core.resources.Messages",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.cdt.core.templateengine.Messages"
+      },
+      "type" : "org.eclipse.cdt.core.templateengine.Messages",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.cdt.core.templateengine.process.Messages"
+      },
+      "type" : "org.eclipse.cdt.core.templateengine.process.Messages",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.cdt.doxygen.internal.core.DoxygenCoreMessages"
+      },
+      "type" : "org.eclipse.cdt.doxygen.internal.core.DoxygenCoreMessages",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.cdt.internal.core.Messages"
+      },
+      "type" : "org.eclipse.cdt.internal.core.Messages",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.cdt.internal.core.build.Messages"
+      },
+      "type" : "org.eclipse.cdt.internal.core.build.Messages",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.cdt.internal.core.cdtvariables.Messages"
+      },
+      "type" : "org.eclipse.cdt.internal.core.cdtvariables.Messages",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.cdt.internal.core.dom.rewrite.changegenerator.ChangeGeneratorMessages"
+      },
+      "type" : "org.eclipse.cdt.internal.core.dom.rewrite.changegenerator.ChangeGeneratorMessages",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.cdt.internal.core.index.Messages"
+      },
+      "type" : "org.eclipse.cdt.internal.core.index.Messages",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.cdt.internal.core.index.provider.Messages"
+      },
+      "type" : "org.eclipse.cdt.internal.core.index.provider.Messages",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.cdt.internal.core.pdom.Messages"
+      },
+      "type" : "org.eclipse.cdt.internal.core.pdom.Messages",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.cdt.internal.core.pdom.export.Messages"
+      },
+      "type" : "org.eclipse.cdt.internal.core.pdom.export.Messages",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.cdt.internal.core.pdom.indexer.Messages"
+      },
+      "type" : "org.eclipse.cdt.internal.core.pdom.indexer.Messages",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.cdt.internal.core.resources.Messages"
+      },
+      "type" : "org.eclipse.cdt.internal.core.resources.Messages",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.core.internal.content.ContentMessages"
+      },
+      "type" : "org.eclipse.core.internal.content.ContentMessages",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.core.internal.expressions.ExpressionMessages"
+      },
+      "type" : "org.eclipse.core.internal.expressions.ExpressionMessages",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.core.internal.filesystem.Messages"
+      },
+      "type" : "org.eclipse.core.internal.filesystem.Messages",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.core.internal.jobs.JobMessages"
+      },
+      "type" : "org.eclipse.core.internal.jobs.JobMessages",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.core.internal.preferences.PrefsMessages"
+      },
+      "type" : "org.eclipse.core.internal.preferences.PrefsMessages",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.core.internal.registry.RegistryMessages"
+      },
+      "type" : "org.eclipse.core.internal.registry.RegistryMessages",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.core.internal.resources.undo.snapshot.ResourceSnapshotMessages"
+      },
+      "type" : "org.eclipse.core.internal.resources.undo.snapshot.ResourceSnapshotMessages",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.core.internal.runtime.CommonMessages"
+      },
+      "type" : "org.eclipse.core.internal.runtime.CommonMessages",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
         "typeReached" : "org.eclipse.core.internal.runtime.LocalizationUtils"
       },
       "type" : "org.eclipse.core.internal.runtime.CommonMessages"
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.core.internal.runtime.Messages"
+      },
+      "type" : "org.eclipse.core.internal.runtime.Messages",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.core.internal.utils.Messages"
+      },
+      "type" : "org.eclipse.core.internal.utils.Messages",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.equinox.internal.app.Messages"
+      },
+      "type" : "org.eclipse.equinox.internal.app.Messages",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.osgi.internal.messages.Msg"
+      },
+      "type" : "org.eclipse.osgi.internal.messages.Msg",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.osgi.internal.signedcontent.SignedContentMessages"
+      },
+      "type" : "org.eclipse.osgi.internal.signedcontent.SignedContentMessages",
+      "allDeclaredFields" : true
+    },
+    {
+      "condition" : {
+        "typeReached" : "org.eclipse.osgi.util.NLS"
+      },
+      "type" : "org.eclipse.osgi.util.NLS",
+      "allDeclaredFields" : true
     },
     {
       "condition" : {
@@ -6984,6 +7194,96 @@
     },
     {
       "glob" : "memory-apis.json"
+    },
+    {
+      "glob" : "org/eclipse/cdt/core/formatter/Messages.properties"
+    },
+    {
+      "glob" : "org/eclipse/cdt/core/index/export/Messages.properties"
+    },
+    {
+      "glob" : "org/eclipse/cdt/core/resources/Messages.properties"
+    },
+    {
+      "glob" : "org/eclipse/cdt/core/templateengine/Messages.properties"
+    },
+    {
+      "glob" : "org/eclipse/cdt/core/templateengine/process/Messages.properties"
+    },
+    {
+      "glob" : "org/eclipse/cdt/doxygen/internal/core/DoxygenCoreMessages.properties"
+    },
+    {
+      "glob" : "org/eclipse/cdt/internal/core/CCorePluginResources.properties"
+    },
+    {
+      "glob" : "org/eclipse/cdt/internal/core/Messages.properties"
+    },
+    {
+      "glob" : "org/eclipse/cdt/internal/core/build/messages.properties"
+    },
+    {
+      "glob" : "org/eclipse/cdt/internal/core/cdtvariables/Messages.properties"
+    },
+    {
+      "glob" : "org/eclipse/cdt/internal/core/dom/rewrite/changegenerator/ChangeGeneratorMessages.properties"
+    },
+    {
+      "glob" : "org/eclipse/cdt/internal/core/index/Messages.properties"
+    },
+    {
+      "glob" : "org/eclipse/cdt/internal/core/index/provider/Messages.properties"
+    },
+    {
+      "glob" : "org/eclipse/cdt/internal/core/pdom/Messages.properties"
+    },
+    {
+      "glob" : "org/eclipse/cdt/internal/core/pdom/export/Messages.properties"
+    },
+    {
+      "glob" : "org/eclipse/cdt/internal/core/pdom/indexer/Messages.properties"
+    },
+    {
+      "glob" : "org/eclipse/cdt/internal/core/resources/Messages.properties"
+    },
+    {
+      "glob" : "org/eclipse/core/internal/content/messages.properties"
+    },
+    {
+      "glob" : "org/eclipse/core/internal/expressions/ExpressionMessages.properties"
+    },
+    {
+      "glob" : "org/eclipse/core/internal/filesystem/messages.properties"
+    },
+    {
+      "glob" : "org/eclipse/core/internal/jobs/messages.properties"
+    },
+    {
+      "glob" : "org/eclipse/core/internal/preferences/messages.properties"
+    },
+    {
+      "glob" : "org/eclipse/core/internal/registry/messages.properties"
+    },
+    {
+      "glob" : "org/eclipse/core/internal/resources/undo/snapshot/ResourceSnapshotMessages.properties"
+    },
+    {
+      "glob" : "org/eclipse/core/internal/runtime/commonMessages.properties"
+    },
+    {
+      "glob" : "org/eclipse/core/internal/runtime/messages.properties"
+    },
+    {
+      "glob" : "org/eclipse/core/internal/utils/messages.properties"
+    },
+    {
+      "glob" : "org/eclipse/equinox/internal/app/messages.properties"
+    },
+    {
+      "glob" : "org/eclipse/osgi/internal/messages/ExternalMessages.properties"
+    },
+    {
+      "glob" : "org/eclipse/osgi/internal/signedcontent/SignedContentMessages.properties"
     },
     {
       "glob" : "php.ini"
