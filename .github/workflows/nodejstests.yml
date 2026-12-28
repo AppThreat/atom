@@ -43,7 +43,7 @@ jobs:
       matrix:
         # macOS runners are scarce; pr.yml's macOS leg covers macOS
         os: [ubuntu-24.04, ubuntu-24.04-arm]
-        java-version: ['25']
+        java-version: ['27']
         node-version: ['26.x']
         ruby: ["4.0.10"]
     runs-on: ${{ matrix.os }}
@@ -166,8 +166,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # pull requests try both jvms, the merge queue the required one
-        java-version: ${{ fromJSON(github.event_name == 'merge_group' && '["25"]' || '["23", "25"]') }}
+        # the oldest jvm atom supports and the newest one
+        java-version: ['23', '27']
         node-version: ['26.x']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1

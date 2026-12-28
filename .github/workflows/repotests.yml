@@ -41,12 +41,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # the required jvm on Linux and Windows; pull requests also try the other jvms there, the
-        # merge queue runs the required one only. macOS runners are scarce: pr.yml's macOS leg
-        # runs the unit tests, and the repo scans run on Linux and Windows only.
+        # the oldest jvm atom supports and the newest one. macOS runners are scarce: pr.yml's macOS
+        # leg runs the unit tests, and the repo scans run on Linux and Windows only.
         os: [ubuntu-24.04, ubuntu-24.04-arm, windows-latest]
-        java-version: ['25']
-        include: ${{ fromJSON(github.event_name == 'merge_group' && '[]' || '[{"os":"ubuntu-24.04","java-version":"23"},{"os":"ubuntu-24.04","java-version":"26"},{"os":"ubuntu-24.04-arm","java-version":"23"},{"os":"ubuntu-24.04-arm","java-version":"26"},{"os":"windows-latest","java-version":"23"},{"os":"windows-latest","java-version":"26"}]') }}
+        java-version: ['23', '27']
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
