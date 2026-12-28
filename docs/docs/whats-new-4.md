@@ -199,6 +199,19 @@ The point releases after 4.0.0 changed behavior tools that drive atom should kno
   missing from the atom, because g++ and clang++ reject that conversion. The code around it is kept.
 - atom 4.0.15 no longer leaves out C++ files in the native binary when the parser reports a problem in
   a header. On macOS, that was every file that includes `<iostream>`.
+- atom 4.0.15, built on chen 4.0.21, follows imports that name the emitted file, such as
+  `import { seal } from "./seal.js"` for `seal.ts`. TypeScript projects that compile to ES modules
+  write them so, and their flows used to stop at each import. Members of a module object
+  (`import * as h`, `const h = require("./hash")`), of a default exported object and of a relative
+  dynamic `import()` reach the project's own functions too.
+- A flow into the response of an Express handler names the `express` package again when
+  `@types/express` is installed. atom 4.0.14 had lost it.
+- WebCrypto calls are tagged however the project names `crypto.subtle`, and so are the calls of
+  `crypto-js`, `node-forge`, `tweetnacl`, `@noble/*`, `@node-rs/bcrypt`, `@node-rs/argon2` and
+  `bcrypt-ts`. An algorithm given through a constant of the same file is a `crypto-algorithm`.
+- With `--include-crypto`, a JavaScript or TypeScript crypto operation that no framework input
+  reaches is reported with the flows from the parameters of exported functions, which are the entry
+  points of a library. The slices of a cryptographic library become much larger.
 
 ## Requirements
 
