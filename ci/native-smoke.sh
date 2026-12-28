@@ -2,8 +2,8 @@
 # Smoke test a native atom binary on the JVM bytecode languages (#271).
 #
 # The native image has no jrt:/ file system, so the jar, jimple and scala frontends read the JDK
-# classes from an installed JDK's lib/modules. This builds a small jar and class directory (and a
-# Scala 3 one when scalac is on PATH), then checks, for each language, that atom exits 0 and writes
+# classes from an installed JDK's lib/modules. This builds a small jar and class directory, and a
+# Scala 3 class directory, then checks, for each language, that atom exits 0 and writes
 # a usages slice that resolves JDK calls. It also checks JDK discovery through PATH alone and the
 # no-JDK fallback, and that the Python, Java (Lombok), JavaScript and TypeScript source
 # frontends keep files whose AST classes they look up by name, and that every graph export format
@@ -19,6 +19,9 @@
 #   phpastgen  on PATH for the PHP reachables check (a 2.x generator from
 #              @appthreat/atom-parsetools); without it the check fails under CI and is skipped
 #              elsewhere
+#   target/scala-compiler.classpath
+#              the Scala 3 compiler sbt builds atom with, written by `sbt scalaCompilerClasspath`;
+#              without it the script fails under CI and tests -l scala on Java classes elsewhere
 
 set -euo pipefail
 
@@ -61,23 +64,26 @@ EOF
 "$JAVAC" -g -d "$WORK/classes" "$WORK/src/demo/Main.java"
 "$JAR" cf "$WORK/jarin/app.jar" -C "$WORK/classes" .
 
-# The reproducer from #271, when a Scala 3 compiler is available.
+# The reproducer from #271, compiled with the Scala 3 compiler that sbt downloaded.
 SCALA_INPUT="$WORK/classes"
-if command -v scalac > /dev/null 2>&1; then
-  mkdir -p "$WORK/scala"
-  cat > "$WORK/scala/Main.scala" <<'EOF'
+SCALA_CLASSPATH_FILE="$(cd "$(dirname "$0")/.." && pwd)/target/scala-compiler.classpath"
+if [ -s "$SCALA_CLASSPATH_FILE" ]; then
+  SCALA_INPUT="$WORK/scala"
+  mkdir -p "$SCALA_INPUT"
+  cat > "$SCALA_INPUT/Main.scala" <<'EOF'
 import java.security.MessageDigest
 
 object Main:
   def main(args: Array[String]): Unit =
     println(MessageDigest.getInstance("SHA-256").digest(args.mkString.getBytes).length)
 EOF
-  if scalac -d "$WORK/scala" "$WORK/scala/Main.scala" > "$WORK/scalac.log" 2>&1; then
-    SCALA_INPUT="$WORK/scala"
-  else
-    echo "scalac failed; testing -l scala on the Java classes instead"
-    cat "$WORK/scalac.log"
-  fi
+  "$JAVA_HOME/bin/java" -cp "$(cat "$SCALA_CLASSPATH_FILE")" dotty.tools.dotc.Main -usejavacp \
+    -d "$SCALA_INPUT" "$SCALA_INPUT/Main.scala"
+elif [ -n "${CI:-}" ]; then
+  echo "FAIL $SCALA_CLASSPATH_FILE is missing; run sbt scalaCompilerClasspath first"
+  exit 1
+else
+  echo "skip the Scala 3 classes: run sbt scalaCompilerClasspath to test them"
 fi
 
 # check <name> <language> <input> <expected call> [env words...] [-- atom args...]

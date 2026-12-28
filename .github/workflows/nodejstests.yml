@@ -43,7 +43,7 @@ jobs:
       matrix:
         # macOS runners are scarce; pr.yml's macOS leg covers macOS
         os: [ubuntu-24.04, ubuntu-24.04-arm]
-        java-version: ['25']
+        java-version: ['27']
         node-version: ['26.x']
         ruby: ["4.0.10"]
     runs-on: ${{ matrix.os }}
@@ -111,9 +111,6 @@ jobs:
           distribution: 'temurin'
           java-version: ${{ matrix.java-version }}
       - uses: sbt/setup-sbt@9491e4c02f17d1c7117b88ca1d882a6eb61c1895  # v1.6.1
-      - uses: coursier/setup-action@6eefb29fad2c9de9f52a5f2cef1154195c9d4609  # v3.1.1
-        with:
-          apps: scala3 scalac
       - name: "Install PHP"
         uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a  # 2.41.0
         with:
@@ -169,8 +166,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # pull requests try both jvms, the merge queue the required one
-        java-version: ${{ fromJSON(github.event_name == 'merge_group' && '["25"]' || '["23", "25"]') }}
+        # the oldest jvm atom supports and the newest one
+        java-version: ['23', '27']
         node-version: ['26.x']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -224,9 +221,6 @@ jobs:
           distribution: 'temurin'
           java-version: ${{ matrix.java-version }}
       - uses: sbt/setup-sbt@9491e4c02f17d1c7117b88ca1d882a6eb61c1895  # v1.6.1
-      - uses: coursier/setup-action@6eefb29fad2c9de9f52a5f2cef1154195c9d4609  # v3.1.1
-        with:
-          apps: scala3 scalac
       - uses: ./.github/actions/github-packages
       - name: build
         shell: pwsh

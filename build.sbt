@@ -22,19 +22,19 @@ libraryDependencies ++= Seq(
     ExclusionRule(organization = "org.eclipse.platform", name = "org.eclipse.jface"),
     ExclusionRule(organization = "org.eclipse.platform", name = "org.eclipse.jface.text")
   ),
-  "io.appthreat"  %% "edg2atom"          % Versions.chen,
-  "io.appthreat"  %% "dataflowengineoss" % Versions.chen,
-  "io.appthreat"  %% "pysrc2cpg"         % Versions.chen,
-  "io.appthreat"  %% "javasrc2cpg"       % Versions.chen,
-  "io.appthreat"  %% "jssrc2cpg"         % Versions.chen,
-  "io.appthreat"  %% "jimple2cpg"        % Versions.chen,
-  "io.appthreat"  %% "php2atom"          % Versions.chen,
-  "io.appthreat"  %% "ruby2atom"         % Versions.chen,
+  "io.appthreat" %% "edg2atom"          % Versions.chen,
+  "io.appthreat" %% "dataflowengineoss" % Versions.chen,
+  "io.appthreat" %% "pysrc2cpg"         % Versions.chen,
+  "io.appthreat" %% "javasrc2cpg"       % Versions.chen,
+  "io.appthreat" %% "jssrc2cpg"         % Versions.chen,
+  "io.appthreat" %% "jimple2cpg"        % Versions.chen,
+  "io.appthreat" %% "php2atom"          % Versions.chen,
+  "io.appthreat" %% "ruby2atom"         % Versions.chen,
   // `atom export --format neo4jcsv` writes through scala-csv, which the chen artifacts exclude
-  "com.github.tototoshi" %% "scala-csv" % "2.0.0",
-  ("io.appthreat" %% "semanticcpg"       % Versions.chen % Test).classifier("tests"),
-  ("io.appthreat" %% "x2cpg"             % Versions.chen % Test).classifier("tests"),
-  ("io.appthreat" %% "pysrc2cpg"         % Versions.chen % Test).classifier("tests"),
+  "com.github.tototoshi" %% "scala-csv"   % "2.0.0",
+  ("io.appthreat"        %% "semanticcpg" % Versions.chen % Test).classifier("tests"),
+  ("io.appthreat"        %% "x2cpg"       % Versions.chen % Test).classifier("tests"),
+  ("io.appthreat"        %% "pysrc2cpg"   % Versions.chen % Test).classifier("tests"),
   // the memory-safety overlay is C/C++ only, so its command needs a C fixture to test against
   ("io.appthreat" %% "c2cpg"     % Versions.chen % Test).classifier("tests"),
   "org.scalatest" %% "scalatest" % "3.2.20"      % Test,
@@ -105,7 +105,8 @@ enablePlugins(JavaAppPackaging, ClasspathJarPlugin, GraalVMNativeImagePlugin)
 
 // sbt 2 moves `target` to target/out/jvm/scala-<version>/atom; atom.sh, CI and the release
 // scripts expect the staged app and the native image where sbt 1 put them
-Universal / UniversalPlugin.autoImport.stagingDirectory := baseDirectory.value / "target" / "universal" / "stage"
+Universal / UniversalPlugin.autoImport.stagingDirectory := baseDirectory
+    .value / "target" / "universal" / "stage"
 GraalVMNativeImage / target := baseDirectory.value / "target" / "graalvm-native-image"
 
 ThisBuild / licenses := List("MIT" -> uri("https://opensource.org/license/MIT"))
@@ -131,6 +132,15 @@ createDistribution := Def.uncached {
     IO.copyFile(fileConverter.value.toPath(zip).toFile, distributionFile)
     println(s"created distribution - resulting files: $distributionFile")
     distributionFile
+}
+
+lazy val scalaCompilerClasspath =
+    taskKey[File]("Write the classpath of the Scala compiler for ci/native-smoke.sh")
+scalaCompilerClasspath := Def.uncached {
+    val classpathFile = file("target/scala-compiler.classpath")
+    val jars          = (atom / Compile / scalaInstance).value.allJars
+    IO.write(classpathFile, jars.mkString(java.io.File.pathSeparator))
+    classpathFile
 }
 
 ThisBuild / resolvers ++= Seq(
@@ -165,7 +175,7 @@ lazy val runtimeClasspathFile = taskKey[File]("Write the runtime classpath, one 
 runtimeClasspathFile := Def.uncached {
     val converter = fileConverter.value
     val target    = baseDirectory.value / "target" / "runtime-classpath.txt"
-    val paths = (Runtime / fullClasspath).value.map(a => converter.toPath(a.data).toString)
+    val paths     = (Runtime / fullClasspath).value.map(a => converter.toPath(a.data).toString)
     IO.write(target, paths.mkString("", "\n", "\n"))
     target
 }
@@ -196,7 +206,8 @@ credentials +=
 
 // GraalVM CE builds are released under version 2 of the GNU General Public License with the "Classpath" Exception (GPLv2+CPE)
 val libcOptions =
-    if (sys.env.getOrElse("ATOM_GRAALVM_LIBC", "glibc") == "musl") Seq("--libc=musl") else Seq.empty
+    if sys.env.getOrElse("ATOM_GRAALVM_LIBC", "glibc") == "musl" then Seq("--libc=musl")
+    else Seq.empty
 // Native Image on Windows moves the stack pointer down by a whole frame, or by a whole resumed
 // virtual-thread continuation, without touching the guard pages, and the default exe header
 // commits only 4096 bytes for each thread stack. A write past the committed part then faults with
@@ -204,7 +215,7 @@ val libcOptions =
 // reservation is the default and stays. See https://github.com/oracle/graal/issues/12764
 // This is an MSVC linker option, so it must not reach Linux or macOS builds.
 val windowsLinkerOptions =
-    if (sys.props.getOrElse("os.name", "").toLowerCase.contains("windows"))
+    if sys.props.getOrElse("os.name", "").toLowerCase.contains("windows") then
       Seq("-H:NativeLinkerOption=/STACK:1048576,524288")
     else Seq.empty
 val niOpt   = sys.env.getOrElse("ATOM_NI_OPT", "-O2")
