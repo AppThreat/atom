@@ -123,7 +123,8 @@ object ReachableSlicing:
           if tagged.nonEmpty then tagged
           else
             val cacheDir =
-                Option(new JFile(outputBasePath).getAbsoluteFile.getParent).getOrElse(".")
+                if config.cacheDir.nonEmpty then config.cacheDir
+                else Option(new JFile(outputBasePath).getAbsoluteFile.getParent).getOrElse(".")
             FlowSummaryComputer.loadOrCompute(atom, cacheDir, semantics)
         else Map.empty
     context = EngineContext(

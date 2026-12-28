@@ -104,7 +104,9 @@ def calculateReachableSliceAndPersist(
       val tagged = FlowSummaryTags.fromCpg(atom)
       if tagged.nonEmpty then tagged
       else
-        val cacheDir = Option(new JFile(outputBasePath).getAbsoluteFile.getParent).getOrElse(".")
+        val cacheDir =
+            if config.cacheDir.nonEmpty then config.cacheDir // --cache-dir
+            else Option(new JFile(outputBasePath).getAbsoluteFile.getParent).getOrElse(".")
         FlowSummaryComputer.loadOrCompute(atom, cacheDir, semantics)
     else Map.empty
 

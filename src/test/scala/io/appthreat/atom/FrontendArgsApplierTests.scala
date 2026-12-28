@@ -75,6 +75,19 @@ class FrontendArgsApplierTests extends AnyFunSuite with Matchers with Inside:
     )
     configured.cacheDir shouldBe "/tmp/ast-cache"
 
+  test("every frontend that caches takes the cache dir, and defaults to chen's own"):
+    val dir  = Map("ast-cache-dir" -> "/tmp/ast-cache")
+    val none = Map.empty[String, String]
+    def dirs(args: Map[String, String]): Seq[String] = Seq(
+      FrontendArgsApplier.applyC(CConfig().withInputPath(inputPath), args).cacheDir,
+      FrontendArgsApplier.applyJs(JSConfig().withInputPath(inputPath), args).cacheDir,
+      FrontendArgsApplier.applyPython(PyConfig().withInputPath(inputPath), args).cacheDir,
+      FrontendArgsApplier.applyPhp(PhpConfig().withInputPath(inputPath), args).cacheDir,
+      FrontendArgsApplier.applyRuby(RubyConfig().withInputPath(inputPath), args).cacheDir
+    )
+    dirs(dir).distinct shouldBe Seq("/tmp/ast-cache")
+    dirs(none).distinct shouldBe Seq("")
+
   test("applyJava forwards delombok and jdk options"):
     val args = Map(
       "delombok-mode"      -> "run-delombok",
