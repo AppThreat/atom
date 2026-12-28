@@ -37,7 +37,7 @@ read atom's output need to know.
 ## C and C++
 
 - **`--c-frontend cdt|edg|edg-fallback`** chooses the parser. `cdt`, the Eclipse CDT parser, is the
-  default. `edg` uses the EDG front end through [edga](https://github.com/AppThreat/edga) 0.4.0,
+  default. `edg` uses the EDG front end through [edga](https://github.com/AppThreat/edga) 0.4.2,
   which resolves overloads, templates, implicit conversions and object lifetimes as a compiler
   does; `edg-fallback` parses with CDT the units edga cannot export. `--edga-path` or `EDGA_PATH`
   name the binary. Later 4.0.x releases added `--c-build-contexts` for translation units a
@@ -185,4 +185,4 @@ The point releases after 4.0.0 changed behavior tools that drive atom should kno
 
 atom 4.0 needs Java 23 or later (the native images need none), and atom-parsetools 2.x for
 JavaScript, TypeScript, PHP and Ruby. The container images include atom-parsetools 2.0.12 and, in
-`atom` and `atom-sle`, edga 0.4.0.
+`atom` and `atom-sle`, edga 0.4.2.
