@@ -197,6 +197,8 @@ The point releases after 4.0.0 changed behavior tools that drive atom should kno
 - Graphs with many small nodes, such as those of large PHP projects, need much less memory.
 - With `--c-frontend edg` and edga 0.4.2, a C++ call that passes a `char **` as a `const char **` is
   missing from the atom, because g++ and clang++ reject that conversion. The code around it is kept.
+- atom 4.0.15 no longer leaves out C++ files in the native binary when the parser reports a problem in
+  a header. On macOS, that was every file that includes `<iostream>`.
 
 ## Requirements
 

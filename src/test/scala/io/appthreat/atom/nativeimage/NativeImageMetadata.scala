@@ -179,6 +179,9 @@ object NativeImageMetadata:
   private val NotBundled = Set("symlink-to-main.c", "callsites/gen-ruby-builtins.rb", "log4j2.xml")
   private val NotBundledPrefixes = List("testcode/", "symlink-to-testcode/")
 
+  /** The parent of the Eclipse classes that hold translated messages. */
+  val NlsRoot = "org.eclipse.osgi.util.NLS"
+
   val rules: List[Rule] = List(
     SubtypeRule(
       "javaparser-core",
@@ -225,6 +228,15 @@ object NativeImageMetadata:
       concreteFlags = Set("allDeclaredConstructors"),
       reachedBy = Some("org.h2.mvstore.type.MetaType")
     ),
+    SubtypeRule(
+      "org.eclipse.osgi and the Eclipse jars of c2cpg (chen)",
+      "NLS.initializeMessages, called by the initializer of a message class, writes each static " +
+          "field with Field.set. A field that is not registered ends the initializer with an " +
+          "error, and c2cpg then leaves out the C++ file that it was parsing",
+      NlsRoot,
+      flags = Set("allDeclaredFields"),
+      conditional = true
+    ),
     ServiceRule(
       "slf4j-api",
       "LoggerFactory.getServiceLoader loads the SLF4JServiceProvider that is on the classpath",
@@ -246,11 +258,22 @@ object NativeImageMetadata:
               (e.typeName, e.condition.getOrElse(""))
           )
 
-  /** The resource files the chen and atom jars bundle, which the frontends read by name. */
+  /** The property files with the texts of the Eclipse message classes, which lie beside them.
+    * Without its text a message says "NLS missing message".
+    */
+  def messageFiles(index: ClassIndex): List[String] =
+    val folders = index.subtypesOf(NlsRoot).filterNot(_.name == NlsRoot).map(c =>
+        c.name.substring(0, c.name.lastIndexOf('.')).replace('.', '/')
+    ).toSet
+    index.properties.toList.filter(f => folders(f.substring(0, f.lastIndexOf('/').max(0))))
+
+  /** The resource files the chen and atom jars bundle, which the frontends read by name, and the
+    * texts of the Eclipse messages.
+    */
   def generatedResources(index: ClassIndex): List[String] =
-      index.resources.keys.toList.filterNot(r =>
+      (index.resources.keys.toList.filterNot(r =>
           NotBundled(r) || NotBundledPrefixes.exists(r.startsWith)
-      ).sorted
+      ) ++ messageFiles(index)).distinct.sorted
 
   private val printer = Printer.spaces2
 

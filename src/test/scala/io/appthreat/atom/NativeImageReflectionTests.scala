@@ -185,6 +185,17 @@ class NativeImageReflectionTests extends AnyFunSuite with Matchers:
     noException should be thrownBy
         classOf[org.eclipse.core.runtime.Plugin].getDeclaredField("bundle")
 
+  test("every Eclipse message class is registered with its fields and has its texts in the image"):
+    // The initializer of such a class writes its static fields by reflection. CDT reaches one when
+    // it reports a problem of a C++ file, for example in <iostream> of macOS
+    val messages = index.subtypesOf(NativeImageMetadata.NlsRoot).map(_.name)
+        .filterNot(_ == NativeImageMetadata.NlsRoot)
+    messages should contain("org.eclipse.core.internal.runtime.CommonMessages")
+    messages.filterNot(registersDeclaredFields) shouldBe empty
+    NativeImageMetadata.messageFiles(index) should contain(
+      "org/eclipse/core/internal/runtime/commonMessages.properties"
+    )
+
   test("pruning keeps a traced entry unless a generated entry applies under the same condition"):
     import io.appthreat.atom.nativeimage.Entry
     val traced = Entry("a.B", fields = Set("x"))
