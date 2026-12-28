@@ -48,6 +48,7 @@ object ReachableSlicing:
   private val PARSE_TAG            = "parse"
   private val CRYPTO_GENERATE_TAG  = "crypto-generate"
   private val CRYPTO_ALGORITHM_TAG = "crypto-algorithm"
+  private val EXPORTED_TAG         = "exported"
   private val PURL_PREFIX          = "pkg.*"
 
   // The C default sink categories, fixed and ordered by what the reachables contract wants to
@@ -256,8 +257,24 @@ object ReachableSlicing:
     // Flows that live inside the instances of one template are the same finding
     // seen once per instantiation: one entry, naming every instantiation's
     // arguments.
+    val exportedFlows =
+        if !config.includeCryptoFlows || !JS_LANGUAGES.contains(language) then Vector.empty
+        else
+          exportedCryptoPaths(atom, canonicalFlows)
+              .filterNot(isLibrarySourcedFlow)
+              .filterNot(isSanitized(_, sanitizerCalls, sinkTagPattern))
+              .filterNot(passesThroughPredicate(_, predicateCalls))
+              .filterNot(passesThroughNeutralizer(_, neutralizerNodeIds))
+              .map(toSlice(_, sourceSinkTagPattern, renderedNodes))
+              .filter(_.flows.nonEmpty)
     val groupedFlows = groupInstanceFlows(canonicalFlows, instanceMethodsOf(atom)) ++
-        standaloneCryptoFlows(atom, config, canonicalFlows, sourceSinkTagPattern, renderedNodes)
+        exportedFlows ++ standaloneCryptoFlows(
+          atom,
+          config,
+          canonicalFlows ++ exportedFlows,
+          sourceSinkTagPattern,
+          renderedNodes
+        )
 
     // Chunks of an earlier run into the same path would otherwise survive next to fewer new ones,
     // and consumers that read `<base>_N.json` until the first gap would pick up stale flows.
@@ -283,6 +300,34 @@ object ReachableSlicing:
           case call: Call => call.tag.name.l.contains(CRYPTO_GENERATE_TAG)
           case _          => false
       }
+
+  /** The flows into the crypto operations that no framework input reaches from the parameters of
+    * exported functions, which are the entry points of a library. One flow for each operation and
+    * parameter, the shortest.
+    */
+  private def exportedCryptoPaths(atom: Cpg, flows: Vector[ReachableFlows]): Vector[Path] =
+    val reachedByInput = flows.iterator
+        .filter(_.flows.headOption.exists(_.tags.split(", ").contains(FRAMEWORK_INPUT_TAG)))
+        .flatMap(_.flows.iterator.map(_.id))
+        .toSet
+    val operations = atom.tag.nameExact(CRYPTO_GENERATE_TAG).call
+        .filterNot(_.method.isExternal)
+        .filterNot(call => reachedByInput.contains(call.id))
+        .l
+    lazy val parameters = atom.tag.nameExact(EXPORTED_TAG).method.internal.parameter
+        .filterNot(_.name == "this")
+        .l
+    if operations.isEmpty || parameters.isEmpty then Vector.empty
+    else
+      operations.iterator.reachableByFlows(parameters.iterator).l
+          .flatMap(fromLastSourceVisit)
+          .filter(_.elements.headOption.exists(_.isInstanceOf[MethodParameterIn]))
+          .groupBy(path => (path.elements.head.id(), path.elements.last.id()))
+          .values
+          .map(_.minBy(path => (path.elements.size, pathSignatureOf(path))))
+          .toVector
+          .sortBy(pathSignatureOf)
+  end exportedCryptoPaths
 
   /** A call tagged `crypto-algorithm` states an algorithm the project uses, whether or not the
     * algorithm reaches an operation inside the analysed code: `md5($data)` is both at once

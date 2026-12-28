@@ -9,17 +9,16 @@ import org.scalatest.wordspec.AnyWordSpec
   */
 class CryptoFlowTests extends AnyWordSpec with Matchers:
 
-  /** The code and line of the last node of each flow. */
-  private def ends(
+  /** The line and code of the nodes of each flow. */
+  private def flows(
     language: String,
-    fileName: String,
-    source: String,
+    sources: Map[String, String],
     crypto: Boolean = true
-  ): List[(Int, String)] =
+  ): List[List[(Int, String)]] =
     val dir = BFile.newTemporaryDirectory("atomCryptoFlows")
     try
       val src = (dir / "src").createDirectories()
-      (src / fileName).write(source)
+      sources.foreach((name, source) => (src / name).write(source))
       val slices = dir / "reachables.slices.json"
       val args = Array(
         "reachables",
@@ -36,12 +35,20 @@ class CryptoFlowTests extends AnyWordSpec with Matchers:
           Option.when(crypto)("--include-crypto")
       withClue("atom reachables failed: ")(Atom.run(args).isRight shouldBe true)
       ujson.read(slices.contentAsString).arr.toList.map { flow =>
-        val last = flow("flows").arr.last
-        last("lineNumber").num.toInt -> last("code").str
-      }.sorted
+          flow("flows").arr.toList.map(n => n("lineNumber").num.toInt -> n("code").str)
+      }
     finally dir.delete(swallowIOExceptions = true)
     end try
-  end ends
+  end flows
+
+  /** The code and line of the last node of each flow. */
+  private def ends(
+    language: String,
+    fileName: String,
+    source: String,
+    crypto: Boolean = true
+  ): List[(Int, String)] =
+      flows(language, Map(fileName -> source), crypto).map(_.last).sorted
 
   private val javascript =
       """const crypto = require("crypto");
@@ -95,6 +102,29 @@ class CryptoFlowTests extends AnyWordSpec with Matchers:
               |}
               |""".stripMargin
           ).map(_._1) should contain(7)
+      }
+
+      "start a flow at an exported function's parameter when no input reaches the operation" in {
+          ParserTools.astgenUnavailable.foreach(reason => cancel(reason))
+          val files = Map(
+            "seal.ts" ->
+                """export async function seal(data: Uint8Array, key: CryptoKey) {
+                  |  return crypto.subtle.encrypt({ name: 'AES-GCM' }, key, data);
+                  |}
+                  |async function internal(data: Uint8Array, key: CryptoKey) {
+                  |  return crypto.subtle.sign('HMAC', key, data);
+                  |}
+                  |""".stripMargin,
+            "index.ts" -> "import { seal } from './seal.js';\nexport const all = [seal];\n"
+          )
+          val sources = flows("js", files).map(flow => flow.head -> flow.last)
+          // `data` and `key` of the exported function, none for the function nothing exports
+          // the algorithm's literal reaches the operation too, so it is one of the sources
+          sources.filter(_._2._2.startsWith("crypto.subtle.encrypt")).map(_._1._2).toSet shouldBe
+              Set("AES-GCM", "data: Uint8Array", "key: CryptoKey")
+          sources.filter(_._2._2.startsWith("crypto.subtle.sign")).map(_._1._2)
+              .filter(_.startsWith("data:")) shouldBe Nil
+          flows("js", files, crypto = false) shouldBe Nil
       }
 
       "write none of these without --include-crypto" in {
