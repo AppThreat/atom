@@ -193,6 +193,7 @@ The point releases after 4.0.0 changed behavior tools that drive atom should kno
 - `--cache-dir` holds the caches of every language. JavaScript, TypeScript and Ruby used to cache in
   `<input>/.chen` whatever the option said. The flow summaries go there too, and atom creates the
   directory when its parent does not exist, where it used to cache nothing.
+- `--cache no-summary` turns the flow-summary file off with the default data-flow engine as well.
 - Graphs with many small nodes, such as those of large PHP projects, need much less memory.
 - With `--c-frontend edg` and edga 0.4.2, a C++ call that passes a `char **` as a `const char **` is
   missing from the atom, because g++ and clang++ reject that conversion. The code around it is kept.

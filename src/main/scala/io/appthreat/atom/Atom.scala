@@ -1914,7 +1914,8 @@ object Atom:
       )
     // Enable the method-flow-summary cache so summaries persist next to the atom and are reused on
     // an unchanged re-run. Summaries are part of the Flux bundle, so this follows `useFluxEngine`.
-    if config.useFluxEngine then
+    // `enable` wins over the property `--cache no-summary` sets, so that choice is read first.
+    if config.useFluxEngine && !java.lang.Boolean.getBoolean("chen.cache.disabled.summary") then
       io.appthreat.x2cpg.passes.frontend.CacheControl.enable(
         io.appthreat.x2cpg.passes.frontend.CacheControl.Summary
       )

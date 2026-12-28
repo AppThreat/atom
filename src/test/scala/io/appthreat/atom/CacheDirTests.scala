@@ -96,6 +96,14 @@ class CacheDirTests extends AnyWordSpec with Matchers with BeforeAndAfterEach:
           summaries(workspace / "out") shouldBe empty
       }
 
+      "hold no flow summaries with --cache no-summary" in {
+          val (_, cache) =
+              run("python", "requirements.txt", "requests==2.0\n", "--cache", "no-summary")
+          filesIn(cache).map(_.name).filter(_.startsWith("flowsummary-")) shouldBe empty
+          filesIn(workspace / "out").map(_.name)
+              .filter(_.startsWith("flowsummary-")) shouldBe empty
+      }
+
       "not be created when the caches are off" in {
           // what `--cache none` does at startup: this JVM has read that switch already
           CacheControl.disableAll()
