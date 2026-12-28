@@ -1,0 +1,21 @@
+.github/workflows/nodejstests.yml
+  s_6d9b79d23cc192::t_39a353453ebce7 46,169-170
+.github/workflows/repotests.yml
+  s_6d9b79d23cc192::t_38b10af9008630 44-45,47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "585e32eab83b163109e3f77743a5a665b6a5c801",
+  "prompts": {},
+  "sessions": {
+    "s_6d9b79d23cc192": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e8d1701a-3470-493a-83d2-bf94a6da4961",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
