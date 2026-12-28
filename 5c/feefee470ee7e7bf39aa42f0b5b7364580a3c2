@@ -1,0 +1,31 @@
+README.md
+  s_b4c8faca22fa55::t_2d6ad8c7059248 46
+src/test/scala/io/appthreat/atom/ReachablesCrossLanguageWorkflowTests.scala
+  s_b4c8faca22fa55::t_d8d2f50161ca9d 1001
+docs/docs/c-frontends.md
+  s_b4c8faca22fa55::t_2d6ad8c7059248 102
+.github/actions/edga/action.yml
+  s_b4c8faca22fa55::t_2d6ad8c7059248 9
+ci/Dockerfile
+  s_b4c8faca22fa55::t_2d6ad8c7059248 5
+ci/Dockerfile-sle
+  s_b4c8faca22fa55::t_2d6ad8c7059248 5
+docs/docs/whats-new-4.md
+  s_b4c8faca22fa55::t_2d6ad8c7059248 40,188
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5cfeefee470ee7e7bf39aa42f0b5b7364580a3c2",
+  "prompts": {},
+  "sessions": {
+    "s_b4c8faca22fa55": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0161f590-e067-4358-908a-cc9c76b2c4bf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
