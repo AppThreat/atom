@@ -37,7 +37,7 @@ read atom's output need to know.
 ## C and C++
 
 - **`--c-frontend cdt|edg|edg-fallback`** chooses the parser. `cdt`, the Eclipse CDT parser, is the
-  default. `edg` uses the EDG front end through [edga](https://github.com/AppThreat/edga) 0.4.0,
+  default. `edg` uses the EDG front end through [edga](https://github.com/AppThreat/edga) 0.4.2,
   which resolves overloads, templates, implicit conversions and object lifetimes as a compiler
   does; `edg-fallback` parses with CDT the units edga cannot export. `--edga-path` or `EDGA_PATH`
   name the binary. Later 4.0.x releases added `--c-build-contexts` for translation units a
@@ -156,7 +156,7 @@ The point releases after 4.0.0 changed behavior tools that drive atom should kno
   binary with a stack overflow.
 - The memory-safety command no longer reports the pointer in `p = next(p); if (p == NULL)` as
   checked after its use.
-- atom 4.0.14, built on chen 4.0.18, names the npm package of a call on a typed value by the type's
+- atom 4.0.14, built on chen 4.0.20, names the npm package of a call on a typed value by the type's
   declaration. In a project that imports Angular anywhere, a call such as `this.cache.set(...)` on
   a class of another package had lost its package URL, and with it the reachable flow. The type is
   followed through project factories, re-exports and type aliases, also in React, Vue, Svelte,
@@ -180,9 +180,26 @@ The point releases after 4.0.0 changed behavior tools that drive atom should kno
 - A PHP file with a string literal whose bytes are not valid UTF-8, such as `"\x80"`, is no longer
   missing from the atom of a small project. This needs atom-parsetools 2.0.12, which the container
   images include.
+- atom 4.0.14 finds more flows in PHP. Calls to inherited, trait and interface methods, and calls
+  through `$this->`, `self::`, `static::` and `parent::`, reach the method PHP would run. `$_GET`,
+  `$_POST`, `$_REQUEST`, `$_COOKIE` and `$_FILES` are sources wherever they are read, and `foreach`
+  passes a flow to the key and the value. `$_ENV` is no longer a source.
+- In every language, a flow into a function with more than 100 call sites is no longer dropped, and
+  a read of a read, such as `$_GET["a"]["b"]`, depends on the inner read.
+- JavaScript and TypeScript calls on a receiver named `db`, `dao`, `mongo`, `prisma` or a repository
+  are tagged `library-call` instead of `framework-output`, because a query is not a response to a
+  client. Calls that build SQL keep the `sql` tag. Computed template sources given to `pug`, `jade`,
+  `ejs`, `handlebars` and `nunjucks` are tagged `template-injection`.
+- `--cache-dir` holds the caches of every language. JavaScript, TypeScript and Ruby used to cache in
+  `<input>/.chen` whatever the option said. The flow summaries go there too, and atom creates the
+  directory when its parent does not exist, where it used to cache nothing.
+- `--cache no-summary` turns the flow-summary file off with the default data-flow engine as well.
+- Graphs with many small nodes, such as those of large PHP projects, need much less memory.
+- With `--c-frontend edg` and edga 0.4.2, a C++ call that passes a `char **` as a `const char **` is
+  missing from the atom, because g++ and clang++ reject that conversion. The code around it is kept.
 
 ## Requirements
 
 atom 4.0 needs Java 23 or later (the native images need none), and atom-parsetools 2.x for
 JavaScript, TypeScript, PHP and Ruby. The container images include atom-parsetools 2.0.12 and, in
-`atom` and `atom-sle`, edga 0.4.0.
+`atom` and `atom-sle`, edga 0.4.2.

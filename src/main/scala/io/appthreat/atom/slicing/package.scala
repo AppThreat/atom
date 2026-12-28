@@ -89,7 +89,9 @@ package object slicing:
     sliceDepth: Int,
     includeCryptoFlows: Boolean,
     useSummaries: Boolean = false,
-    profile: ReachabilityProfile = ReachabilityProfile.Generic
+    profile: ReachabilityProfile = ReachabilityProfile.Generic,
+    // where the flow summaries are kept; empty keeps them beside the slices file
+    cacheDir: String = ""
   ) extends BaseConfig
 
   /** A named, language-agnostic post-filter applied to reachable flows to cut false positives.

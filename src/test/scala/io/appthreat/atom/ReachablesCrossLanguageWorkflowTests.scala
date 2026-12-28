@@ -998,7 +998,7 @@ class ReachablesCrossLanguageWorkflowTests extends AnyWordSpec with Matchers wit
   /** The edga release the C fixture's count is calibrated against: the release atom's CI installs
     * (`.github/actions/edga` defaults to it).
     */
-  private val edgaCalibratedAgainst = "0.4.0"
+  private val edgaCalibratedAgainst = "0.4.2"
 
   /** The version the running edga reports for `--edga-version` ("edga 0.2.0 / EDG commit ..."). */
   private def edgaReportedVersion(edga: String): Option[String] =

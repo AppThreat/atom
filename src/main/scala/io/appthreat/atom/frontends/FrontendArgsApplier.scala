@@ -172,6 +172,7 @@ object FrontendArgsApplier:
     var r = c
     r = r.withTsTypes(bool(args, "ts-types", r.tsTypes))
     r = r.withFlow(bool(args, "flow", r.flow))
+    strOpt(args, "ast-cache-dir").foreach(v => r = r.withCacheDir(v))
     strOpt(args, "astgen-out").foreach(v => r = r.withAstGenOutDir(v))
     astgenTypes(args).foreach(v => r = r.withAstGenTypes(v))
     applyUniversal(r, args)
@@ -226,6 +227,7 @@ object FrontendArgsApplier:
   def applyRuby(c: RubyConfig, args: Map[String, String]): RubyConfig =
     var r = c
     if bool(args, "disable-type-stubs", default = false) then r = r.withTypeStubs(false)
+    strOpt(args, "ast-cache-dir").foreach(v => r = r.withCacheDir(v))
     applyUniversal(r, args)
     applyTypeRecovery(r, args, c)
     r
@@ -393,9 +395,10 @@ object FrontendArgsApplier:
       "ast-cache-dir",
       "string",
       "<input>/.chen",
-      "Directory for the AST cache (resolved by chen when unset). The first-class atom flag " +
-          "`--cache-dir` feeds this key; chen's standalone frontend CLIs spell it `--cache-dir` too.",
-      CLike ++ Seq("php", "python")
+      "Directory for the cached parser output (resolved by chen when unset). The first-class " +
+          "atom flag `--cache-dir` feeds this key; chen's standalone frontend CLIs spell it " +
+          "`--cache-dir` too.",
+      CLike ++ Seq("js", "ts", "flow", "php", "python", "ruby")
     ),
     KeyDoc("only-ast-cache", "bool", "false", "Build the AST cache then skip CPG creation.", CLike),
     KeyDoc("inference-jar-paths", "csv", "", "Extra jars used for type information.", Seq("java")),

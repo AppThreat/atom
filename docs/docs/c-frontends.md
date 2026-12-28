@@ -99,7 +99,7 @@ another edga build exported is not reused.
 
 ## Getting edga
 
-The `atom` and `atom-sle` container images include edga 0.4.0, the version atom is tested with.
+The `atom` and `atom-sle` container images include edga 0.4.2, the version atom is tested with.
 Elsewhere, download it from the [edga releases](https://github.com/AppThreat/edga/releases) - static
 Linux binaries (glibc and musl, amd64 and arm64), macOS arm64, and Windows amd64 and arm64, each
 with its SHA-256 - and put it on the `PATH` as `edga` (`edga.exe` on Windows), or point

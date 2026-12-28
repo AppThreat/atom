@@ -470,7 +470,7 @@ object Atom:
               case _                  => c
         )
     opt[String]("cache-dir")
-        .text("Directory for the AST cache (default: <input>/.chen).")
+        .text("Directory for the caches (default: <input>/.chen).")
         .action((x, c) =>
             c match
               case config: AtomConfig => config.withFrontendArg("ast-cache-dir", x)
@@ -1847,7 +1847,8 @@ object Atom:
               config.includeCryptoFlows,
               // Summaries are part of the Flux bundle (no separate flag): on when Flux is on.
               useSummaries = config.useFluxEngine,
-              profile = profile
+              profile = profile,
+              cacheDir = config.frontendArgs.getOrElse("ast-cache-dir", "")
             )
         case _ => x
       ).withInputPath(x.inputPath)
@@ -1869,6 +1870,25 @@ object Atom:
 
   private def generateAtom(config: AtomConfig, language: String): Either[String, String] =
       generateForLanguage(language.toUpperCase(Locale.ROOT), config)
+
+  /** Creates the directory `--cache-dir` names. The caches switch themselves off, without a word,
+    * when the parent of their directory does not exist, so a nested path that is new has to be made
+    * here. Nothing is made when every cache is off.
+    */
+  private def createCacheDir(config: AtomConfig): Unit =
+    import io.appthreat.x2cpg.passes.frontend.CacheControl
+    val cachesOn =
+        Seq(CacheControl.Ast, CacheControl.Astgen, CacheControl.Summary)
+            .exists(CacheControl.isEnabled)
+    config.frontendArgs.get("ast-cache-dir").filter(dir => dir.nonEmpty && cachesOn).foreach {
+        dir =>
+            Try(java.nio.file.Files.createDirectories(java.nio.file.Paths.get(dir))).failed
+                .foreach(e =>
+                    System.err.println(
+                      s"The cache directory $dir could not be created, so nothing is cached: $e"
+                    )
+                )
+    }
 
   private def generateForLanguage(language: String, config: AtomConfig): Either[String, String] =
     Option(config.outputAtomFile.parent).foreach(_.createDirectoryIfNotExists(createParents = true))
@@ -1894,10 +1914,12 @@ object Atom:
       )
     // Enable the method-flow-summary cache so summaries persist next to the atom and are reused on
     // an unchanged re-run. Summaries are part of the Flux bundle, so this follows `useFluxEngine`.
-    if config.useFluxEngine then
+    // `enable` wins over the property `--cache no-summary` sets, so that choice is read first.
+    if config.useFluxEngine && !java.lang.Boolean.getBoolean("chen.cache.disabled.summary") then
       io.appthreat.x2cpg.passes.frontend.CacheControl.enable(
         io.appthreat.x2cpg.passes.frontend.CacheControl.Summary
       )
+    createCacheDir(config)
 
     // Reuse-or-build: load the existing atom when one is present and the command allows it,
     // otherwise build a fresh atom from the input. New graph-level commands (export, algorithms)

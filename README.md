@@ -43,7 +43,7 @@ The [slices specification](./specification/docs/slices.md) and the
 
 | Language                  | `-l`            | Notes                                                                                                                                                                                                                                                             |
 | ------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| C and C++                 | `c`, `cpp`      | With the Eclipse CDT parser (default) or the EDG front end (`--c-frontend edg`, needs [edga](https://github.com/AppThreat/edga) 0.4.0). Compilation databases, headers and preprocessed `.i` files (`h`, `i`). See [C/C++ frontends](./docs/docs/c-frontends.md). |
+| C and C++                 | `c`, `cpp`      | With the Eclipse CDT parser (default) or the EDG front end (`--c-frontend edg`, needs [edga](https://github.com/AppThreat/edga) 0.4.2). Compilation databases, headers and preprocessed `.i` files (`h`, `i`). See [C/C++ frontends](./docs/docs/c-frontends.md). |
 | Java                      | `java`          | Java 8 to Java 26 syntax, Lombok, and the encoding the build declares. Spring, JAX-RS, Micronaut, servlets, Vert.x, gRPC, JDBC/JPA/MyBatis, AI SDKs, MCP tools, cloud SDKs, messaging and JNI/FFM boundaries are tagged automatically.                            |
 | JVM bytecode              | `jar`, `jimple` | JARs and class directories. Reads JDK classes from an installed JDK 8 or later.                                                                                                                                                                                   |
 | Android                   | `apk`, `dex`    | APKs and split bundles (`.apkm`, `.apks`, `.xapk`). Needs the Android SDK (`ANDROID_HOME` or `--android-sdk`) or the container image.                                                                                                                             |
@@ -140,7 +140,7 @@ Usage: atom [parsedeps|data-flow|usages|callsites|reachables|memory-safety|expor
   --exclude <value>        Comma-separated files/folders to exclude (relative to input or absolute).
   --exclude-regex <value>  Regex of file paths to exclude during analysis.
   --no-ast-cache           Disable the on-disk AST cache for this run (default: enabled).
-  --cache-dir <value>      Directory for the AST cache (default: <input>/.chen).
+  --cache-dir <value>      Directory for the caches (default: <input>/.chen).
   --schema-check           Enable early schema validation during AST creation.
   --no-dummy-types         Disable placeholder dummy types during type propagation.
   --type-prop-iterations <value>
@@ -356,7 +356,8 @@ atom computes data dependencies with the **Flux** engine (_Flow-Lattice Update e
 a low-allocation, reaching-definitions solver that produces the same `REACHING_DEF` edges as the classic engine while
 using far less memory and GC time on large (e.g. bundled/transpiled JavaScript) methods. Per-file
 mini-graph (fragment) AST caching is also enabled by default, so unchanged files are restored from a
-`.chen` cache instead of being re-parsed.
+`.chen` cache instead of being re-parsed. `--cache-dir` names another directory for the caches of
+every frontend.
 
 Pass `--legacy-dataflow` to fall back to the classic engine and disable fragment caching (useful for
 A/B comparisons or troubleshooting). Caching can also be controlled independently via the
@@ -395,7 +396,8 @@ which also reverts to the classic data-flow engine.
 
 Summaries are persisted in two ways: as CPG-native `flow-summary` tags on each `METHOD` node (so they
 serialize with the atom and are reused for free when the atom is reused/cached), and as a
-`flowsummary-<fingerprint>.json` sidecar next to the atom for runs that do not carry the tags. The
+`flowsummary-<fingerprint>.json` sidecar for runs that do not carry the tags. The sidecar is written
+beside the slices file, or in the directory `--cache-dir` names. The
 fingerprint changes when any method body changes. The summary caches, like the other caches, can be
 turned off with `-Dchen.cache.disabled=true`.
 
@@ -677,7 +679,7 @@ default.
 | `parse-inactive-code`    | Boolean | Parse code within disabled preprocessor blocks (e.g., inside `#if 0`).                                                                                                                     | `parse-inactive-code=true`       |
 | `with-image-locations`   | Boolean | Create image locations (explains how a name made it into the translation unit).                                                                                                            | `with-image-locations=true`      |
 | `enable-ast-cache`       | Boolean | Cache parsed ASTs to disk to speed up later runs on unchanged files (default `true`).                                                                                                      | `enable-ast-cache=false`         |
-| `ast-cache-dir`          | String  | Directory to store cached AST files. Defaults to `.chen` in the input directory.                                                                                                           | `ast-cache-dir=/tmp/cache`       |
+| `ast-cache-dir`          | String  | Directory for the caches of every frontend. Defaults to `<input>/.chen`.                                                                                                                   | `ast-cache-dir=/tmp/cache`       |
 | `only-ast-cache`         | Boolean | Only generate AST cache files and exit. Useful for large projects to avoid OOM.                                                                                                            | `only-ast-cache=true`            |
 
 > **Note:** Boolean values must be passed as the strings `true` or `false`. A list value keeps its

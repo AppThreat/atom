@@ -17,7 +17,7 @@ Usage: atom [parsedeps|data-flow|usages|callsites|reachables|memory-safety|expor
   --exclude <value>        Comma-separated files/folders to exclude (relative to input or absolute).
   --exclude-regex <value>  Regex of file paths to exclude during analysis.
   --no-ast-cache           Disable the on-disk AST cache for this run (default: enabled).
-  --cache-dir <value>      Directory for the AST cache (default: <input>/.chen).
+  --cache-dir <value>      Directory for the caches (default: <input>/.chen).
   --schema-check           Enable early schema validation during AST creation.
   --no-dummy-types         Disable placeholder dummy types during type propagation.
   --type-prop-iterations <value>
@@ -658,10 +658,10 @@ atom reachables -l python --bom-file /work/out/bom.json --cache-dir /work/cache 
 - `-o` names the atom and `-s` the slices file. Without them both are written to the current
   directory. A run started inside the read-only tree with only `-o` writes the slices file, and
   the export directory, beside the atom. Give `export` and `algorithms` their `--out` as well.
-- `--cache-dir` names the directory for the AST caches. Without it the caches stay in
-  `<input>/.chen`: on a read-only tree nothing is cached there and the results are the same.
-  JavaScript, TypeScript and Ruby keep their caches in `<input>/.chen` whatever `--cache-dir`
-  says. Several projects can share one cache directory.
+- `--cache-dir` names the directory for the caches of every frontend, and for the flow summaries
+  that otherwise go beside the slices file. atom creates it, parents included. Without the option
+  the caches stay in `<input>/.chen`: on a read-only tree nothing is cached there and the results
+  are the same. Several projects can share one cache directory.
 - `--bom-file` or `--bom-dir` passes a BOM kept outside the tree, with the same results as a
   `bom.json` inside it. `reachables` and `data-flow` with `--reuse-atom` build an atom that was
   made with another BOM, or with none, again. Pass the source the atom was built from as the
@@ -773,7 +773,7 @@ default.
 | `parse-inactive-code`    | Boolean | Parse code within disabled preprocessor blocks (e.g., inside `#if 0`).                                                                                                                     | `parse-inactive-code=true`       |
 | `with-image-locations`   | Boolean | Create image locations (explains how a name made it into the translation unit).                                                                                                            | `with-image-locations=true`      |
 | `enable-ast-cache`       | Boolean | Cache parsed ASTs to disk to speed up later runs on unchanged files (default `true`).                                                                                                      | `enable-ast-cache=false`         |
-| `ast-cache-dir`          | String  | Directory to store cached AST files. Defaults to `.chen` in the input directory.                                                                                                           | `ast-cache-dir=/tmp/cache`       |
+| `ast-cache-dir`          | String  | Directory for the caches of every frontend. Defaults to `<input>/.chen`.                                                                                                                   | `ast-cache-dir=/tmp/cache`       |
 | `only-ast-cache`         | Boolean | Only generate AST cache files and exit. Useful for large projects to avoid OOM.                                                                                                            | `only-ast-cache=true`            |
 
 > **Note:** Boolean values must be passed as the strings `true` or `false`. A list value keeps its
@@ -872,14 +872,14 @@ spelling of the equivalent key.
 | `--exclude <csv>`          | csv    | Files/folders to exclude (relative to input or absolute).                                                                                                                                                                                                   |
 | `--exclude-regex <re>`     | string | Regex of file paths to exclude. The pattern must match the whole path relative to the input, which uses the platform's separator (`\` on Windows), so `File\.java` matches only a top-level file and `.*File\.java` also matches one in a nested directory. |
 | `--no-ast-cache`           | flag   | Disable the on-disk AST cache for this run.                                                                                                                                                                                                                 |
-| `--cache-dir <dir>`        | string | Directory for the AST cache (default: `<input>/.chen`).                                                                                                                                                                                                     |
+| `--cache-dir <dir>`        | string | Directory for the caches (default: `<input>/.chen`).                                                                                                                                                                                                        |
 | `--schema-check`           | flag   | Enable early schema validation during AST creation.                                                                                                                                                                                                         |
 | `--no-dummy-types`         | flag   | Disable placeholder dummy types during type propagation.                                                                                                                                                                                                    |
 | `--type-prop-iterations N` | int    | Maximum type-propagation iterations.                                                                                                                                                                                                                        |
 | `--cache <mode>`           | enum   | Cache mode: `all` \| `none` \| `no-ast` \| `no-cpg` \| `no-astgen` \| `no-summary`.                                                                                                                                                                         |
 
 The JavaScript, TypeScript, Flow and Ruby front ends cache the output of their parser (astgen and
-rbastgen) in `<input>/.chen/astgen`, keyed on a fingerprint of the project. With `--cache none`,
+rbastgen) in `astgen` below the cache directory (`<input>/.chen`, or the one `--cache-dir` names), keyed on a fingerprint of the project. With `--cache none`,
 `--cache no-astgen` or `--no-ast-cache` no fingerprint is computed and the parser's `--version` is
 not run. When the cache is on, the fingerprint reads the project's own files, skips `.git`, `.hg`,
 `.svn` and `.chen`, and describes each file under `node_modules` (and each file that
