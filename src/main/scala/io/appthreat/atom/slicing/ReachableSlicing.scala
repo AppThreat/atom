@@ -11,7 +11,7 @@ import io.appthreat.dataflowengineoss.queryengine.summaries.{FlowSummaryComputer
 import io.appthreat.dataflowengineoss.semanticsloader.Semantics
 import io.appthreat.x2cpg.passes.taggers.TlsConfigTags
 import io.shiftleft.codepropertygraph.Cpg
-import io.shiftleft.codepropertygraph.generated.Languages
+import io.shiftleft.codepropertygraph.generated.{Languages, Operators}
 import io.shiftleft.codepropertygraph.generated.nodes.*
 import io.shiftleft.semanticcpg.language.*
 
@@ -50,6 +50,9 @@ object ReachableSlicing:
   private val CRYPTO_ALGORITHM_TAG = "crypto-algorithm"
   private val EXPORTED_TAG         = "exported"
   private val PURL_PREFIX          = "pkg.*"
+  // A call that makes a middleware, or a middleware passed by name, where it is registered with an
+  // application (written by chen's JavaScript taggers).
+  private val MIDDLEWARE_TAG = "framework-middleware"
 
   // The C default sink categories, fixed and ordered by what the reachables contract wants to
   // catch. All five are written by chen's C tagger (EasyTagsPass.tagCPatterns): `library-call`
@@ -195,19 +198,23 @@ object ReachableSlicing:
         .filterNot(passesThroughPredicate(_, predicateCalls))
         .filterNot(passesThroughNeutralizer(_, neutralizerNodeIds))
         .filterNot(isMetaClassAdapterFlow)
-        .filterNot(endsAtNonSink)
+        .filterNot(endsAtNonSink(_, language, sinkTagPattern))
         // a crypto flow ends at the operation and needs no sink (atom#438)
         .filterNot(path =>
             JS_LANGUAGES.contains(language) && !isCryptoFlow(path, config) &&
                 (isUnsunkFlow(path, sinkTagPattern) || isApiChaining(path, sinkTagPattern))
         )
         .toVector
+    val findingPaths =
+        if JS_LANGUAGES.contains(language) then
+          withoutCoveredStarts(collectedPaths, config, sinkTagPattern)
+        else collectedPaths
     // Each path's endpoint key and signature, computed ONCE. Both are O(path length) string
     // builds over every collected path, and the group fold plus the emit filter each need both -
     // deriving them twice doubled that work on the largest inputs, which is where this whole
     // code path is slow to begin with.
     val keyed: Vector[(Option[String], String, Path)] =
-        collectedPaths.map(path => (endpointKeyOf(path), pathSignatureOf(path), path))
+        findingPaths.map(path => (endpointKeyOf(path), pathSignatureOf(path), path))
     // The canonical (minimum) signature per endpoint group, computed from the whole materialised
     // collection order-independently - which path of a group survives no longer depends on
     // collector or engine scheduling. A mutable map because this runs over every collected path
@@ -267,8 +274,10 @@ object ReachableSlicing:
               .filterNot(passesThroughNeutralizer(_, neutralizerNodeIds))
               .map(toSlice(_, sourceSinkTagPattern, renderedNodes))
               .filter(_.flows.nonEmpty)
+    val registrations =
+        if JS_LANGUAGES.contains(language) then middlewareRegistrations(atom) else Vector.empty
     val groupedFlows = groupInstanceFlows(canonicalFlows, instanceMethodsOf(atom)) ++
-        exportedFlows ++ standaloneCryptoFlows(
+        exportedFlows ++ registrations ++ standaloneCryptoFlows(
           atom,
           config,
           canonicalFlows ++ exportedFlows,
@@ -293,6 +302,36 @@ object ReachableSlicing:
       handleEmptySlices(atom, config)
       SliceFiles.writeAtomically(File(s"$outputBasePath.json"))(_.writeText("[]"))
   end calculateReachableSliceAndPersist
+
+  /** One entry for each registration of a package's middleware. An application runs a registered
+    * middleware for every request it serves, so the package is reached although no value from
+    * outside enters its call. The entry is the registration alone and states no data flow.
+    * Registrations without a package URL are left out, and the entries are ordered by location.
+    */
+  private[slicing] def middlewareRegistrations(atom: Cpg): Vector[ReachableFlows] =
+    val tagPattern = Pattern.compile(MIDDLEWARE_TAG)
+    val tagged     = atom.tag.nameExact(MIDDLEWARE_TAG)
+    (tagged.call.l ++ atom.tag.nameExact(MIDDLEWARE_TAG).identifier.l)
+        .flatMap { node =>
+          val (rendered, purls) = createSliceNode(node, tagPattern)
+          rendered.filter(_ => purls.nonEmpty).map(n => ReachableFlows(List(n), purls))
+        }
+        .map { entry =>
+          val node = entry.flows.head
+          val key = (
+            node.parentFileName,
+            node.lineNumber.map(_.intValue()).getOrElse(0),
+            node.columnNumber.map(_.intValue()).getOrElse(0),
+            node.code,
+            entry.purls.toList.sorted.mkString(" ")
+          )
+          key -> entry
+        }
+        .distinctBy(_._1)
+        .sortBy(_._1)
+        .map(_._2)
+        .toVector
+  end middlewareRegistrations
 
   /** Whether a path ends at a cryptographic operation that `--include-crypto` asked about. */
   private def isCryptoFlow(path: Path, config: ReachablesConfig): Boolean =
@@ -823,9 +862,9 @@ object ReachableSlicing:
     * duplicate while keeping the genuine flow.
     */
   // Builtins, iterator/string/type helpers that are never security sinks but leak into flows via
-  // the broad framework-output / dynamic call-in tagging. Language-agnostic; matched on the
-  // terminal sink's call name. A flow ending in one of these carries no signal.
-  private val NON_SINK_NAMES = Set(
+  // the broad framework-output / dynamic call-in tagging. Matched on the terminal sink's call name,
+  // where `endsAtNonSink` says which calls the list applies to.
+  private[slicing] val NON_SINK_NAMES = Set(
     "__next__",
     "__iter__",
     "__len__",
@@ -855,15 +894,149 @@ object ReachableSlicing:
 
   /** True if the flow terminates at a benign non-sink (an iterator/string/type builtin). The sink
     * is the last path element; we check its call name (or the call enclosing it).
+    *
+    * The names are builtins of other languages. A JavaScript call has one of them as a method of a
+    * package or a Node module (`path.join`, `subject.next`), so there the taggers decide: a call
+    * they tagged as a sink is kept.
     */
-  private def endsAtNonSink(path: Path): Boolean =
+  private def endsAtNonSink(path: Path, language: String, sinkTagPattern: Pattern): Boolean =
       path.elements.lastOption.exists { last =>
-        val name = last match
-          case c: Call       => c.name
-          case e: Expression => e.inCall.headOption.map(_.name).getOrElse("")
-          case _             => ""
-        NON_SINK_NAMES.contains(name)
+        val call = last match
+          case c: Call       => Some(c)
+          case e: Expression => e.inCall.headOption
+          case _             => None
+        call.exists(c =>
+            NON_SINK_NAMES.contains(c.name) &&
+                !(JS_LANGUAGES.contains(language) && carriesTag(c, sinkTagPattern))
+        )
       }
+
+  private def carriesTag(node: AstNode, tagPattern: Pattern): Boolean =
+      node.tag.name.exists(tagPattern.matcher(_).matches)
+
+  /** `this`, a lowering temporary or the object a method is looked up on (`alerts` in
+    * `alerts.disconnect()`), which stands for the whole object and not for a value given to a call.
+    */
+  private def isReceiver(node: AstNode): Boolean =
+      node match
+        case id: Identifier =>
+            id.name == "this" || id.name.startsWith("_tmp_") || id.argumentIndex == 0 ||
+            id.inCall.exists(fa => fa.name == Operators.fieldAccess && fa._receiverIn.nonEmpty)
+        case p: MethodParameterIn => p.name == "this"
+        case _                    => false
+
+  /** JavaScript only: drops a path that starts at something that is no input of its own, when the
+    * finding is reported from a later node of it. Such a start is a receiver (`this` in front of
+    * `this.model()`), or the object of a member read (`req` in `req.originalUrl`). A path that only
+    * carries a whole object into another method as its receiver is covered by any input that
+    * reaches the sink call.
+    *
+    * The covering path has to be reported itself: one that is part of a longer path is folded into
+    * that path's entry by [[deduplicateFlows]], which would leave the sink without an entry of its
+    * own. A receiver or an object that is the only start of a finding is kept, as is every crypto
+    * flow.
+    */
+  private[slicing] def withoutCoveredStarts(
+    paths: Vector[Path],
+    config: ReachablesConfig,
+    sinkTagPattern: Pattern
+  ): Vector[Path] =
+    // the sink call a path is reported at: where it ends, the call its end is an argument of, or
+    // the last sink call it passes, which normaliseTerminus cuts it back to
+    def sinkCallOf(path: Path): Option[Long] =
+        path.elements.lastOption.flatMap {
+            case c: Call if carriesTag(c, sinkTagPattern) => Some(c.id())
+            case e: Expression if e.inCall.exists(carriesTag(_, sinkTagPattern)) =>
+                e.inCall.headOption.map(_.id())
+            case _ =>
+                path.elements.reverseIterator.collectFirst {
+                    case c: Call if carriesTag(c, sinkTagPattern) => c.id()
+                }
+        }
+    // A path whose later nodes are all identifiers on the line of its start is rendered as the
+    // start alone and then dropped, so it covers nothing
+    def isRendered(path: Path): Boolean =
+      def line(node: AstNode): Option[Int] = node.lineNumber.map(_.intValue())
+      path.elements.drop(1).exists {
+          case _: Identifier | _: Literal => false
+          case _                          => true
+      } || path.elements.exists(line(_) != line(path.elements.head))
+    // the whole object handed on as the receiver of another method, which says nothing about what
+    // of it arrives
+    def carriesObject(path: Path): Boolean =
+        isReceiver(path.elements.head) && path.elements.drop(1).exists {
+            case p: MethodParameterIn => p.name == "this"
+            case _                    => false
+        }
+    // the later nodes that may start the covering path
+    def laterStarts(path: Path): Seq[AstNode] =
+        if isReceiver(path.elements.head) then path.elements.drop(1) ++ readsCalledOn(path)
+        else memberReadsOfStart(path)
+
+    def isCovered(path: Path, starts: Set[(Long, Long)], sinks: Set[Long]): Boolean =
+        !isCryptoFlow(path, config) && sinkCallOf(path).exists { sink =>
+            laterStarts(path).exists(node => starts.contains((node.id(), sink))) ||
+            (carriesObject(path) && sinks.contains(sink))
+        }
+
+    // the starts and sinks of the paths that are reported from an input
+    def inputs(candidates: Vector[Path]): (Set[(Long, Long)], Set[Long]) =
+      val starts = candidates.flatMap { path =>
+          sinkCallOf(path)
+              .filter(_ => !isReceiver(path.elements.head) && isRendered(path))
+              .map(sink => (path.elements.head.id(), sink))
+      }.toSet
+      (starts, starts.map(_._2))
+
+    val (allStarts, allSinks) = inputs(paths)
+    val (covered, others)     = paths.partition(isCovered(_, allStarts, allSinks))
+    if covered.isEmpty then paths
+    else
+      // only a path that no other path contains has an entry of its own
+      val long            = others.filter(_.elements.size > 1)
+      val keep            = dedupKeepMask(long.map(_.elements.map(_.id()).toArray))
+      val (starts, sinks) = inputs(long.indices.filter(keep(_)).map(long).toVector)
+      paths.filterNot(isCovered(_, starts, sinks))
+  end withoutCoveredStarts
+
+  /** The member read made on the receiver a path starts at, where the path goes on with what that
+    * read gives when called: `this.model` for a path from `this` through `this.model()`. The engine
+    * steps from the receiver to the call without passing the read.
+    */
+  private def readsCalledOn(path: Path): Seq[Call] =
+      path.elements.head match
+        case receiver: Expression =>
+            receiver.inCall.l.filter { read =>
+                path.elements.exists {
+                    case call: Call => call.receiver.id.l.contains(read.id())
+                    case _          => false
+                }
+            }
+        case _ => Nil
+
+  /** The member reads through which a path leaves the variable it starts at: `req.query` and
+    * `req.query.id` for a path from `req` that goes on with the value of `req.query.id`. A path
+    * that comes back to the variable after a read carries the whole object and leaves through no
+    * read.
+    */
+  private def memberReadsOfStart(path: Path): Seq[Call] =
+    def isMemberRead(call: Call): Boolean =
+        call.name == Operators.fieldAccess || call.name == Operators.indexAccess
+    def variableOf(node: AstNode): Option[(String, Method)] =
+        node match
+          case id: Identifier       => Some(id.name -> id.method)
+          case p: MethodParameterIn => Some(p.name -> p.method)
+          case call: Call if isMemberRead(call) =>
+              call.argumentOption(1).flatMap(variableOf)
+          case _ => None
+    path.elements.headOption match
+      case Some(head @ (_: Identifier | _: MethodParameterIn)) =>
+          val variable = variableOf(head)
+          val prefix   = path.elements.drop(1).takeWhile(variableOf(_) == variable)
+          if prefix.lastOption.exists(_.isInstanceOf[Call]) then
+            prefix.collect { case c: Call => c }
+          else Nil
+      case _ => Nil
 
   /** JavaScript only: a flow that is no finding at all.
     *
@@ -876,22 +1049,14 @@ object ReachableSlicing:
     * argument of - carries a sink tag.
     */
   private def isUnsunkFlow(path: Path, sinkTagPattern: Pattern): Boolean =
-    def isSink(node: AstNode): Boolean =
-        node.tag.name.exists(sinkTagPattern.matcher(_).matches)
+    def isSink(node: AstNode): Boolean = carriesTag(node, sinkTagPattern)
     path.elements.lastOption.forall { last =>
-      val endsOnReceiver = last match
-        case id: Identifier =>
-            id.name == "this" || id.name.startsWith("_tmp_") || id.argumentIndex == 0 ||
-            // the object a method is looked up on (`alerts` in `alerts.disconnect()`)
-            id.inCall.exists(fa => fa.name == "<operator>.fieldAccess" && fa._receiverIn.nonEmpty)
-        case p: MethodParameterIn => p.name == "this"
-        case _                    => false
       val enclosingSink = last match
         case e: Expression => e.inCall.exists(isSink)
         case _             => false
       // the source's own tags do not count: a parameter tagged both `framework-input` and `http`
       // reaching a read of itself is no finding
-      endsOnReceiver || !(enclosingSink || path.elements.drop(1).exists(isSink))
+      isReceiver(last) || !(enclosingSink || path.elements.drop(1).exists(isSink))
     }
 
   /** JavaScript only: a path that comes back to the node it started at - out through a callback's
