@@ -1,0 +1,27 @@
+src/test/scala/io/appthreat/atom/slicing/JsFlowStartTests.scala
+  s_0683cc2ca4b79a::t_e691617065ab6e 255-292
+src/main/scala/io/appthreat/atom/slicing/ReachableSlicing.scala
+  s_0683cc2ca4b79a::t_e691617065ab6e 1229-1231
+  s_0683cc2ca4b79a::t_9fcaa2c45f1f6e 270-278,349,351-355,372,1208,1228,1233,1237-1246
+src/test/scala/io/appthreat/atom/CryptoFlowTests.scala
+  s_0683cc2ca4b79a::t_a9d5c1becac861 138-140
+  s_0683cc2ca4b79a::t_9f2e9dc3d9059a 130-137,141-159
+docs/docs/whats-new-4.md
+  s_0683cc2ca4b79a::t_0cb2fc68205945 228-235
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ca568485f453ac25f8b20e57cba71c29bf420399",
+  "prompts": {},
+  "sessions": {
+    "s_0683cc2ca4b79a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a61d5635-5f7b-46af-a08f-0eeeeead3b9e",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
