@@ -1,0 +1,67 @@
+src/test/scala/io/appthreat/atom/slicing/MiddlewareRegistrationTests.scala
+  s_0683cc2ca4b79a::t_71332018d51c24 1-8,11-21,25-26,28,87-89
+  s_0683cc2ca4b79a::t_db2319ce3c99cf 9-10,22-24,27,29-86
+src/main/scala/io/appthreat/atom/slicing/ReachableSlicing.scala
+  s_0683cc2ca4b79a::t_1fc4eb3a76a3da 917-923,925-926,1040,1052,1059
+  s_0683cc2ca4b79a::t_71332018d51c24 14,53-55,201,208-211,217,277-278,280,306-335,865-867,897-900,902,904-911,914-916,924,927-1039
+src/test/scala/io/appthreat/atom/slicing/JsFlowStartTests.scala
+  s_0683cc2ca4b79a::t_71332018d51c24 1-256
+docs/docs/whats-new-4.md
+  s_97dc7936d49ed3::t_e691c8cdd0e4b3 227
+  s_3a1c600159f7de::t_74865a94e22ca3 226
+  s_0683cc2ca4b79a::t_35763d7acdc0b9 215-225
+  s_0683cc2ca4b79a::t_947fe1460f1b8b 141
+build.sbt
+  s_0683cc2ca4b79a::t_edf83de4f28cf0 6
+  s_0683cc2ca4b79a::t_3a618c085a2b11 3
+ci/Dockerfile-sle
+  s_0683cc2ca4b79a::t_3a618c085a2b11 20
+ci/Dockerfile
+  s_0683cc2ca4b79a::t_3a618c085a2b11 20
+wrapper/nodejs/packages/atom/package.json
+  s_0683cc2ca4b79a::t_3a618c085a2b11 3,40-48
+ci/Dockerfile-ruby3
+  s_0683cc2ca4b79a::t_3a618c085a2b11 7
+codemeta.json
+  s_0683cc2ca4b79a::t_3a618c085a2b11 10
+ci/Dockerfile-alpine-ruby
+  s_0683cc2ca4b79a::t_3a618c085a2b11 7
+ci/Dockerfile-alpine-ruby3
+  s_0683cc2ca4b79a::t_3a618c085a2b11 7
+ci/Dockerfile-ruby
+  s_0683cc2ca4b79a::t_3a618c085a2b11 7
+wrapper/nodejs/package-lock.json
+  s_0683cc2ca4b79a::t_7a8dc99a1e98ea 1294,1303-1311,1316,1327,1338,1343,1357,1371,1385,1399,1410
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4b38ffdcc51554cc80c5ec5cebbb2f2f67dafc57",
+  "prompts": {},
+  "sessions": {
+    "s_0683cc2ca4b79a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a61d5635-5f7b-46af-a08f-0eeeeead3b9e",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": null
+    },
+    "s_3a1c600159f7de": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_2c2d26db-ffd1-4269-bc69-db64106d3d2f",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_97dc7936d49ed3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "02f970fc-c39f-46eb-b8fc-2055b0fe55b0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
