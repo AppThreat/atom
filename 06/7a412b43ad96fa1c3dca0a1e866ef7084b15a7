@@ -1,0 +1,29 @@
+.github/workflows/repotests.yml
+  s_0683cc2ca4b79a::t_faf7b530c96b54 170-172
+.github/actions/github-packages/action.yml
+  s_0683cc2ca4b79a::t_faf7b530c96b54 16-18,52,55-62
+.github/workflows/release.yml
+  s_0683cc2ca4b79a::t_faf7b530c96b54 55-58,129-132,235-238,399-401,493-496
+.github/workflows/containers.yml
+  s_0683cc2ca4b79a::t_faf7b530c96b54 107-110
+.github/workflows/pr.yml
+  s_0683cc2ca4b79a::t_faf7b530c96b54 94-96,157-159,240-242
+.github/workflows/nodejstests.yml
+  s_0683cc2ca4b79a::t_faf7b530c96b54 133-135,228-230
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "067a412b43ad96fa1c3dca0a1e866ef7084b15a7",
+  "prompts": {},
+  "sessions": {
+    "s_0683cc2ca4b79a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a61d5635-5f7b-46af-a08f-0eeeeead3b9e",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
