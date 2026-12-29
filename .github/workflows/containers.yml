@@ -104,6 +104,10 @@ jobs:
           key: ${{ runner.os }}-sbt-${{ hashfiles('**/build.sbt') }}
           lookup-only: true
       - uses: ./.github/actions/github-packages
+        with:
+          # Temporary: chen 4.0.23 is not released yet, so the image of the main branch builds it from
+          # main. A tag build uses the released chen.
+          chen-ref: ${{ github.ref_type != 'tag' && 'main' || '' }}
       - run: |
           sbt --server "stage; createDistribution"
         env:

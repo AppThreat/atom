@@ -252,5 +252,43 @@ class JsFlowStartTests extends AnyWordSpec with Matchers with BeforeAndAfterAll:
               }
           }
       }
+
+      "not be hidden by a check on another path" in {
+          val checks = reachables(
+            "checks",
+            "server.js" -> """import { exec } from 'node:child_process';
+              |import express from 'express';
+              |const app = express();
+              |const PROGRAMS = ['ls', 'du'];
+              |app.get('/prefix', (req, res) => {
+              |  const names = req.query.names.split(',');
+              |  const listings = names.filter((name) => name.startsWith('ls'));
+              |  exec(listings[0]);
+              |});
+              |app.get('/number', (req, res) => {
+              |  let id = req.query.id;
+              |  if (req.query.numeric) {
+              |    id = parseInt(id, 10);
+              |  }
+              |  exec(`kill ${id}`);
+              |});
+              |app.get('/fallback', (req, res) => {
+              |  const id = req.query.id;
+              |  const used = parseInt(id) || id;
+              |  exec(used);
+              |});
+              |app.get('/listed', (req, res) => {
+              |  const names = req.query.names.split(',');
+              |  const allowed = names.filter((name) => PROGRAMS.includes(name));
+              |  exec(allowed[0]);
+              |});
+              |app.get('/converted', (req, res) => {
+              |  const id = parseInt(req.query.id);
+              |  exec(id);
+              |});
+              |""".stripMargin
+          )
+          checks.filter(_.end.startsWith("exec")).map(_.endLine).toSet shouldBe Set(8, 15, 20)
+      }
   }
 end JsFlowStartTests

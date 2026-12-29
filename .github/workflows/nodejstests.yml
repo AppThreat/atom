@@ -130,6 +130,9 @@ jobs:
           sudo apt install -y zlib1g php-zip
         if: runner.os == 'Linux'
       - uses: ./.github/actions/github-packages
+        with:
+          # Temporary: chen 4.0.23 is not released yet, so build it from main until it is.
+          chen-ref: main
       - name: atom node tests
         run: |
           sbt --server "stage; createDistribution"
@@ -222,6 +225,9 @@ jobs:
           java-version: ${{ matrix.java-version }}
       - uses: sbt/setup-sbt@9491e4c02f17d1c7117b88ca1d882a6eb61c1895  # v1.6.1
       - uses: ./.github/actions/github-packages
+        with:
+          # Temporary: chen 4.0.23 is not released yet, so build it from main until it is.
+          chen-ref: main
       - name: build
         shell: pwsh
         run: |
