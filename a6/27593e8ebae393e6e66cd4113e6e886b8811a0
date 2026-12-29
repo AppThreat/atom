@@ -1,0 +1,37 @@
+build.sbt
+  s_0683cc2ca4b79a::t_3a618c085a2b11 3
+ci/Dockerfile-sle
+  s_0683cc2ca4b79a::t_3a618c085a2b11 20
+ci/Dockerfile
+  s_0683cc2ca4b79a::t_3a618c085a2b11 20
+wrapper/nodejs/packages/atom/package.json
+  s_0683cc2ca4b79a::t_3a618c085a2b11 3,40-48
+ci/Dockerfile-ruby3
+  s_0683cc2ca4b79a::t_3a618c085a2b11 7
+codemeta.json
+  s_0683cc2ca4b79a::t_3a618c085a2b11 10
+ci/Dockerfile-alpine-ruby
+  s_0683cc2ca4b79a::t_3a618c085a2b11 7
+ci/Dockerfile-alpine-ruby3
+  s_0683cc2ca4b79a::t_3a618c085a2b11 7
+ci/Dockerfile-ruby
+  s_0683cc2ca4b79a::t_3a618c085a2b11 7
+wrapper/nodejs/package-lock.json
+  s_0683cc2ca4b79a::t_7a8dc99a1e98ea 1294,1303-1311,1316,1327,1338,1343,1357,1371,1385,1399,1410
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a627593e8ebae393e6e66cd4113e6e886b8811a0",
+  "prompts": {},
+  "sessions": {
+    "s_0683cc2ca4b79a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a61d5635-5f7b-46af-a08f-0eeeeead3b9e",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": null
+    }
+  }
+}
