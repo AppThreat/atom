@@ -233,6 +233,11 @@ The point releases after 4.0.0 changed behavior tools that drive atom should kno
 - Flows that atom 4.0.16 had lost are reported again: through rest elements (`{ a, ...rest }`),
   setters, descriptors and `__dict__`, and through a package that hands back what it was given when
   the result of the first call is used or the value is read in a callback.
+- A run no longer goes on without end when functions that call themselves pass on an object with
+  several fields. atom 4.0.16 did on some large JavaScript packages, such as sequelize.
+- Two calls of static methods on the same library class, as in `Integer.parseInt(a)` and
+  `Integer.parseInt(b)` in Java, are no longer linked through the class name. The same holds for
+  Python's built-in types, as in `str.join`.
 
 ## Requirements
 
