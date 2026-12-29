@@ -13,7 +13,9 @@ inputs:
     required: false
     default: ''
   ivy-home:
-    description: Ivy home to publish chen into, for builds that mount their own. Defaults to sbt's.
+    description: >-
+      Ivy home to publish chen into, for builds that mount their own. Defaults to sbt's, and on a
+      self-hosted runner to one that lasts for the job only.
     required: false
     default: ''
   setup-jdk:
@@ -47,8 +49,17 @@ runs:
         CHEN_DIR: ${{ runner.temp }}/chen-branch
         CHEN_REF: ${{ inputs.chen-ref }}
         IVY_HOME: ${{ inputs.ivy-home }}
+        RUNNER_KIND: ${{ runner.environment }}
       run: |
         set -euo pipefail
+        # A self-hosted runner keeps its home directory between jobs, and an unreleased chen left there
+        # would later be used instead of the released chen of the same version. Publish into the job's
+        # temporary directory, and let the job's later sbt runs read that one.
+        if [ -z "$IVY_HOME" ] && [ "$RUNNER_KIND" = "self-hosted" ]; then
+          IVY_HOME="$RUNNER_TEMP/chen-ivy"
+          rm -rf "$RUNNER_TEMP/chen-ivy"
+          echo "JDK_JAVA_OPTIONS=${JDK_JAVA_OPTIONS:+$JDK_JAVA_OPTIONS }-Dsbt.ivy.home=$IVY_HOME" >> "$GITHUB_ENV"
+        fi
         git clone --quiet --depth 1 --branch "$CHEN_REF" https://github.com/AppThreat/chen.git "$CHEN_DIR"
         cd "$CHEN_DIR"
         sbt --server ${IVY_HOME:+"-Dsbt.ivy.home=$IVY_HOME"} -batch \

@@ -167,6 +167,9 @@ jobs:
         run: brew install sbt
         if: runner.os == 'macOS'
       - uses: ./.github/actions/github-packages
+        with:
+          # Temporary: chen 4.0.23 is not released yet, so build it from main until it is.
+          chen-ref: main
       - run: |
           sbt --server "stage; createDistribution"
           python -m pip install atom-tools
