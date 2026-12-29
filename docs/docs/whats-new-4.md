@@ -212,6 +212,19 @@ The point releases after 4.0.0 changed behavior tools that drive atom should kno
 - With `--include-crypto`, a JavaScript or TypeScript crypto operation that no framework input
   reaches is reported with the flows from the parameters of exported functions, which are the entry
   points of a library. The slices of a cryptographic library become much larger.
+- atom 4.0.16, built on chen 4.0.22, reports JavaScript and TypeScript flows from the value that brings
+  the input in, such as `req.body` or `this.model()`. The `req` or `this` in front of it is a start of
+  its own only where nothing else reaches the call.
+- Values that a closure captures, also through `this`, are followed into the closure. The fields of an
+  object are kept apart along a flow, unless a call or a closure may have written them unseen.
+- A call such as `path.resolve(name)` no longer carries `name` into every later use of `path`. An npm
+  package object that is handed a value in one statement and read in another, such as a queue, still
+  does.
+- What a user types into an Angular reactive form is followed through `toSignal`, `firstValueFrom`,
+  `lastValueFrom`, `value`, `getRawValue()` and `events`. `subject.next(value)` of rxjs is a sink.
+- Each npm package that an application registers as middleware, as in `app.use(helmet())`, has an entry
+  in the reachables slice with the package URL from the BOM. Its flow is the single node of the
+  registration, tagged `framework-middleware`. Tools that expect two nodes in a flow should allow for it.
 
 ## Requirements
 
