@@ -267,11 +267,15 @@ object ReachableSlicing:
     val exportedFlows =
         if !config.includeCryptoFlows || !JS_LANGUAGES.contains(language) then Vector.empty
         else
-          exportedCryptoPaths(atom, canonicalFlows)
-              .filterNot(isLibrarySourcedFlow)
-              .filterNot(isSanitized(_, sanitizerCalls, sinkTagPattern))
-              .filterNot(passesThroughPredicate(_, predicateCalls))
-              .filterNot(passesThroughNeutralizer(_, neutralizerNodeIds))
+          exportedCryptoPaths(
+            atom,
+            canonicalFlows,
+            path =>
+                isLibrarySourcedFlow(path) ||
+                    isSanitized(path, sanitizerCalls, sinkTagPattern) ||
+                    passesThroughPredicate(path, predicateCalls) ||
+                    passesThroughNeutralizer(path, neutralizerNodeIds)
+          )
               .map(toSlice(_, sourceSinkTagPattern, renderedNodes))
               .filter(_.flows.nonEmpty)
     val registrations =
@@ -342,9 +346,13 @@ object ReachableSlicing:
 
   /** The flows into the crypto operations that no framework input reaches from the parameters of
     * exported functions, which are the entry points of a library. One flow for each operation and
-    * parameter, the shortest.
+    * parameter, the shortest of those that `isDropped` lets through.
     */
-  private def exportedCryptoPaths(atom: Cpg, flows: Vector[ReachableFlows]): Vector[Path] =
+  private def exportedCryptoPaths(
+    atom: Cpg,
+    flows: Vector[ReachableFlows],
+    isDropped: Path => Boolean
+  ): Vector[Path] =
     val reachedByInput = flows.iterator
         .filter(_.flows.headOption.exists(_.tags.split(", ").contains(FRAMEWORK_INPUT_TAG)))
         .flatMap(_.flows.iterator.map(_.id))
@@ -361,6 +369,7 @@ object ReachableSlicing:
       operations.iterator.reachableByFlows(parameters.iterator).l
           .flatMap(fromLastSourceVisit)
           .filter(_.elements.headOption.exists(_.isInstanceOf[MethodParameterIn]))
+          .filterNot(isDropped)
           .groupBy(path => (path.elements.head.id(), path.elements.last.id()))
           .values
           .map(_.minBy(path => (path.elements.size, pathSignatureOf(path))))
@@ -1196,7 +1205,7 @@ object ReachableSlicing:
         elements.indices.exists { i =>
           val element = elements(i)
           covers(element.id()) || enclosingCallId(element).exists(call =>
-              covers(call) && continuesThrough(elements.lift(i + 1), call)
+              covers(call) && continuesThrough(element, elements.lift(i + 1), call)
           )
         } ||
         // the engine may step from a variable's definition straight to the call using it: the
@@ -1216,14 +1225,25 @@ object ReachableSlicing:
   /** Whether a flow that reached an argument of the call `callId` goes on through it: to the call,
     * or to an expression built on its result (`id = Number.parseInt(x)`). A path that only touched
     * the argument on its way elsewhere - `params.ticket_id` read for a parse, then `params` again
-    * for another member - carries the value past the sanitiser, not through it. The last element of
-    * a path has nowhere further to go.
+    * for another member - carries the value past the sanitiser, not through it. So does one that
+    * reaches an expression reading the variable beside the call too, as in `parseInt(id) || id`:
+    * the engine does not show which of the two reads it took. The last element of a path has
+    * nowhere further to go.
     */
-  private def continuesThrough(next: Option[AstNode], callId: Long): Boolean =
+  private def continuesThrough(element: AstNode, next: Option[AstNode], callId: Long): Boolean =
       next match
         case None                        => true
         case Some(n) if n.id() == callId => true
-        case Some(n)                     => n.ast.id(callId).nonEmpty
+        case Some(n) =>
+            n.ast.id(callId).headOption.exists(call => !isReadBeside(element, n, call))
+
+  /** Whether `whole` reads the variable `element` reads outside of its part `call`. */
+  private def isReadBeside(element: AstNode, whole: AstNode, call: AstNode): Boolean =
+      element match
+        case read: Identifier =>
+            val inCall = call.ast.isIdentifier.id.toSet
+            whole.ast.isIdentifier.nameExact(read.name).exists(id => !inCall.contains(id.id()))
+        case _ => false
 
   private def enclosingCallId(node: AstNode): Option[Long] =
       node match

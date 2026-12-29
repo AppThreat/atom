@@ -225,6 +225,14 @@ The point releases after 4.0.0 changed behavior tools that drive atom should kno
 - Each npm package that an application registers as middleware, as in `app.use(helmet())`, has an entry
   in the reachables slice with the package URL from the BOM. Its flow is the single node of the
   registration, tagged `framework-middleware`. Tools that expect two nodes in a flow should allow for it.
+- atom 4.0.17, built on chen 4.0.23, no longer stops with a `StackOverflowError` on JavaScript that
+  TypeScript compiled to CommonJS when an exported arrow function calls itself. atom 4.0.16 did.
+- A value that is checked on one path and not on another is reported, in JavaScript and Python. A
+  check such as `names.filter((n) => n.startsWith('ls'))` does not clear the names, while choosing
+  from a fixed list, as in `names.filter((n) => LIST.includes(n))`, does.
+- Flows that atom 4.0.16 had lost are reported again: through rest elements (`{ a, ...rest }`),
+  setters, descriptors and `__dict__`, and through a package that hands back what it was given when
+  the result of the first call is used or the value is read in a callback.
 
 ## Requirements
 

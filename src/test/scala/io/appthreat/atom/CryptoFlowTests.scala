@@ -127,6 +127,36 @@ class CryptoFlowTests extends AnyWordSpec with Matchers:
           flows("js", files, crypto = false) shouldBe Nil
       }
 
+      "start such a flow past a shorter path that is checked" in {
+          ParserTools.astgenUnavailable.foreach(reason => cancel(reason))
+          val files = Map(
+            "seal.js" ->
+                """export function seal(text, key, raw) {
+                  |  let data = parseInt(text);
+                  |  if (raw) {
+                  |    const given = text;
+                  |    const trimmed = given.trim();
+                  |    const lowered = trimmed.toLowerCase();
+                  |    const kept = lowered.normalize();
+                  |    data = kept;
+                  |  }
+                  |  return crypto.subtle.encrypt({ name: 'AES-GCM' }, key, data);
+                  |}
+                  |export function sealNumber(number, key) {
+                  |  const data = parseInt(number);
+                  |  return crypto.subtle.encrypt({ name: 'AES-GCM' }, key, data);
+                  |}
+                  |""".stripMargin,
+            "index.js" ->
+                """import { seal, sealNumber } from './seal.js';
+                  |export const all = [seal, sealNumber];
+                  |""".stripMargin
+          )
+          val starts = flows("js", files).map(_.head._2).toSet
+          starts should contain("text")
+          starts should not contain "number"
+      }
+
       "write none of these without --include-crypto" in {
           ParserTools.astgenUnavailable.foreach(reason => cancel(reason))
           ends("js", "index.js", javascript, crypto = false) shouldBe Nil
