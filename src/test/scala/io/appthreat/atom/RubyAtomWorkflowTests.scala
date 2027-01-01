@@ -109,6 +109,24 @@ class RubyAtomWorkflowTests extends AnyWordSpec with Matchers with BeforeAndAfte
 
   "atom generation for Ruby" should {
 
+      "leave out the directories of specs and dependencies, and no file that is named alike" in {
+          val ignored = Atom.RUBY_IGNORE_REGEX.r
+          Seq(
+            "spec/models/user.rb",
+            "engines/shop/spec/a.rb",
+            "lib/user_spec.rb",
+            "vendor/bundle/a.rb",
+            "app\\docs\\a.rb"
+          ).filterNot(ignored.matches) shouldBe Nil
+          Seq(
+            "app/controllers/vendors_controller.rb",
+            "app/models/special_offer.rb",
+            "lib/inspector.rb",
+            "lib/docs_helper.rb",
+            "aspects/a.rb"
+          ).filter(path => ignored.matches(path) || ignored.findFirstIn(path).nonEmpty) shouldBe Nil
+      }
+
       "build an atom from a Ruby project" in {
           requireGenerator()
           val atomFile = workspace / "generation.atom"
