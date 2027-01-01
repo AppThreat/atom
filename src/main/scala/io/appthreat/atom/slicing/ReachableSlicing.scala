@@ -1324,8 +1324,19 @@ object ReachableSlicing:
       // `ARGV` in `App.new(ARGV)`
       atom.typeRef.where(_.tag.name(sourceTagRegex))
     )
+    // What the block of `Dir.chdir(dir) { run(ARGV) }` returns, or the body of a method of the
+    // project that is named like a sink, is part of the result of the call. The sink does not act
+    // on it. The block of a constructor, as in `Tilt::ERBTemplate.new { text }`, makes the object.
+    def hasOwnResult(call: Call): Boolean =
+        call.name != "initialize" && call.argument.exists(_.isInstanceOf[MethodRef]) ||
+            call._callOut.exists { case m: Method => !m.isExternal; case _ => false }
     def actsOn(call: Call): Iterator[Expression] =
-        call.argument.where(_.tag.nameExact(SINK_ARGUMENT_TAG))
+      val tagged = call.argument.where(_.tag.nameExact(SINK_ARGUMENT_TAG)).l
+      if tagged.nonEmpty || !hasOwnResult(call) then tagged.iterator
+      else
+        call.argument.filterNot(a =>
+            a.isInstanceOf[MethodRef] || a.argumentIndex == 0 && a.code == "self"
+        )
     val (narrow, whole) = atom.tag.name(sinkTagRegex).call.l.distinct.partition(actsOn(_).nonEmpty)
     val toArguments = flowsFrom(narrow.iterator.flatMap(actsOn)).map { path =>
         path.elements.lastOption match
@@ -1333,7 +1344,11 @@ object ReachableSlicing:
               Path(path.elements ++ argument.inCall.headOption)
           case _ => path
     }
-    flowsFrom(whole.iterator) ++ toArguments ++
+    // `eval(gets)`
+    val areSources = narrow.iterator.flatMap(call =>
+        actsOn(call).where(_.tag.name(sourceTagRegex)).map(source => Path(List(source, call)))
+    )
+    flowsFrom(whole.iterator) ++ toArguments ++ areSources ++
         flowsFrom(atom.tag.name(sinkTagRegex).parameter) ++
         flowsFrom(atom.ret.where(_.tag.name(sinkTagRegex)))
   end collectRubyFlows
