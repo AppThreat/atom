@@ -905,8 +905,8 @@ object ReachableSlicing:
     * is the last path element; we check its call name (or the call enclosing it).
     *
     * The names are builtins of other languages. A JavaScript call has one of them as a method of a
-    * package or a Node module (`path.join`, `subject.next`), so there the taggers decide: a call
-    * they tagged as a sink is kept.
+    * package or a Node module (`path.join`, `subject.next`), and the `print` of PHP writes to the
+    * page as `echo` does. So there the taggers decide: a call they tagged as a sink is kept.
     */
   private def endsAtNonSink(path: Path, language: String, sinkTagPattern: Pattern): Boolean =
       path.elements.lastOption.exists { last =>
@@ -916,9 +916,12 @@ object ReachableSlicing:
           case _             => None
         call.exists(c =>
             NON_SINK_NAMES.contains(c.name) &&
-                !(JS_LANGUAGES.contains(language) && carriesTag(c, sinkTagPattern))
+                !(isJudgedByTags(language) && carriesTag(c, sinkTagPattern))
         )
       }
+
+  private def isJudgedByTags(language: String): Boolean =
+      JS_LANGUAGES.contains(language) || language == Languages.PHP
 
   private def carriesTag(node: AstNode, tagPattern: Pattern): Boolean =
       node.tag.name.exists(tagPattern.matcher(_).matches)
