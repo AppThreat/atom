@@ -90,8 +90,8 @@ class PhpFlowEndTests extends AnyWordSpec with Matchers with BeforeAndAfterAll:
           val flows = flowsOf(
             "crypto",
             """<?php
-              |$a = password_hash($_POST["p"], PASSWORD_DEFAULT);
-              |$b = password_hash($a, PASSWORD_BCRYPT);
+              |$a = password_hash("one", PASSWORD_DEFAULT);
+              |$b = password_hash("two", PASSWORD_BCRYPT);
               |""".stripMargin,
             "--include-crypto"
           )
