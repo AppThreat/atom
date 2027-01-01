@@ -6,7 +6,7 @@ import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 
-/** Which calls PHP reachables flows may end at. */
+/** Which flows `reachables` finds in a PHP page, by the line they end at. */
 class PhpFlowEndTests extends AnyWordSpec with Matchers with BeforeAndAfterAll:
 
   private var workspace: BFile = scala.compiletime.uninitialized
@@ -19,6 +19,9 @@ class PhpFlowEndTests extends AnyWordSpec with Matchers with BeforeAndAfterAll:
 
   /** The lines at which the flows of the program end. */
   private def endLines(name: String, source: String): Set[Int] =
+      flowsOf(name, source).map(_.last("lineNumber").num.toInt).toSet
+
+  private def flowsOf(name: String, source: String): List[List[ujson.Value]] =
     val projectDir = (workspace / name).createDirectories()
     (projectDir / "page.php").write(source)
     val sliceFile = workspace / s"$name.json"
@@ -34,8 +37,7 @@ class PhpFlowEndTests extends AnyWordSpec with Matchers with BeforeAndAfterAll:
       sliceFile.pathAsString,
       projectDir.pathAsString
     )).isRight shouldBe true
-    ujson.read(sliceFile.contentAsString).arr
-        .map(_("flows").arr.last("lineNumber").num.toInt).toSet
+    ujson.read(sliceFile.contentAsString).arr.map(_("flows").arr.toList).toList
 
   "a PHP flow" should {
       "end at print as it does at echo" in {
@@ -50,6 +52,32 @@ class PhpFlowEndTests extends AnyWordSpec with Matchers with BeforeAndAfterAll:
               |print htmlspecialchars($_GET["e"]);
               |""".stripMargin
           ) shouldBe Set(2, 3, 4, 5)
+      }
+  }
+
+  "a value that PHP functions share" should {
+      "be followed from one function to the other" in {
+          endLines(
+            "shared",
+            """<?php
+              |$name = $_GET["a"]; function f() { global $name; echo $name; }
+              |try { throw new Exception($_GET["b"]); } catch (Exception $e) {
+              |  echo $e->getMessage();
+              |}
+              |$ref = &$other; $other = $_GET["c"];
+              |echo $ref;
+              |function g() { $GLOBALS["d"] = $_GET["d"]; }
+              |g(); echo $d;
+              |echo $unset;
+              |""".stripMargin
+          ) shouldBe Set(2, 4, 7, 9)
+      }
+  }
+
+  "a PHP class named by the request" should {
+      "be shown as the end of its flow where all is on one line" in {
+          val flows = flowsOf("named", """<?php $c = $_GET["c"]; $o = new $c; echo "made";""")
+          flows.map(_.last("code").str) shouldBe List("$c.<alloc>()")
       }
   }
 end PhpFlowEndTests

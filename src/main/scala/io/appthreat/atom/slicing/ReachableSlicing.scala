@@ -14,6 +14,7 @@ import io.shiftleft.codepropertygraph.Cpg
 import io.shiftleft.codepropertygraph.generated.{Languages, Operators}
 import io.shiftleft.codepropertygraph.generated.nodes.*
 import io.shiftleft.semanticcpg.language.*
+import io.shiftleft.semanticcpg.utils.ArgumentBinding
 
 import java.io.{BufferedWriter, FileWriter, File as JFile}
 import java.nio.file.Files
@@ -249,7 +250,9 @@ object ReachableSlicing:
             keyOpt.exists(key => canonicalSurvivor.get(key).contains(signature)) &&
             seenSignatures.add(signature)
         }
-        .map { case (_, _, path) => toSlice(path, sourceSinkTagPattern, renderedNodes) }
+        .map { case (_, _, path) =>
+            toSlice(path, sourceSinkTagPattern, sinkTagPattern, renderedNodes)
+        }
         // Backstop: never emit an entry with no evidence. A path whose every element renders to
         // None (untagged operator calls, bare identifiers) carries a purl attribution at best and
         // no flow at all - consumers that count entries would count it as a real finding.
@@ -276,7 +279,7 @@ object ReachableSlicing:
                     passesThroughPredicate(path, predicateCalls) ||
                     passesThroughNeutralizer(path, neutralizerNodeIds)
           )
-              .map(toSlice(_, sourceSinkTagPattern, renderedNodes))
+              .map(toSlice(_, sourceSinkTagPattern, sinkTagPattern, renderedNodes))
               .filter(_.flows.nonEmpty)
     val registrations =
         if JS_LANGUAGES.contains(language) then middlewareRegistrations(atom) else Vector.empty
@@ -401,7 +404,9 @@ object ReachableSlicing:
         // An operator call (`hashlib.sha256` read as a value) is not rendered unless a source or
         // sink tag names it, so it yields no entry and cannot stand for the calls inside it.
         val standalone = algorithmCalls
-            .map(call => call -> toSlice(Path(List(call)), tagPattern, renderedNodes))
+            .map(call =>
+                call -> toSlice(Path(List(call)), tagPattern, tagPattern, renderedNodes)
+            )
             .filter { case (call, entry) => entry.flows.nonEmpty && !reported.contains(call.id) }
         val stating = algorithmCalls.iterator.map(_.id)
             .filter(id => reported.contains(id)).toSet ++ standalone.map(_._1.id)
@@ -1536,6 +1541,7 @@ object ReachableSlicing:
   private def toSlice(
     path: Path,
     sourceSinkTagPattern: Pattern,
+    sinkTagPattern: Pattern,
     renderedNodes: scala.collection.mutable.Map[Long, RenderedNode]
   ): ReachableFlows =
     val (sliceNodes, purls, _) =
@@ -1547,8 +1553,9 @@ object ReachableSlicing:
                 )
 
                 val shouldAdd = nodeOpt.isDefined && (astNode match
-                  case _: Literal | _: Identifier => !visited.contains(fileLoc)
-                  case _                          => true
+                  case _: Literal | _: Identifier =>
+                      !visited.contains(fileLoc) || isPhpSinkAtEnd(path, astNode, sinkTagPattern)
+                  case _ => true
                 )
 
                 val newNodes = if shouldAdd then nodes :+ nodeOpt.get else nodes
@@ -1556,6 +1563,17 @@ object ReachableSlicing:
         }
     ReachableFlows(flows = sliceNodes.toList, purls = purls)
   end toSlice
+
+  /** Whether `node` is where the path ends and a PHP variable that is a sink itself, as `$f` is in
+    * `$f = $_GET["f"]; $f($x);`. It is shown also where the line has been, or the flow would end
+    * before its sink.
+    */
+  private def isPhpSinkAtEnd(path: Path, node: AstNode, sinkTagPattern: Pattern): Boolean =
+      node match
+        case i: Identifier =>
+            path.elements.lastOption.contains(i) && ArgumentBinding.isPhp(i) &&
+            carriesTag(i, sinkTagPattern)
+        case _ => false
 
   /** True when the node carries a tag matching the run's source or sink tag patterns. Language
     * neutral: an operator call a tagger deliberately marked is by definition a meaningful flow
