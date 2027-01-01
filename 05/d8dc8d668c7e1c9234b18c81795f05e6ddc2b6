@@ -1,0 +1,21 @@
+src/main/scala/io/appthreat/atom/Atom.scala
+  s_0cb376f166bfad::t_6ef6f90e9fa07a 187-190
+src/test/scala/io/appthreat/atom/RubyAtomWorkflowTests.scala
+  s_0cb376f166bfad::t_ed67d88252d42e 112-129
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "05d8dc8d668c7e1c9234b18c81795f05e6ddc2b6",
+  "prompts": {},
+  "sessions": {
+    "s_0cb376f166bfad": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fe27f5f6-4694-4b85-b55d-421de68e0181",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
