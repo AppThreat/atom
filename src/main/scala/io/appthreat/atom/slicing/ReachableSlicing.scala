@@ -402,7 +402,8 @@ object ReachableSlicing:
             .filterNot(_.method.isExternal)
             .l.distinctBy(_.id)
         // An operator call (`hashlib.sha256` read as a value) is not rendered unless a source or
-        // sink tag names it, so it yields no entry and cannot stand for the calls inside it.
+        // sink tag names it or it is a PHP constant, so it yields no entry and cannot stand for
+        // the calls inside it.
         val standalone = algorithmCalls
             .map(call =>
                 call -> toSlice(Path(List(call)), tagPattern, tagPattern, renderedNodes)
@@ -1582,6 +1583,12 @@ object ReachableSlicing:
   private def carriesSourceOrSinkTag(node: AstNode, sourceSinkTagPattern: Pattern): Boolean =
       node.tag.name.exists(sourceSinkTagPattern.matcher(_).matches)
 
+  /** Whether `call` reads a PHP constant that names a crypto algorithm, as `PASSWORD_DEFAULT` does
+    * in `password_hash($p, PASSWORD_DEFAULT)`. It is where a crypto flow starts.
+    */
+  private def isPhpAlgorithm(call: Call): Boolean =
+      ArgumentBinding.isPhp(call) && call.tag.name.exists(_ == CRYPTO_ALGORITHM_TAG)
+
   /** The call an identifier is shown with: its own call, or - where that is lowering with a
     * synthetic code (a template literal is `<operator>.formatString(...)`) - the nearest call
     * around it written in the source, such as the request the template is the URL of.
@@ -1690,7 +1697,9 @@ object ReachableSlicing:
           // taggers marked this one as a source or sink. Python lowers `request.form["n"]` to
           // `<operator>.indexAccess` and tags that call as framework-input; dropping it made every
           // Flask-style flow start at an intermediate node instead of its source.
-          if isOperatorCall && !carriesSourceOrSinkTag(c, sourceSinkTagPattern) then
+          if isOperatorCall && !carriesSourceOrSinkTag(c, sourceSinkTagPattern) &&
+            !isPhpAlgorithm(c)
+          then
             (None, purls)
           else
             val resolvedCallee = c.callee(using NoResolve).headOption

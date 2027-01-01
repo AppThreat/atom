@@ -21,12 +21,15 @@ class PhpFlowEndTests extends AnyWordSpec with Matchers with BeforeAndAfterAll:
   private def endLines(name: String, source: String): Set[Int] =
       flowsOf(name, source).map(_.last("lineNumber").num.toInt).toSet
 
-  private def flowsOf(name: String, source: String): List[List[ujson.Value]] =
+  private def flowsOf(
+    name: String,
+    source: String,
+    options: String*
+  ): List[List[ujson.Value]] =
     val projectDir = (workspace / name).createDirectories()
     (projectDir / "page.php").write(source)
     val sliceFile = workspace / s"$name.json"
-    Atom.run(Array(
-      "reachables",
+    Atom.run(Array("reachables") ++ options ++ Array(
       "--cache",
       "none",
       "-l",
@@ -38,6 +41,7 @@ class PhpFlowEndTests extends AnyWordSpec with Matchers with BeforeAndAfterAll:
       projectDir.pathAsString
     )).isRight shouldBe true
     ujson.read(sliceFile.contentAsString).arr.map(_("flows").arr.toList).toList
+  end flowsOf
 
   "a PHP flow" should {
       "end at print as it does at echo" in {
@@ -78,6 +82,21 @@ class PhpFlowEndTests extends AnyWordSpec with Matchers with BeforeAndAfterAll:
       "be shown as the end of its flow where all is on one line" in {
           val flows = flowsOf("named", """<?php $c = $_GET["c"]; $o = new $c; echo "made";""")
           flows.map(_.last("code").str) shouldBe List("$c.<alloc>()")
+      }
+  }
+
+  "a PHP constant that names a crypto algorithm" should {
+      "be shown as the start of the flow into the operation" in {
+          val flows = flowsOf(
+            "crypto",
+            """<?php
+              |$a = password_hash($_POST["p"], PASSWORD_DEFAULT);
+              |$b = password_hash($a, PASSWORD_BCRYPT);
+              |""".stripMargin,
+            "--include-crypto"
+          )
+          flows.map(f => f.head("code").str -> f.last("lineNumber").num.toInt).toSet shouldBe
+              Set("PASSWORD_DEFAULT" -> 2, "PASSWORD_BCRYPT" -> 3)
       }
   }
 end PhpFlowEndTests
