@@ -53,9 +53,9 @@ jobs:
           cache: ''
       - uses: ./.github/actions/github-packages
         with:
-          # Temporary: chen 4.0.23 is not released yet, so a pull request builds it from main. A tag
-          # build uses the released chen.
-          chen-ref: ${{ github.event_name == 'pull_request' && 'main' || '' }}
+          # Temporary: a pull request builds the chen of https://github.com/AppThreat/chen/pull/412, and
+          # main again once that is merged. A tag build uses the released chen.
+          chen-ref: ${{ github.event_name == 'pull_request' && 'perf/php-large-sites' || '' }}
       - uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756  # v1.13.0
         with:
           arch: amd64
@@ -127,9 +127,9 @@ jobs:
       - uses: oras-project/setup-oras@7aaaa39a92a58d993bf61fb110ec1fe52ce4b965  # v2.0.5
       - uses: ./.github/actions/github-packages
         with:
-          # Temporary: chen 4.0.23 is not released yet, so a pull request builds it from main. A tag
-          # build uses the released chen.
-          chen-ref: ${{ github.event_name == 'pull_request' && 'main' || '' }}
+          # Temporary: a pull request builds the chen of https://github.com/AppThreat/chen/pull/412, and
+          # main again once that is merged. A tag build uses the released chen.
+          chen-ref: ${{ github.event_name == 'pull_request' && 'perf/php-large-sites' || '' }}
       - run: |
           wget https://github.com/upx/upx/releases/download/v5.0.1/upx-5.0.1-amd64_linux.tar.xz
           tar -xvf upx-5.0.1-amd64_linux.tar.xz
@@ -233,9 +233,9 @@ jobs:
       - uses: oras-project/setup-oras@7aaaa39a92a58d993bf61fb110ec1fe52ce4b965  # v2.0.5
       - uses: ./.github/actions/github-packages
         with:
-          # Temporary: chen 4.0.23 is not released yet, so a pull request builds it from main. A tag
-          # build uses the released chen.
-          chen-ref: ${{ github.event_name == 'pull_request' && 'main' || '' }}
+          # Temporary: a pull request builds the chen of https://github.com/AppThreat/chen/pull/412, and
+          # main again once that is merged. A tag build uses the released chen.
+          chen-ref: ${{ github.event_name == 'pull_request' && 'perf/php-large-sites' || '' }}
       - run: |
           wget https://github.com/upx/upx/releases/download/v5.0.1/upx-5.0.1-arm64_linux.tar.xz
           tar -xvf upx-5.0.1-arm64_linux.tar.xz
@@ -396,9 +396,9 @@ jobs:
       - uses: oras-project/setup-oras@7aaaa39a92a58d993bf61fb110ec1fe52ce4b965  # v2.0.5
       - uses: ./.github/actions/github-packages
         with:
-          # Temporary: chen 4.0.23 is not released yet, so a pull request builds it from main. A tag
-          # build uses the released chen.
-          chen-ref: ${{ github.event_name == 'pull_request' && 'main' || '' }}
+          # Temporary: a pull request builds the chen of https://github.com/AppThreat/chen/pull/412, and
+          # main again once that is merged. A tag build uses the released chen.
+          chen-ref: ${{ github.event_name == 'pull_request' && 'perf/php-large-sites' || '' }}
           setup-jdk: 'true'
           ivy-home: ${{ github.workspace }}/.cache/native-image-musl/ivy2
       - run: |
@@ -491,9 +491,9 @@ jobs:
       - uses: sbt/setup-sbt@9491e4c02f17d1c7117b88ca1d882a6eb61c1895  # v1.6.1
       - uses: ./.github/actions/github-packages
         with:
-          # Temporary: chen 4.0.23 is not released yet, so a pull request builds it from main. A tag
-          # build uses the released chen.
-          chen-ref: ${{ github.event_name == 'pull_request' && 'main' || '' }}
+          # Temporary: a pull request builds the chen of https://github.com/AppThreat/chen/pull/412, and
+          # main again once that is merged. A tag build uses the released chen.
+          chen-ref: ${{ github.event_name == 'pull_request' && 'perf/php-large-sites' || '' }}
       - name: Install deps
         run: |
           sudo apt update -y

@@ -168,8 +168,9 @@ jobs:
         if: runner.os == 'macOS'
       - uses: ./.github/actions/github-packages
         with:
-          # Temporary: chen 4.0.23 is not released yet, so build it from main until it is.
-          chen-ref: main
+          # Temporary: this change needs https://github.com/AppThreat/chen/pull/412. Build chen from
+          # main again once that is merged, and use the released chen once 4.0.23 is out.
+          chen-ref: perf/php-large-sites
       - run: |
           sbt --server "stage; createDistribution"
           python -m pip install atom-tools

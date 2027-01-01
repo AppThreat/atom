@@ -92,8 +92,9 @@ jobs:
       - uses: ./.github/actions/github-packages
         if: env.CODE == 'true'
         with:
-          # Temporary: chen 4.0.23 is not released yet, so build it from main until it is.
-          chen-ref: main
+          # Temporary: this change needs https://github.com/AppThreat/chen/pull/412. Build chen from
+          # main again once that is merged, and use the released chen once 4.0.23 is out.
+          chen-ref: perf/php-large-sites
       # Before `sbt test`: the C frontend workflow tests cancel their EDG cases without edga
       - uses: ./.github/actions/edga
         if: env.CODE == 'true'
@@ -155,8 +156,9 @@ jobs:
       - uses: coursier/cache-action@ee0650f98295f27a505e4bfd284c9bfaa913a465  # v9.0.1
       - uses: ./.github/actions/github-packages
         with:
-          # Temporary: chen 4.0.23 is not released yet, so build it from main until it is.
-          chen-ref: main
+          # Temporary: this change needs https://github.com/AppThreat/chen/pull/412. Build chen from
+          # main again once that is merged, and use the released chen once 4.0.23 is out.
+          chen-ref: perf/php-large-sites
       # Before `sbt test`: the workflow tests probe for astgen and cancel without it
       - uses: ./.github/actions/parsetools-from-main
       # only the JavaScript groups of the cross-language suite: a checkout of atom-parsetools has no
@@ -238,8 +240,9 @@ jobs:
       - uses: sbt/setup-sbt@9491e4c02f17d1c7117b88ca1d882a6eb61c1895  # v1.6.1
       - uses: ./.github/actions/github-packages
         with:
-          # Temporary: chen 4.0.23 is not released yet, so build it from main until it is.
-          chen-ref: main
+          # Temporary: this change needs https://github.com/AppThreat/chen/pull/412. Build chen from
+          # main again once that is merged, and use the released chen once 4.0.23 is out.
+          chen-ref: perf/php-large-sites
       # Before `sbt test`: the C frontend workflow tests cancel their EDG cases without edga
       - uses: ./.github/actions/edga
       - run: |
