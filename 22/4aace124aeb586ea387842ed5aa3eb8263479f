@@ -1,0 +1,28 @@
+src/main/scala/io/appthreat/atom/slicing/ReachableSlicing.scala
+  s_0cb376f166bfad::t_b91494fc0d4410 1544,1556-1557,1567-1576
+  s_0cb376f166bfad::t_0168e5781254b7 17,253-255,282,407-409,1558
+  s_0cb376f166bfad::t_29d681bf97242d 1577
+src/test/scala/io/appthreat/atom/slicing/PhpFlowEndTests.scala
+  s_0cb376f166bfad::t_2621bf0c69a850 22-24,40,57-76,78,81-82
+  s_0cb376f166bfad::t_0168e5781254b7 77,79
+  s_0cb376f166bfad::t_236127f10aaae2 80
+  s_0cb376f166bfad::t_e0a492c90ecc1a 9
+src/main/scala/io/appthreat/atom/dataflows/OssDataFlow.scala
+  s_0cb376f166bfad::t_4bb7845d9d04c4 5-8,46-48,52-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "224aace124aeb586ea387842ed5aa3eb8263479f",
+  "prompts": {},
+  "sessions": {
+    "s_0cb376f166bfad": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fe27f5f6-4694-4b85-b55d-421de68e0181",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
