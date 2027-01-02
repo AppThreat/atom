@@ -7,11 +7,12 @@ import io.appthreat.dataflowengineoss.passes.reachingdef.{
 import io.appthreat.dataflowengineoss.queryengine.CallSemantics
 import io.appthreat.dataflowengineoss.semanticsloader.{FlowMapping, ParameterNode, Semantics}
 import io.shiftleft.codepropertygraph.Cpg
-import io.shiftleft.codepropertygraph.generated.{Languages, Operators}
+import io.shiftleft.codepropertygraph.generated.{EdgeTypes, Languages, Operators}
 import io.shiftleft.codepropertygraph.generated.nodes.*
 import io.shiftleft.passes.CpgPass
 import io.shiftleft.semanticcpg.language.*
 import overflowdb.BatchedUpdate.CreateEdge
+import overflowdb.Edge
 
 import scala.collection.mutable
 import scala.jdk.CollectionConverters.*
@@ -138,6 +139,25 @@ object CSharedValuePass:
 
   /** As many as chen allows a PHP variable between files. */
   val MaxPairs: Int = 500
+
+  /** Removes the links from the loaded graph, for the rules that follow values within one function.
+    */
+  def unlink(atom: Cpg): Unit =
+      atom.graph.edges(EdgeTypes.REACHING_DEF).asScala.filter(isLink).toList.foreach(_.remove())
+
+  /** Whether the edge is between two functions and is not one of a static member, which links two
+    * field accesses.
+    */
+  private def isLink(edge: Edge): Boolean =
+      (edge.outNode(), edge.inNode()) match
+        case (write: Expression, read: Expression) =>
+            !(isFieldAccess(write) && isFieldAccess(read)) && write.method != read.method
+        case _ => false
+
+  private def isFieldAccess(node: Expression): Boolean = node match
+    case call: Call =>
+        call.name == Operators.fieldAccess || call.name == Operators.indirectFieldAccess
+    case _ => false
 
   private case class Pair(edge: CreateEdge, write: Expression, read: Expression)
 

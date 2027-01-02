@@ -4,6 +4,7 @@ import better.files.File
 import io.appthreat.x2cpg.Defines.TemplateArgsTag
 import io.appthreat.x2cpg.Defines.TemplateTag
 import io.appthreat.atom.dataflows.OssDataFlow
+import io.appthreat.atom.passes.CSharedValuePass
 import io.appthreat.atom.slicing.SliceFiles
 import io.appthreat.atom.slicing.callsites.VendoredCode
 import io.circe.syntax.EncoderOps
@@ -122,6 +123,7 @@ object MemorySafetyCommands:
         )
       if !cpg.metaData.overlays.contains(OssDataFlow.overlayName) then
         Atom.applyDataFlowLayer(config, cpg)
+      else CSharedValuePass.unlink(cpg)
       Atom.applyMemorySafetyOverlay(cpg, config)
     // A marker-carrying reused atom was overlaid when it was built, so its build consumed the
     // memory-api options and this run's would be silently ignored. (A run whose overlay just ran
