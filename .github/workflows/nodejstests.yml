@@ -1,6 +1,8 @@
 name: langtests
+# A draft skips the tests, see pr.yml. They run once it is marked as ready for review.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   merge_group:
   workflow_dispatch:
 concurrency:
@@ -37,7 +39,7 @@ jobs:
 
   lang-testing:
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.code == 'true' && !github.event.pull_request.draft
     strategy:
       fail-fast: false
       matrix:
@@ -165,7 +167,7 @@ jobs:
           which scalasem
   nodejs-testing-windows:
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.code == 'true' && !github.event.pull_request.draft
     runs-on: windows-latest
     strategy:
       fail-fast: false
@@ -259,7 +261,7 @@ jobs:
 
   # The required check for this workflow: one name that stays the same whatever the matrices
   # hold. It passes when every lang-testing and nodejs-testing-windows leg passed, or were skipped
-  # because only documentation changed.
+  # because only documentation changed or the pull request is a draft.
   langtests:
     needs: [changes, lang-testing, nodejs-testing-windows]
     if: ${{ always() }}
@@ -269,13 +271,14 @@ jobs:
         env:
           CHANGES: ${{ needs.changes.result }}
           CODE: ${{ needs.changes.outputs.code }}
+          DRAFT: ${{ github.event.pull_request.draft == true }}
         run: |
           set -euo pipefail
           [ "$CHANGES" = success ] || { echo "changes: $CHANGES"; exit 1; }
           check() {
             case "$2" in
               success) ;;
-              skipped) [ "$CODE" != true ] || { echo "$1 skipped although code changed"; exit 1; } ;;
+              skipped) [ "$CODE" != true ] || [ "$DRAFT" = true ] || { echo "$1 skipped although code changed"; exit 1; } ;;
               *) echo "$1: $2"; exit 1 ;;
             esac
           }

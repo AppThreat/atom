@@ -3,8 +3,13 @@ name: pull_request
 # trigger on every pull request and on merge-group builds; the heavy language and repo-test
 # matrices skip merge-group builds via their own if:. A change that the build does not read
 # reports the required checks, but builds nothing (see `changes`).
+#
+# A draft runs the unit tests on Ubuntu only. Everything runs once it is marked as ready for review,
+# and until then the pr-tests check for Windows is missing, so that it cannot be merged on the
+# result of its draft. `gh workflow run <workflow file> --ref <branch>` runs everything on a draft.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   merge_group:
   workflow_dispatch:
 concurrency:
@@ -48,7 +53,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest]
+        os: ${{ fromJSON(github.event.pull_request.draft && '["ubuntu-latest"]' || '["windows-latest", "macos-latest"]') }}
     # a check with nothing to build needs no Windows or macOS machine: its name comes from the
     # matrix values. (A skipped matrix job would report one unexpanded name, not these.)
     # GitHub-hosted Apple silicon runners are scarce, so macOS runs on appthreat-mac, the self-hosted
@@ -131,7 +136,9 @@ jobs:
   # (a merge-group build or a documentation change skips it, and a skipped check counts as passed).
   js-parsetools-main:
     needs: changes
-    if: github.event_name == 'pull_request' && needs.changes.outputs.code == 'true'
+    if: >-
+      github.event_name != 'merge_group' && !github.event.pull_request.draft
+      && needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -174,7 +181,7 @@ jobs:
   testing:
     needs: changes
     # a skipped job reports success, which is what a required check wants of a documentation change
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.code == 'true' && !github.event.pull_request.draft
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1

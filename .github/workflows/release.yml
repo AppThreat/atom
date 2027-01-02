@@ -4,6 +4,8 @@ on:
     tags:
       - 'v*'
   pull_request:
+    # a draft builds no binaries, they are built once it is marked as ready for review
+    types: [opened, synchronize, reopened, ready_for_review]
     # documentation and container definitions build nothing here (see .github/actions/changes)
     paths-ignore:
       - 'docs/**'
@@ -27,7 +29,7 @@ env:
   IMAGE_NAME: appthreat/atom
 jobs:
   release-win:
-    if: github.repository_owner == 'appthreat'
+    if: github.repository_owner == 'appthreat' && !github.event.pull_request.draft
     concurrency: release-win
     runs-on: windows-latest
     permissions:
@@ -97,7 +99,7 @@ jobs:
           retention-days: 30
 
   release:
-    if: github.repository_owner == 'appthreat'
+    if: github.repository_owner == 'appthreat' && !github.event.pull_request.draft
     concurrency: release
     runs-on: ubuntu-22.04
     permissions:
@@ -203,7 +205,7 @@ jobs:
           retention-days: 30
 
   release-arm64:
-    if: github.repository_owner == 'appthreat'
+    if: github.repository_owner == 'appthreat' && !github.event.pull_request.draft
     concurrency: release-arm64
     runs-on: ubuntu-22.04-arm
     permissions:
@@ -381,7 +383,7 @@ jobs:
           retention-days: 30
 
   release-linux-musl-amd64:
-    if: github.repository_owner == 'appthreat'
+    if: github.repository_owner == 'appthreat' && !github.event.pull_request.draft
     concurrency: release-linux-musl-amd64
     runs-on: ubuntu-22.04
     permissions:
