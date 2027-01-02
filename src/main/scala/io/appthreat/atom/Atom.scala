@@ -2581,7 +2581,8 @@ object Atom:
           new OssDataFlow(new OssDataFlowOptions(
             maxNumberOfDefinitions = config.maxNumDef,
             useFluxEngine = config.useFluxEngine,
-            extraFlows = dependencySemantics(atom)
+            extraFlows = dependencySemantics(atom),
+            linkCSharedValues = !needsMemorySafetyOverlay(config)
           ))
               .run(new LayerCreatorContext(atom))
       }
