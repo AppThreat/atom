@@ -1,0 +1,43 @@
+build.sbt
+  s_e2efdd49f2b559::t_15cef2c5bf67e1 42
+lib/README.md
+  s_0cb376f166bfad::t_6b4ee5411fbaa0 3,5-6
+lib/org.eclipse.cdt.core_9.4.0.202611150914.jar.ABOUT
+  s_0cb376f166bfad::t_178cd61951d579 1,3,5
+lib/org.eclipse.cdt.core_9.4.0.202611150914.jar.sha512
+  s_0cb376f166bfad::t_d71850366c4cc4 1
+project/plugins.sbt
+  s_0cb376f166bfad::t_21d2b6b369c216 3
+src/main/resources/META-INF/native-image/io.appthreat/atom-generated/reachability-metadata.json
+  s_0cb376f166bfad::t_dcbc12ebc2241f 701-705,869-874
+src/test/scala/io/appthreat/atom/CCallSitesTests.scala
+  s_e2efdd49f2b559::t_b19fa74acbd321 129,133-137,140,142
+src/test/scala/io/appthreat/atom/JsonSchemas.scala
+  s_e2efdd49f2b559::t_ccfcfed0984c67 1-17
+src/test/scala/io/appthreat/atom/MemorySafetyCommandTests.scala
+  s_0cb376f166bfad::t_16c823eca9fc2a 1703,1706,1709,1750-1751,1754,1757,1760-1761,1774,1777-1778
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8f58e77b3459c1a74eef9fc27c99f5a2c059b6d9",
+  "prompts": {},
+  "sessions": {
+    "s_0cb376f166bfad": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fe27f5f6-4694-4b85-b55d-421de68e0181",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
