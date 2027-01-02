@@ -1,0 +1,25 @@
+src/main/scala/io/appthreat/atom/Atom.scala
+  s_0cb376f166bfad::t_d8f65bfa366321 2584-2585
+src/main/scala/io/appthreat/atom/dataflows/OssDataFlow.scala
+  s_0cb376f166bfad::t_6f87157b7eaad8 3,31-34,38-39,55-56,63
+src/main/scala/io/appthreat/atom/passes/CSharedValuePass.scala
+  s_0cb376f166bfad::t_ed0aaed00058eb 1-248
+src/test/scala/io/appthreat/atom/slicing/CSharedValueTests.scala
+  s_0cb376f166bfad::t_c081e84b01056e 1-264
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0f9a0226f593fa79ad9768e324b348063896a507",
+  "prompts": {},
+  "sessions": {
+    "s_0cb376f166bfad": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fe27f5f6-4694-4b85-b55d-421de68e0181",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
