@@ -1,0 +1,23 @@
+src/main/scala/io/appthreat/atom/MemorySafetyCommands.scala
+  s_0cb376f166bfad::t_cefdbb47572617 7,126
+src/main/scala/io/appthreat/atom/passes/CSharedValuePass.scala
+  s_0cb376f166bfad::t_2043eb06e7e235 10,15,143-161
+src/test/scala/io/appthreat/atom/MemorySafetyReuseAtomTests.scala
+  s_0cb376f166bfad::t_c870b7e2b10e2d 19-22,44-60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "84de9a9c82a49d0f49f4b1f98e06d5ef3656668c",
+  "prompts": {},
+  "sessions": {
+    "s_0cb376f166bfad": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fe27f5f6-4694-4b85-b55d-421de68e0181",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
