@@ -30,7 +30,13 @@ class CSharedValueTests extends AnyWordSpec with Matchers:
       )).isRight shouldBe true
       ujson.read(slices.contentAsString).arr.map(_("flows").arr)
           .filter(_.head("name").str == "argv")
-          .flatMap(flow => """json_\w+""".r.findAllIn(flow.last("code").str))
+          .flatMap { flow =>
+            // the last step may be the argument alone, so the call is read from its line
+            val end  = flow.last
+            val file = project / BFile(end("parentFileName").str).name
+            file.lines.drop(end("lineNumber").num.toInt - 1).headOption
+          }
+          .flatMap("""json_\w+""".r.findAllIn(_))
           .toSet
     finally dir.delete(swallowIOExceptions = true)
     end try
@@ -203,7 +209,7 @@ class CSharedValueTests extends AnyWordSpec with Matchers:
                    |"""
             )
           sinksWith(3) shouldBe Set("json_handle")
-          sinksWith(40) shouldBe empty
+          sinksWith(100) shouldBe empty
       }
   }
 
@@ -215,6 +221,8 @@ class CSharedValueTests extends AnyWordSpec with Matchers:
                 """class Box {
                   |  char *data;
                   |  char *other;
+                  |  char *kept;
+                  |  char *swept;
                   |  char *replaced;
                   |  char *assigned;
                   |  char *hidden;
@@ -223,6 +231,9 @@ class CSharedValueTests extends AnyWordSpec with Matchers:
                   |  Box(char *value) {
                   |    data = value;
                   |    other = "none";
+                  |    this->kept = value;
+                  |    this->swept = value;
+                  |    this->swept = "none";
                   |    replaced = value;
                   |    replaced = "none";
                   |    assigned = value;
@@ -233,6 +244,8 @@ class CSharedValueTests extends AnyWordSpec with Matchers:
                   |    const char *hidden = "none";
                   |    json_data(data);
                   |    json_other(other);
+                  |    json_kept(this->kept);
+                  |    json_swept(this->swept);
                   |    json_replaced(replaced);
                   |    assigned = "none";
                   |    json_assigned(assigned);
@@ -258,7 +271,7 @@ class CSharedValueTests extends AnyWordSpec with Matchers:
                   |  return 0;
                   |}
                   |"""
-          ) shouldBe Set("json_data")
+          ) shouldBe Set("json_data", "json_kept")
       }
   }
 end CSharedValueTests

@@ -2,7 +2,8 @@ package io.appthreat.atom.passes
 
 import io.appthreat.dataflowengineoss.passes.reachingdef.{
     GlobalVariableDefUsePass,
-    MemberDefUsePass
+    MemberDefUsePass,
+    SharedVariable
 }
 import io.appthreat.dataflowengineoss.queryengine.CallSemantics
 import io.appthreat.dataflowengineoss.semanticsloader.{FlowMapping, ParameterNode, Semantics}
@@ -11,7 +12,7 @@ import io.shiftleft.codepropertygraph.generated.{EdgeTypes, Languages, Operators
 import io.shiftleft.codepropertygraph.generated.nodes.*
 import io.shiftleft.passes.CpgPass
 import io.shiftleft.semanticcpg.language.*
-import overflowdb.BatchedUpdate.CreateEdge
+import io.shiftleft.semanticcpg.utils.Limits
 import overflowdb.Edge
 
 import scala.collection.mutable
@@ -20,9 +21,9 @@ import scala.jdk.CollectionConverters.*
 /** Links what one C or C++ function writes to a global variable, or a member function to a data
   * member, to the reads in other functions.
   *
-  * chen's [[GlobalVariableDefUsePass]] and [[MemberDefUsePass]] find the writes and the reads and
-  * pair each with each, which for a handle or a scratch buffer used all over a program makes tens
-  * of thousands of edges. This pass keeps the pairs a value can follow:
+  * chen's [[GlobalVariableDefUsePass]] and [[MemberDefUsePass]] find the writes and the reads. To
+  * pair each with each would make tens of thousands of edges for a handle or a scratch buffer that
+  * is used all over a program. This pass links the pairs a value can follow:
   *
   *   - the write changes the variable. A number passed to a call by value is not changed, nor is an
   *     argument that the function called only reads,
@@ -32,8 +33,8 @@ import scala.jdk.CollectionConverters.*
   *   - the two are not in files that each have a `main` function, which makes them parts of
   *     different programs.
   *
-  * A variable with more than [[CSharedValuePass.MaxPairs]] pairs left is linked within each file
-  * only, and not at all where one file has more than that.
+  * A variable with more than [[Limits.CPairs]] pairs left is linked within each file only, and not
+  * at all where one file has more than that.
   */
 class CSharedValuePass(atom: Cpg)(implicit semantics: Semantics) extends CpgPass(atom):
 
@@ -48,37 +49,42 @@ class CSharedValuePass(atom: Cpg)(implicit semantics: Semantics) extends CpgPass
 
   override def run(dstGraph: DiffGraphBuilder): Unit =
       if atom.metaData.language.exists(l => l == Languages.NEWC || l == Languages.C) then
-        Seq(new GlobalVariableDefUsePass(atom), new MemberDefUsePass(atom)).foreach { pass =>
-          val candidates = new DiffGraphBuilder
-          pass.run(candidates)
-          candidates.iterator().asScala.collect { case edge: CreateEdge => edge }
-              .toList.groupBy(variableOf)
-              .foreach { (variable, edges) =>
-                  withinLimit(pairsToFollow(variable, edges)).foreach(pair =>
-                      dstGraph.addEdge(
-                        pair.write,
-                        pair.read,
-                        pair.edge.label,
-                        pair.edge.propertiesAndKeys*
-                      )
-                  )
-              }
-        }
+        val variables = new GlobalVariableDefUsePass(atom).sharedVariables ++
+            new MemberDefUsePass(atom).sharedVariables
+        variables.foreach(v =>
+            pairsToFollow(v).foreach((write, read) => v.link(write, read, dstGraph))
+        )
 
-  private def pairsToFollow(variable: String, edges: List[CreateEdge]): List[Pair] =
-    val pairs =
-        edges.map(e => Pair(e, e.src.asInstanceOf[Expression], e.dst.asInstanceOf[Expression]))
-            .filter(p => mayShareProgram(p.write, p.read))
-    val writes  = pairs.map(_.write).distinct.filter(changes(_, variable))
-    val reads   = pairs.map(_.read).distinct.filterNot(isReplaced)
+  private def pairsToFollow(variable: SharedVariable): List[Pair] =
+    val writes = variable.writes.filter(w =>
+        variable.uses.exists(mayReach(w, _)) && changes(w, variable.name)
+    )
+    val reads = variable.uses.filter(r =>
+        !isReplaced(r) && variable.writes.exists(mayReach(_, r))
+    )
     val writing = methodsRunning(writes)
     val reading = methodsRunning(reads)
     val leaving = writes.filter { write =>
       val start = assignmentOf(write).orElse(write.inCall.headOption).getOrElse(write)
       walk(start, assignmentOf(write).flatMap(targetOf).getOrElse(write), _._cfgOut, reading)
-    }.toSet
-    val arriving = reads.filter(read => walk(read, read, _._cfgIn, writing)).toSet
-    pairs.filter(p => leaving(p.write) && arriving(p.read))
+    }
+    withinLimit(leaving, reads.filter(read => walk(read, read, _._cfgIn, writing)))
+
+  /** The pairs of a write and a read, no more of them than the limit. */
+  private def withinLimit(writes: List[Expression], reads: List[Expression]): List[Pair] =
+    def pairsOf(from: List[Expression], to: List[Expression]): Option[List[Pair]] =
+      val some = from.iterator.flatMap(w => to.iterator.filter(mayReach(w, _)).map(w -> _))
+          .take(Limits.CPairs + 1).toList
+      Option.when(some.sizeIs <= Limits.CPairs)(some)
+    pairsOf(writes, reads).getOrElse {
+        val readsByFile = reads.groupBy(_.method.filename)
+        writes.groupBy(_.method.filename).toList.flatMap((file, inFile) =>
+            pairsOf(inFile, readsByFile.getOrElse(file, Nil)).getOrElse(Nil)
+        )
+    }
+
+  private def mayReach(write: Expression, read: Expression): Boolean =
+      write != read && write.method != read.method && mayShareProgram(write, read)
 
   private def mayShareProgram(write: Expression, read: Expression): Boolean =
       write.method.filename == read.method.filename ||
@@ -137,9 +143,6 @@ end CSharedValuePass
 
 object CSharedValuePass:
 
-  /** As many as chen allows a PHP variable between files. */
-  val MaxPairs: Int = 500
-
   /** Removes the links from the loaded graph, for the rules that follow values within one function.
     */
   def unlink(atom: Cpg): Unit =
@@ -159,7 +162,7 @@ object CSharedValuePass:
         call.name == Operators.fieldAccess || call.name == Operators.indirectFieldAccess
     case _ => false
 
-  private case class Pair(edge: CreateEdge, write: Expression, read: Expression)
+  private type Pair = (Expression, Expression)
 
   /** Library functions that chen has no summary of and that leave their arguments as they are. */
   private val OnlyReading = Set(
@@ -207,16 +210,6 @@ object CSharedValuePass:
     "float",
     "double"
   )
-
-  /** The name of a global variable, or the class and name of a member. */
-  private def variableOf(edge: CreateEdge): String = edge.propertiesAndKeys(1).toString
-
-  private def withinLimit(pairs: List[Pair]): List[Pair] =
-      if pairs.sizeIs <= MaxPairs then pairs
-      else
-        pairs.filter(p => p.write.method.filename == p.read.method.filename)
-            .groupBy(_.write.method.filename).values
-            .filter(_.sizeIs <= MaxPairs).flatten.toList
 
   /** The assignment that is `node`, as chen gives the write of a member, or has it as its target.
     */
