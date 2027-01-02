@@ -1,0 +1,25 @@
+.github/workflows/nodejstests.yml
+  s_0cb376f166bfad::t_b7b44e1d5f4333 2,5,42,170,264,274,281
+.github/workflows/pr.yml
+  s_0cb376f166bfad::t_21f346aa7d5061 6-9,12,56,139-141,184
+.github/workflows/release.yml
+  s_0cb376f166bfad::t_62c5429571350a 7-8,32,102,208,386
+.github/workflows/repotests.yml
+  s_0cb376f166bfad::t_e9f42058942614 2,5,42,258-259,269,276
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "662685d7bba3020d9dafbd94e20f3cb62f46946b",
+  "prompts": {},
+  "sessions": {
+    "s_0cb376f166bfad": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fe27f5f6-4694-4b85-b55d-421de68e0181",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
