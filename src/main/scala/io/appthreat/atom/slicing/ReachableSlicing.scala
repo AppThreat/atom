@@ -92,8 +92,6 @@ object ReachableSlicing:
         Languages.PYTHONSRC,
         Languages.RUBYSRC
       )
-  private val PHP_RUBY_LANGUAGES =
-      Set(Languages.PHP, Languages.RUBYSRC)
   private val C_LANGUAGES =
       Set(Languages.NEWC, Languages.C)
   private val JS_LANGUAGES =
@@ -505,7 +503,11 @@ object ReachableSlicing:
     val sourceTagRegex = raw"""(${config.sourceTag.mkString("|")})"""
     val sinkTagRegex   = raw"""(${config.sinkTag.mkString("|")})"""
 
-    val basicFlows = Iterator(collectBasicFlows(atom, sourceTagRegex, sinkTagRegex))
+    val basicFlows = Iterator(
+      if language == Languages.RUBYSRC then
+        collectRubyFlows(atom, sourceTagRegex, sinkTagRegex)
+      else collectBasicFlows(atom, sourceTagRegex, sinkTagRegex)
+    )
 
     val defaultFlows = if defaultTagsMode then
       collectDefaultTagFlows(atom, sourceTagRegex).iterator
@@ -927,7 +929,7 @@ object ReachableSlicing:
       }
 
   private def isJudgedByTags(language: String): Boolean =
-      JS_LANGUAGES.contains(language) || language == Languages.PHP
+      JS_LANGUAGES.contains(language) || language == Languages.PHP || language == Languages.RUBYSRC
 
   private def carriesTag(node: AstNode, tagPattern: Pattern): Boolean =
       node.tag.name.exists(tagPattern.matcher(_).matches)
@@ -1172,7 +1174,11 @@ object ReachableSlicing:
           }
       }
 
+  private def isList(call: Call): Boolean = call.name == Operators.arrayInitializer
+
   private val SANITIZER_TAG = "sanitizer"
+  // the arguments a sink acts on, where it does not act on all of them
+  private val SINK_ARGUMENT_TAG = "sink-argument"
   // A flow through the RESULT of such a call (`allowed.has(x)`, `url.startsWith('/')`) carries a
   // boolean or a number, not the value. Its arguments pass on unchanged, so - unlike a sanitiser -
   // only the call itself on the path neutralises a flow, not an argument of it.
@@ -1213,7 +1219,7 @@ object ReachableSlicing:
         val elements = path.elements.toIndexedSeq
         elements.indices.exists { i =>
           val element = elements(i)
-          covers(element.id()) || enclosingCallId(element).exists(call =>
+          covers(element.id()) || enclosingCallIds(element).exists(call =>
               covers(call) && continuesThrough(element, elements.lift(i + 1), call)
           )
         } ||
@@ -1259,6 +1265,14 @@ object ReachableSlicing:
         case expr: Expression => expr.inCall.headOption.map(_.id())
         case _                => None
 
+  /** The calls a value at `node` is an argument of. In Ruby `h(params[:q].strip)` is written with
+    * accesses and calls inside the argument, of which a path may show the innermost one only.
+    */
+  private def enclosingCallIds(node: AstNode): List[Long] =
+      if ArgumentBinding.isRuby(node) then
+        node.inAstMinusLeaf.takeWhile(!_.isInstanceOf[Method]).collectAll[Call].id.l
+      else enclosingCallId(node).toList
+
   /** The categories of a flow's sink, taken from the tags on the sink and its enclosing call.
     *
     * The sink is the node the flow is reported at. A path the engine continued past a sink - from
@@ -1299,6 +1313,55 @@ object ReachableSlicing:
       flowsFrom(atom.tag.name(sinkTagRegex).parameter),
       flowsFrom(atom.ret.where(_.tag.name(sinkTagRegex)))
     ).flatten
+
+  /** The sinks of a Ruby program are calls. `self` is an argument of most of them and no value
+    * given to them, so identifiers are no sinks of their own: what reaches one as an argument
+    * reaches the call. A call that acts on some of its arguments only (`where("name = ?", name)`
+    * binds its second one) has them tagged, and a flow has to end at one of these.
+    */
+  private def collectRubyFlows(
+    atom: Cpg,
+    sourceTagRegex: String,
+    sinkTagRegex: String
+  ): Iterator[Path] =
+    def flowsFrom(sinks: Iterator[CfgNode]) = sinks.reachableByFlows(
+      atom.tag.name(sourceTagRegex).parameter,
+      atom.tag.name(sourceTagRegex).identifier,
+      atom.tag.name(sourceTagRegex).call,
+      // `ARGV` in `App.new(ARGV)`
+      atom.typeRef.where(_.tag.name(sourceTagRegex))
+    )
+    // What the block of `Dir.chdir(dir) { run(ARGV) }` returns, or the body of a method of the
+    // project that is named like a sink, is part of the result of the call. The sink does not act
+    // on it. The block of a constructor, as in `Tilt::ERBTemplate.new { text }`, makes the object.
+    def hasOwnResult(call: Call): Boolean =
+        call.name != "initialize" && call.argument.exists(_.isInstanceOf[MethodRef]) ||
+            call._callOut.exists { case m: Method => !m.isExternal; case _ => false }
+    def actsOn(call: Call): Iterator[Expression] =
+      // the statement in `User.exists?(["name = '#{name}'"])` is an element of the list
+      val tagged = (call.argument ++ call.argument.isCall.filter(isList).argument)
+          .where(_.tag.nameExact(SINK_ARGUMENT_TAG)).l
+      if tagged.nonEmpty || !hasOwnResult(call) then tagged.iterator
+      else
+        call.argument.filterNot(a =>
+            a.isInstanceOf[MethodRef] || a.argumentIndex == 0 && a.code == "self"
+        )
+    val (narrow, whole) = atom.tag.name(sinkTagRegex).call.l.distinct.partition(actsOn(_).nonEmpty)
+    val toArguments = flowsFrom(narrow.iterator.flatMap(actsOn)).map { path =>
+        path.elements.lastOption match
+          case Some(argument: Expression) =>
+              val around = argument.inCall.headOption
+              Path(path.elements ++ around ++ around.filter(isList).flatMap(_.inCall.headOption))
+          case _ => path
+    }
+    // `eval(gets)`
+    val areSources = narrow.iterator.flatMap(call =>
+        actsOn(call).where(_.tag.name(sourceTagRegex)).map(source => Path(List(source, call)))
+    )
+    flowsFrom(whole.iterator) ++ toArguments ++ areSources ++
+        flowsFrom(atom.tag.name(sinkTagRegex).parameter) ++
+        flowsFrom(atom.ret.where(_.tag.name(sinkTagRegex)))
+  end collectRubyFlows
 
   /** A route's data function (`load`, a loader, a form action - `framework-data`) hands its return
     * value to the page that renders it; only an endpoint's return value is its response.
@@ -1369,7 +1432,10 @@ object ReachableSlicing:
     sourceTagRegex: String,
     sinkTagRegex: String
   ): Iterator[Iterator[Path]] =
-    if !DYNAMIC_LANGUAGES.contains(language) then return Iterator.empty
+    // Ruby's inputs are calls and parameters that have their own tags, see collectRubyFlows: the
+    // arguments of such a call (`self` in `self.params`) hold nothing from outside.
+    if !DYNAMIC_LANGUAGES.contains(language) || language == Languages.RUBYSRC then
+      return Iterator.empty
 
     // Traversals are single-use iterators. These three sets feed several queries and the f2 gate,
     // so they are lists.
@@ -1420,7 +1486,7 @@ object ReachableSlicing:
     language: String,
     sourceTagRegex: String
   ): Iterator[Iterator[Path]] =
-      if PHP_RUBY_LANGUAGES.contains(language) then
+      if language == Languages.PHP then
         Iterator(atom.tag.name(s"($FRAMEWORK_TAG|$FRAMEWORK_INPUT_TAG)").parameter.reachableByFlows(
           atom.tag.name(sourceTagRegex).parameter
         ))

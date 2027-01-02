@@ -109,6 +109,24 @@ class RubyAtomWorkflowTests extends AnyWordSpec with Matchers with BeforeAndAfte
 
   "atom generation for Ruby" should {
 
+      "leave out the directories of specs and dependencies, and no file that is named alike" in {
+          val ignored = Atom.RUBY_IGNORE_REGEX.r
+          Seq(
+            "spec/models/user.rb",
+            "engines/shop/spec/a.rb",
+            "lib/user_spec.rb",
+            "vendor/bundle/a.rb",
+            "app\\docs\\a.rb"
+          ).filterNot(ignored.matches) shouldBe Nil
+          Seq(
+            "app/controllers/vendors_controller.rb",
+            "app/models/special_offer.rb",
+            "lib/inspector.rb",
+            "lib/docs_helper.rb",
+            "aspects/a.rb"
+          ).filter(path => ignored.matches(path) || ignored.findFirstIn(path).nonEmpty) shouldBe Nil
+      }
+
       "build an atom from a Ruby project" in {
           requireGenerator()
           val atomFile = workspace / "generation.atom"
@@ -236,6 +254,58 @@ class RubyAtomWorkflowTests extends AnyWordSpec with Matchers with BeforeAndAfte
               .flatMap(id => nodes.get(id).flatMap(_.obj.get("code").map(_.str)))
           taintedCode should contain("label")
           taintedCode.exists(_.contains("echo #{label}")) shouldBe true
+      }
+  }
+
+  "reachables slicing for Ruby" should {
+
+      /** The lines of `code` at which a flow ends. */
+      def sinkLines(name: String, code: String): Set[Int] =
+        val dir = (workspace / name).createDirectories()
+        (dir / "app.rb").write(code.stripMargin)
+        val sliceFile = workspace / s"$name.json"
+        val result = runAtom(
+          "reachables",
+          "-l",
+          "ruby",
+          "-o",
+          (workspace / s"$name.atom").pathAsString,
+          "-s",
+          sliceFile.pathAsString,
+          dir.pathAsString
+        )
+        result.isRight shouldBe true
+        ujson.read(sliceFile.contentAsString).arr
+            .map(_.obj("flows").arr.last.obj("lineNumber").num.toInt).toSet
+
+      "report a sink that is given the input itself" in {
+          requireGenerator()
+          sinkLines(
+            "direct",
+            """eval(gets)
+            |eval("1")
+            |"""
+          ) shouldBe Set(1)
+      }
+
+      "not take the result of a block for what the call acts on" in {
+          requireGenerator()
+          sinkLines(
+            "blocks",
+            """Dir.chdir("lib") { ARGV[0] }
+            |Dir.chdir(ARGV[0]) { 1 }
+            |"""
+          ) shouldBe Set(2)
+      }
+
+      "report a statement that is given in a list" in {
+          requireGenerator()
+          sinkLines(
+            "lists",
+            """User.exists?(["name = '#{ARGV[0]}'"])
+            |User.exists?(["name = ?", ARGV[0]])
+            |"""
+          ) shouldBe Set(1)
       }
   }
 end RubyAtomWorkflowTests

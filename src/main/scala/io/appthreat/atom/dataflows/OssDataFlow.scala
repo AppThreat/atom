@@ -4,6 +4,7 @@ import io.appthreat.atom.passes.DataDepsPass
 import io.appthreat.dataflowengineoss.DefaultSemantics
 import io.appthreat.dataflowengineoss.passes.reachingdef.{
     PhpSharedValuePass,
+    RubySharedValuePass,
     StaticMemberDefUsePass
 }
 import io.appthreat.dataflowengineoss.semanticsloader.{FlowSemantic, Semantics}
@@ -45,12 +46,14 @@ class OssDataFlow(opts: OssDataFlowOptions)(implicit
     val semantics: Semantics = OssDataFlow.withLanguageFlows(s, cpg)
     // These passes run after the per-method reaching definitions: they add the edges BETWEEN
     // methods that a per-method computation cannot see - a value parked in a static field by one
-    // method and read by another, and in PHP also global variables, references and exceptions.
+    // method and read by another, in PHP also global variables, references
+    // and exceptions, and in Ruby also instance variables, blocks and exceptions.
     val enhancementExecList =
         Iterator(
           new DataDepsPass(cpg, opts.maxNumberOfDefinitions, opts.useFluxEngine)(using semantics),
           new StaticMemberDefUsePass(cpg),
-          new PhpSharedValuePass(cpg)
+          new PhpSharedValuePass(cpg),
+          new RubySharedValuePass(cpg)
         )
     enhancementExecList.zipWithIndex.foreach { case (pass, index) =>
         runPass(pass, context, storeUndoInfo, index)

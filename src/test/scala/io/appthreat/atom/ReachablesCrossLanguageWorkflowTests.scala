@@ -949,7 +949,8 @@ class ReachablesCrossLanguageWorkflowTests extends AnyWordSpec with Matchers wit
                 """require "net/http"
                     |
                     |class UsersController < BaseController
-                    |  def show(user_id)
+                    |  def show
+                    |    user_id = params[:id]
                     |    url = "https://example.com/users/" + user_id.to_s
                     |    Net::HTTP.get(URI(url))
                     |  end
@@ -957,9 +958,11 @@ class ReachablesCrossLanguageWorkflowTests extends AnyWordSpec with Matchers wit
                     |""".stripMargin
               )
           )
-          flows.length should be(2)
-          // The controller parameter must reach the Net::HTTP.get client sink.
-          assertSourceToSinkFlow(flows, "ruby", "user_id", "get", "http-client")
+          flows.length should be(1)
+          // The request parameter must reach the Net::HTTP.get client sink. An action of Rails has
+          // no parameters of its own.
+          // `params` is a call without arguments, which the graph holds as a field access.
+          assertSourceToSinkFlow(flows, "ruby", "<operator>.fieldAccess", "get", "http-client")
       }
   }
 
