@@ -1169,6 +1169,8 @@ object ReachableSlicing:
           }
       }
 
+  private def isList(call: Call): Boolean = call.name == Operators.arrayInitializer
+
   private val SANITIZER_TAG = "sanitizer"
   // the arguments a sink acts on, where it does not act on all of them
   private val SINK_ARGUMENT_TAG = "sink-argument"
@@ -1331,7 +1333,9 @@ object ReachableSlicing:
         call.name != "initialize" && call.argument.exists(_.isInstanceOf[MethodRef]) ||
             call._callOut.exists { case m: Method => !m.isExternal; case _ => false }
     def actsOn(call: Call): Iterator[Expression] =
-      val tagged = call.argument.where(_.tag.nameExact(SINK_ARGUMENT_TAG)).l
+      // the statement in `User.exists?(["name = '#{name}'"])` is an element of the list
+      val tagged = (call.argument ++ call.argument.isCall.filter(isList).argument)
+          .where(_.tag.nameExact(SINK_ARGUMENT_TAG)).l
       if tagged.nonEmpty || !hasOwnResult(call) then tagged.iterator
       else
         call.argument.filterNot(a =>
@@ -1341,7 +1345,8 @@ object ReachableSlicing:
     val toArguments = flowsFrom(narrow.iterator.flatMap(actsOn)).map { path =>
         path.elements.lastOption match
           case Some(argument: Expression) =>
-              Path(path.elements ++ argument.inCall.headOption)
+              val around = argument.inCall.headOption
+              Path(path.elements ++ around ++ around.filter(isList).flatMap(_.inCall.headOption))
           case _ => path
     }
     // `eval(gets)`

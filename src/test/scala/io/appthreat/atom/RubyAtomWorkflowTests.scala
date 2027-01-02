@@ -297,5 +297,15 @@ class RubyAtomWorkflowTests extends AnyWordSpec with Matchers with BeforeAndAfte
             |"""
           ) shouldBe Set(2)
       }
+
+      "report a statement that is given in a list" in {
+          requireGenerator()
+          sinkLines(
+            "lists",
+            """User.exists?(["name = '#{ARGV[0]}'"])
+            |User.exists?(["name = ?", ARGV[0]])
+            |"""
+          ) shouldBe Set(1)
+      }
   }
 end RubyAtomWorkflowTests
