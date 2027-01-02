@@ -14,6 +14,7 @@ import io.shiftleft.codepropertygraph.Cpg
 import io.shiftleft.codepropertygraph.generated.{Languages, Operators}
 import io.shiftleft.codepropertygraph.generated.nodes.*
 import io.shiftleft.semanticcpg.language.*
+import io.shiftleft.semanticcpg.utils.ArgumentBinding
 
 import java.io.{BufferedWriter, FileWriter, File as JFile}
 import java.nio.file.Files
@@ -91,8 +92,6 @@ object ReachableSlicing:
         Languages.PYTHONSRC,
         Languages.RUBYSRC
       )
-  private val PHP_RUBY_LANGUAGES =
-      Set(Languages.PHP, Languages.RUBYSRC)
   private val C_LANGUAGES =
       Set(Languages.NEWC, Languages.C)
   private val JS_LANGUAGES =
@@ -249,7 +248,9 @@ object ReachableSlicing:
             keyOpt.exists(key => canonicalSurvivor.get(key).contains(signature)) &&
             seenSignatures.add(signature)
         }
-        .map { case (_, _, path) => toSlice(path, sourceSinkTagPattern, renderedNodes) }
+        .map { case (_, _, path) =>
+            toSlice(path, sourceSinkTagPattern, sinkTagPattern, renderedNodes)
+        }
         // Backstop: never emit an entry with no evidence. A path whose every element renders to
         // None (untagged operator calls, bare identifiers) carries a purl attribution at best and
         // no flow at all - consumers that count entries would count it as a real finding.
@@ -276,7 +277,7 @@ object ReachableSlicing:
                     passesThroughPredicate(path, predicateCalls) ||
                     passesThroughNeutralizer(path, neutralizerNodeIds)
           )
-              .map(toSlice(_, sourceSinkTagPattern, renderedNodes))
+              .map(toSlice(_, sourceSinkTagPattern, sinkTagPattern, renderedNodes))
               .filter(_.flows.nonEmpty)
     val registrations =
         if JS_LANGUAGES.contains(language) then middlewareRegistrations(atom) else Vector.empty
@@ -399,9 +400,12 @@ object ReachableSlicing:
             .filterNot(_.method.isExternal)
             .l.distinctBy(_.id)
         // An operator call (`hashlib.sha256` read as a value) is not rendered unless a source or
-        // sink tag names it, so it yields no entry and cannot stand for the calls inside it.
+        // sink tag names it or it is a PHP constant, so it yields no entry and cannot stand for
+        // the calls inside it.
         val standalone = algorithmCalls
-            .map(call => call -> toSlice(Path(List(call)), tagPattern, renderedNodes))
+            .map(call =>
+                call -> toSlice(Path(List(call)), tagPattern, tagPattern, renderedNodes)
+            )
             .filter { case (call, entry) => entry.flows.nonEmpty && !reported.contains(call.id) }
         val stating = algorithmCalls.iterator.map(_.id)
             .filter(id => reported.contains(id)).toSet ++ standalone.map(_._1.id)
@@ -499,7 +503,11 @@ object ReachableSlicing:
     val sourceTagRegex = raw"""(${config.sourceTag.mkString("|")})"""
     val sinkTagRegex   = raw"""(${config.sinkTag.mkString("|")})"""
 
-    val basicFlows = Iterator(collectBasicFlows(atom, sourceTagRegex, sinkTagRegex))
+    val basicFlows = Iterator(
+      if language == Languages.RUBYSRC then
+        collectRubyFlows(atom, sourceTagRegex, sinkTagRegex)
+      else collectBasicFlows(atom, sourceTagRegex, sinkTagRegex)
+    )
 
     val defaultFlows = if defaultTagsMode then
       collectDefaultTagFlows(atom, sourceTagRegex).iterator
@@ -905,8 +913,8 @@ object ReachableSlicing:
     * is the last path element; we check its call name (or the call enclosing it).
     *
     * The names are builtins of other languages. A JavaScript call has one of them as a method of a
-    * package or a Node module (`path.join`, `subject.next`), so there the taggers decide: a call
-    * they tagged as a sink is kept.
+    * package or a Node module (`path.join`, `subject.next`), and the `print` of PHP writes to the
+    * page as `echo` does. So there the taggers decide: a call they tagged as a sink is kept.
     */
   private def endsAtNonSink(path: Path, language: String, sinkTagPattern: Pattern): Boolean =
       path.elements.lastOption.exists { last =>
@@ -916,9 +924,12 @@ object ReachableSlicing:
           case _             => None
         call.exists(c =>
             NON_SINK_NAMES.contains(c.name) &&
-                !(JS_LANGUAGES.contains(language) && carriesTag(c, sinkTagPattern))
+                !(isJudgedByTags(language) && carriesTag(c, sinkTagPattern))
         )
       }
+
+  private def isJudgedByTags(language: String): Boolean =
+      JS_LANGUAGES.contains(language) || language == Languages.PHP || language == Languages.RUBYSRC
 
   private def carriesTag(node: AstNode, tagPattern: Pattern): Boolean =
       node.tag.name.exists(tagPattern.matcher(_).matches)
@@ -1163,7 +1174,11 @@ object ReachableSlicing:
           }
       }
 
+  private def isList(call: Call): Boolean = call.name == Operators.arrayInitializer
+
   private val SANITIZER_TAG = "sanitizer"
+  // the arguments a sink acts on, where it does not act on all of them
+  private val SINK_ARGUMENT_TAG = "sink-argument"
   // A flow through the RESULT of such a call (`allowed.has(x)`, `url.startsWith('/')`) carries a
   // boolean or a number, not the value. Its arguments pass on unchanged, so - unlike a sanitiser -
   // only the call itself on the path neutralises a flow, not an argument of it.
@@ -1204,7 +1219,7 @@ object ReachableSlicing:
         val elements = path.elements.toIndexedSeq
         elements.indices.exists { i =>
           val element = elements(i)
-          covers(element.id()) || enclosingCallId(element).exists(call =>
+          covers(element.id()) || enclosingCallIds(element).exists(call =>
               covers(call) && continuesThrough(element, elements.lift(i + 1), call)
           )
         } ||
@@ -1250,6 +1265,14 @@ object ReachableSlicing:
         case expr: Expression => expr.inCall.headOption.map(_.id())
         case _                => None
 
+  /** The calls a value at `node` is an argument of. In Ruby `h(params[:q].strip)` is written with
+    * accesses and calls inside the argument, of which a path may show the innermost one only.
+    */
+  private def enclosingCallIds(node: AstNode): List[Long] =
+      if ArgumentBinding.isRuby(node) then
+        node.inAstMinusLeaf.takeWhile(!_.isInstanceOf[Method]).collectAll[Call].id.l
+      else enclosingCallId(node).toList
+
   /** The categories of a flow's sink, taken from the tags on the sink and its enclosing call.
     *
     * The sink is the node the flow is reported at. A path the engine continued past a sink - from
@@ -1290,6 +1313,55 @@ object ReachableSlicing:
       flowsFrom(atom.tag.name(sinkTagRegex).parameter),
       flowsFrom(atom.ret.where(_.tag.name(sinkTagRegex)))
     ).flatten
+
+  /** The sinks of a Ruby program are calls. `self` is an argument of most of them and no value
+    * given to them, so identifiers are no sinks of their own: what reaches one as an argument
+    * reaches the call. A call that acts on some of its arguments only (`where("name = ?", name)`
+    * binds its second one) has them tagged, and a flow has to end at one of these.
+    */
+  private def collectRubyFlows(
+    atom: Cpg,
+    sourceTagRegex: String,
+    sinkTagRegex: String
+  ): Iterator[Path] =
+    def flowsFrom(sinks: Iterator[CfgNode]) = sinks.reachableByFlows(
+      atom.tag.name(sourceTagRegex).parameter,
+      atom.tag.name(sourceTagRegex).identifier,
+      atom.tag.name(sourceTagRegex).call,
+      // `ARGV` in `App.new(ARGV)`
+      atom.typeRef.where(_.tag.name(sourceTagRegex))
+    )
+    // What the block of `Dir.chdir(dir) { run(ARGV) }` returns, or the body of a method of the
+    // project that is named like a sink, is part of the result of the call. The sink does not act
+    // on it. The block of a constructor, as in `Tilt::ERBTemplate.new { text }`, makes the object.
+    def hasOwnResult(call: Call): Boolean =
+        call.name != "initialize" && call.argument.exists(_.isInstanceOf[MethodRef]) ||
+            call._callOut.exists { case m: Method => !m.isExternal; case _ => false }
+    def actsOn(call: Call): Iterator[Expression] =
+      // the statement in `User.exists?(["name = '#{name}'"])` is an element of the list
+      val tagged = (call.argument ++ call.argument.isCall.filter(isList).argument)
+          .where(_.tag.nameExact(SINK_ARGUMENT_TAG)).l
+      if tagged.nonEmpty || !hasOwnResult(call) then tagged.iterator
+      else
+        call.argument.filterNot(a =>
+            a.isInstanceOf[MethodRef] || a.argumentIndex == 0 && a.code == "self"
+        )
+    val (narrow, whole) = atom.tag.name(sinkTagRegex).call.l.distinct.partition(actsOn(_).nonEmpty)
+    val toArguments = flowsFrom(narrow.iterator.flatMap(actsOn)).map { path =>
+        path.elements.lastOption match
+          case Some(argument: Expression) =>
+              val around = argument.inCall.headOption
+              Path(path.elements ++ around ++ around.filter(isList).flatMap(_.inCall.headOption))
+          case _ => path
+    }
+    // `eval(gets)`
+    val areSources = narrow.iterator.flatMap(call =>
+        actsOn(call).where(_.tag.name(sourceTagRegex)).map(source => Path(List(source, call)))
+    )
+    flowsFrom(whole.iterator) ++ toArguments ++ areSources ++
+        flowsFrom(atom.tag.name(sinkTagRegex).parameter) ++
+        flowsFrom(atom.ret.where(_.tag.name(sinkTagRegex)))
+  end collectRubyFlows
 
   /** A route's data function (`load`, a loader, a form action - `framework-data`) hands its return
     * value to the page that renders it; only an endpoint's return value is its response.
@@ -1360,7 +1432,10 @@ object ReachableSlicing:
     sourceTagRegex: String,
     sinkTagRegex: String
   ): Iterator[Iterator[Path]] =
-    if !DYNAMIC_LANGUAGES.contains(language) then return Iterator.empty
+    // Ruby's inputs are calls and parameters that have their own tags, see collectRubyFlows: the
+    // arguments of such a call (`self` in `self.params`) hold nothing from outside.
+    if !DYNAMIC_LANGUAGES.contains(language) || language == Languages.RUBYSRC then
+      return Iterator.empty
 
     // Traversals are single-use iterators. These three sets feed several queries and the f2 gate,
     // so they are lists.
@@ -1411,7 +1486,7 @@ object ReachableSlicing:
     language: String,
     sourceTagRegex: String
   ): Iterator[Iterator[Path]] =
-      if PHP_RUBY_LANGUAGES.contains(language) then
+      if language == Languages.PHP then
         Iterator(atom.tag.name(s"($FRAMEWORK_TAG|$FRAMEWORK_INPUT_TAG)").parameter.reachableByFlows(
           atom.tag.name(sourceTagRegex).parameter
         ))
@@ -1533,6 +1608,7 @@ object ReachableSlicing:
   private def toSlice(
     path: Path,
     sourceSinkTagPattern: Pattern,
+    sinkTagPattern: Pattern,
     renderedNodes: scala.collection.mutable.Map[Long, RenderedNode]
   ): ReachableFlows =
     val (sliceNodes, purls, _) =
@@ -1544,8 +1620,9 @@ object ReachableSlicing:
                 )
 
                 val shouldAdd = nodeOpt.isDefined && (astNode match
-                  case _: Literal | _: Identifier => !visited.contains(fileLoc)
-                  case _                          => true
+                  case _: Literal | _: Identifier =>
+                      !visited.contains(fileLoc) || isPhpSinkAtEnd(path, astNode, sinkTagPattern)
+                  case _ => true
                 )
 
                 val newNodes = if shouldAdd then nodes :+ nodeOpt.get else nodes
@@ -1554,12 +1631,29 @@ object ReachableSlicing:
     ReachableFlows(flows = sliceNodes.toList, purls = purls)
   end toSlice
 
+  /** Whether `node` is where the path ends and a PHP variable that is a sink itself, as `$f` is in
+    * `$f = $_GET["f"]; $f($x);`. It is shown also where the line has been, or the flow would end
+    * before its sink.
+    */
+  private def isPhpSinkAtEnd(path: Path, node: AstNode, sinkTagPattern: Pattern): Boolean =
+      node match
+        case i: Identifier =>
+            path.elements.lastOption.contains(i) && ArgumentBinding.isPhp(i) &&
+            carriesTag(i, sinkTagPattern)
+        case _ => false
+
   /** True when the node carries a tag matching the run's source or sink tag patterns. Language
     * neutral: an operator call a tagger deliberately marked is by definition a meaningful flow
     * element, even though operator calls are SSA/lowering plumbing as a class.
     */
   private def carriesSourceOrSinkTag(node: AstNode, sourceSinkTagPattern: Pattern): Boolean =
       node.tag.name.exists(sourceSinkTagPattern.matcher(_).matches)
+
+  /** Whether `call` reads a PHP constant that names a crypto algorithm, as `PASSWORD_DEFAULT` does
+    * in `password_hash($p, PASSWORD_DEFAULT)`. It is where a crypto flow starts.
+    */
+  private def isPhpAlgorithm(call: Call): Boolean =
+      ArgumentBinding.isPhp(call) && call.tag.name.exists(_ == CRYPTO_ALGORITHM_TAG)
 
   /** The call an identifier is shown with: its own call, or - where that is lowering with a
     * synthetic code (a template literal is `<operator>.formatString(...)`) - the nearest call
@@ -1669,7 +1763,9 @@ object ReachableSlicing:
           // taggers marked this one as a source or sink. Python lowers `request.form["n"]` to
           // `<operator>.indexAccess` and tags that call as framework-input; dropping it made every
           // Flask-style flow start at an intermediate node instead of its source.
-          if isOperatorCall && !carriesSourceOrSinkTag(c, sourceSinkTagPattern) then
+          if isOperatorCall && !carriesSourceOrSinkTag(c, sourceSinkTagPattern) &&
+            !isPhpAlgorithm(c)
+          then
             (None, purls)
           else
             val resolvedCallee = c.callee(using NoResolve).headOption

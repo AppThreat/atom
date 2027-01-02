@@ -1,6 +1,8 @@
 name: repotests
+# A draft skips the tests, see pr.yml. They run once it is marked as ready for review.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   merge_group:
   workflow_dispatch:
 concurrency:
@@ -37,7 +39,7 @@ jobs:
 
   jvm-testing:
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.code == 'true' && !github.event.pull_request.draft
     strategy:
       fail-fast: false
       matrix:
@@ -168,8 +170,9 @@ jobs:
         if: runner.os == 'macOS'
       - uses: ./.github/actions/github-packages
         with:
-          # Temporary: chen 4.0.23 is not released yet, so build it from main until it is.
-          chen-ref: main
+          # Temporary: this change needs https://github.com/AppThreat/chen/pull/412. Build chen from
+          # main again once that is merged, and use the released chen once 4.0.23 is out.
+          chen-ref: perf/php-large-sites
       - run: |
           sbt --server "stage; createDistribution"
           python -m pip install atom-tools
@@ -252,7 +255,8 @@ jobs:
           JAVA_TOOL_OPTIONS: "-Dfile.encoding=UTF-8"
 
   # The required check for this workflow: one name that stays the same whatever the matrices
-  # hold. It passes when every jvm-testing leg passed, or were skipped because only documentation changed.
+  # hold. It passes when every jvm-testing leg passed, or were skipped because only documentation
+  # changed or the pull request is a draft.
   repotests:
     needs: [changes, jvm-testing]
     if: ${{ always() }}
@@ -262,13 +266,14 @@ jobs:
         env:
           CHANGES: ${{ needs.changes.result }}
           CODE: ${{ needs.changes.outputs.code }}
+          DRAFT: ${{ github.event.pull_request.draft == true }}
         run: |
           set -euo pipefail
           [ "$CHANGES" = success ] || { echo "changes: $CHANGES"; exit 1; }
           check() {
             case "$2" in
               success) ;;
-              skipped) [ "$CODE" != true ] || { echo "$1 skipped although code changed"; exit 1; } ;;
+              skipped) [ "$CODE" != true ] || [ "$DRAFT" = true ] || { echo "$1 skipped although code changed"; exit 1; } ;;
               *) echo "$1: $2"; exit 1 ;;
             esac
           }

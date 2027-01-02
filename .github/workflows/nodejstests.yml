@@ -1,6 +1,8 @@
 name: langtests
+# A draft skips the tests, see pr.yml. They run once it is marked as ready for review.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   merge_group:
   workflow_dispatch:
 concurrency:
@@ -37,7 +39,7 @@ jobs:
 
   lang-testing:
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.code == 'true' && !github.event.pull_request.draft
     strategy:
       fail-fast: false
       matrix:
@@ -131,8 +133,9 @@ jobs:
         if: runner.os == 'Linux'
       - uses: ./.github/actions/github-packages
         with:
-          # Temporary: chen 4.0.23 is not released yet, so build it from main until it is.
-          chen-ref: main
+          # Temporary: this change needs https://github.com/AppThreat/chen/pull/412. Build chen from
+          # main again once that is merged, and use the released chen once 4.0.23 is out.
+          chen-ref: perf/php-large-sites
       - name: atom node tests
         run: |
           sbt --server "stage; createDistribution"
@@ -164,7 +167,7 @@ jobs:
           which scalasem
   nodejs-testing-windows:
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.code == 'true' && !github.event.pull_request.draft
     runs-on: windows-latest
     strategy:
       fail-fast: false
@@ -226,8 +229,9 @@ jobs:
       - uses: sbt/setup-sbt@9491e4c02f17d1c7117b88ca1d882a6eb61c1895  # v1.6.1
       - uses: ./.github/actions/github-packages
         with:
-          # Temporary: chen 4.0.23 is not released yet, so build it from main until it is.
-          chen-ref: main
+          # Temporary: this change needs https://github.com/AppThreat/chen/pull/412. Build chen from
+          # main again once that is merged, and use the released chen once 4.0.23 is out.
+          chen-ref: perf/php-large-sites
       - name: build
         shell: pwsh
         run: |
@@ -257,7 +261,7 @@ jobs:
 
   # The required check for this workflow: one name that stays the same whatever the matrices
   # hold. It passes when every lang-testing and nodejs-testing-windows leg passed, or were skipped
-  # because only documentation changed.
+  # because only documentation changed or the pull request is a draft.
   langtests:
     needs: [changes, lang-testing, nodejs-testing-windows]
     if: ${{ always() }}
@@ -267,13 +271,14 @@ jobs:
         env:
           CHANGES: ${{ needs.changes.result }}
           CODE: ${{ needs.changes.outputs.code }}
+          DRAFT: ${{ github.event.pull_request.draft == true }}
         run: |
           set -euo pipefail
           [ "$CHANGES" = success ] || { echo "changes: $CHANGES"; exit 1; }
           check() {
             case "$2" in
               success) ;;
-              skipped) [ "$CODE" != true ] || { echo "$1 skipped although code changed"; exit 1; } ;;
+              skipped) [ "$CODE" != true ] || [ "$DRAFT" = true ] || { echo "$1 skipped although code changed"; exit 1; } ;;
               *) echo "$1: $2"; exit 1 ;;
             esac
           }

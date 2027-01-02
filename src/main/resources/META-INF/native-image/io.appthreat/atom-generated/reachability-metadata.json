@@ -699,6 +699,11 @@
       "allDeclaredFields" : true
     },
     {
+      "type" : "com.github.javaparser.ast.stmt.LocalEnumDeclarationStmt",
+      "allPublicMethods" : true,
+      "allDeclaredFields" : true
+    },
+    {
       "type" : "com.github.javaparser.ast.stmt.LocalRecordDeclarationStmt",
       "allPublicMethods" : true,
       "allDeclaredFields" : true
@@ -860,6 +865,12 @@
         "typeReached" : "com.google.protobuf.SchemaUtil"
       },
       "type" : "com.google.protobuf.UnknownFieldSetSchema"
+    },
+    {
+      "condition" : {
+        "typeReached" : "com.sun.jna.Native"
+      },
+      "type" : "com.sun.jna.SecurityManagerExposer"
     },
     {
       "condition" : {

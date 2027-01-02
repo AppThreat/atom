@@ -2,9 +2,9 @@ package io.appthreat.atom.slicing
 
 import io.appthreat.dataflowengineoss.DefaultSemantics
 import io.appthreat.dataflowengineoss.language.*
-import io.appthreat.dataflowengineoss.semanticsloader.Semantics
+import io.appthreat.dataflowengineoss.semanticsloader.{PassThroughMapping, Semantics}
 import io.shiftleft.codepropertygraph.Cpg
-import io.shiftleft.codepropertygraph.generated.PropertyNames
+import io.shiftleft.codepropertygraph.generated.{Languages, PropertyNames}
 import io.shiftleft.codepropertygraph.generated.nodes.*
 import io.shiftleft.semanticcpg.language.*
 
@@ -35,7 +35,12 @@ class DataFlowSlicing:
   @volatile private var graphSemantics: Semantics = scala.compiletime.uninitialized
 
   private def buildGraphSemantics(atom: Cpg): Semantics =
-    val extra     = language.map(DefaultSemantics.flowsForLanguage).getOrElse(List.empty)
+    val known = language.map(DefaultSemantics.flowsForLanguage).getOrElse(List.empty)
+    // A node is left out of the slice when nothing says that it keeps its value. The operators of
+    // Ruby leave their operands as they are, as `label` in `"echo #{label}"`.
+    val extra = if language.contains(Languages.RUBYSRC) then
+      known.map(s => s.copy(mappings = s.mappings :+ PassThroughMapping))
+    else known
     val semantics = Semantics.fromList(DefaultSemantics().elements ++ extra)
     // Warm the regex-result cache once, up front: the per-step lookups below only read it,
     // and an unwarmed instance silently never matches regex semantics (the clamping macros).

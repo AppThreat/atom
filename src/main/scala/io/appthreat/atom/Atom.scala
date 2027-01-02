@@ -184,7 +184,10 @@ object Atom:
   // pattern where the frontend matches it whole, so the directory is anchored by either form.
   private[atom] val PHP_IGNORE_REGEX =
       "(.*(samples|examples|docs).*)|((^|.*[/\\\\])vendor[/\\\\].*)"
-  private val RUBY_IGNORE_REGEX = ".*(docs|vendor|spec).*"
+  // Directories and RSpec files, never a part of a name: `inspector.rb`, `special_offers.rb` and
+  // `vendors_controller.rb` are code of the project. ruby_ast_gen reads the same pattern.
+  private[atom] val RUBY_IGNORE_REGEX =
+      "((^|.*[/\\\\])(docs|vendor|spec)[/\\\\].*)|(.*_spec\\.rb)"
 
   private val COMMON_IGNORE_DIRS_ENV = "CHEN_IGNORE_DIRS"
   // Identify directories to ignore for python
@@ -2578,7 +2581,8 @@ object Atom:
           new OssDataFlow(new OssDataFlowOptions(
             maxNumberOfDefinitions = config.maxNumDef,
             useFluxEngine = config.useFluxEngine,
-            extraFlows = dependencySemantics(atom)
+            extraFlows = dependencySemantics(atom),
+            linkCSharedValues = !needsMemorySafetyOverlay(config)
           ))
               .run(new LayerCreatorContext(atom))
       }

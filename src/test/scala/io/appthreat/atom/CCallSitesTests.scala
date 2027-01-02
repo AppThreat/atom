@@ -126,25 +126,20 @@ class CCallSitesTests extends AnyWordSpec with Matchers with AppendedClues with 
   "the records of both frontends" should {
 
       "match the CallSitesRecord schema, and carry the header's resolved path" in {
-          val factory = com.networknt.schema.JsonSchemaFactory.getInstance(
-            com.networknt.schema.SpecVersion.VersionFlag.V4
-          )
-          val schema = factory.getSchema(
+          val errorsOf = JsonSchemas.draft4(
             BFile("specification/schemas/CallSitesRecord.json").newInputStream
           )
-          val mapper = new com.fasterxml.jackson.databind.ObjectMapper()
           ("cdt" :: edg.map(_ => "edg").toList).foreach { frontend =>
-            val records = mapper.readTree(written(frontend)).get("callsites").elements()
-            while records.hasNext do
-              val record = records.next()
-              val errors = schema.validate(record)
-              if !errors.isEmpty then
-                fail(s"the $frontend record $record does not match the schema: $errors")
+              ujson.read(written(frontend)).obj("callsites").arr.foreach { record =>
+                val errors = errorsOf(record.render())
+                if errors.nonEmpty then
+                  fail(s"the $frontend record $record does not match the schema: $errors")
+              }
           }
           // the schema does reject what is not a record: an unknown field, a wrong type
-          schema.validate(mapper.readTree("""{"file":"main.c","noSuchField":1}""")).isEmpty shouldBe
+          errorsOf("""{"file":"main.c","noSuchField":1}""").isEmpty shouldBe
               false
-          schema.validate(mapper.readTree("""{"file":"main.c","isSystem":"yes"}""")).isEmpty shouldBe
+          errorsOf("""{"file":"main.c","isSystem":"yes"}""").isEmpty shouldBe
               false
           // every record whose file includes the library header itself names where it resolved,
           // and the one record of proj.h, which the header reached through main.c's include, does

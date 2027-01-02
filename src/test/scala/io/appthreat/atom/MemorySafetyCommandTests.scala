@@ -1700,17 +1700,13 @@ class MemorySafetyCommandTests extends DataFlowCodeToCpgSuite:
           config.outputSliceFile = out
           MemorySafetyCommands.runMemorySafety(cpg, config, out).isRight shouldBe true
           val text = out.contentAsString
-          val factory = com.networknt.schema.JsonSchemaFactory.getInstance(
-            com.networknt.schema.SpecVersion.VersionFlag.V4
-          )
-          val schema = factory.getSchema(
+          val errorsOf = JsonSchemas.draft4(
             getClass.getResourceAsStream("/sarif/sarif-schema-2.1.0.json")
           )
-          val mapper = new com.fasterxml.jackson.databind.ObjectMapper()
-          val errors = schema.validate(mapper.readTree(text))
+          val errors = errorsOf(text)
           errors.isEmpty shouldBe true
           // and the schema does reject what is not SARIF: a log without a version
-          schema.validate(mapper.readTree("""{"runs": []}""")).isEmpty shouldBe false
+          errorsOf("""{"runs": []}""").isEmpty shouldBe false
 
           val sarif = parse(text).toOption.get
           val run   = sarif.hcursor.downField("runs").downArray
@@ -1751,22 +1747,18 @@ class MemorySafetyCommandTests extends DataFlowCodeToCpgSuite:
           // without the fingerprint must not
           val findings = render(AtomMemorySafetyConfig()).toOption.get
           findings should not be empty
-          val factory = com.networknt.schema.JsonSchemaFactory.getInstance(
-            com.networknt.schema.SpecVersion.VersionFlag.V4
+          val errorsOf = JsonSchemas.draft4(
+            File("specification/schemas/MemorySafetyFinding.json").newInputStream
           )
-          val schema = factory.getSchema(
-            File("specification/schemas/MemorySafetyFinding.json").contentAsString
-          )
-          val mapper = new com.fasterxml.jackson.databind.ObjectMapper()
           findings.foreach { f =>
-              schema.validate(mapper.readTree(f.noSpaces)).isEmpty shouldBe true
+              errorsOf(f.noSpaces).isEmpty shouldBe true
           }
           // the optional purl is accepted when a component owns the file
-          schema.validate(mapper.readTree(findings.head.noSpaces.replace(
+          errorsOf(findings.head.noSpaces.replace(
             "\"function\":",
             "\"purl\": \"pkg:generic/vendlib@1.2.3\", \"function\":"
-          ))).isEmpty shouldBe true
-          schema.validate(mapper.readTree("""{"rule": "MS-BOUND-001"}""")).isEmpty shouldBe false
+          )).isEmpty shouldBe true
+          errorsOf("""{"rule": "MS-BOUND-001"}""").isEmpty shouldBe false
       }
 
       "carry each finding's fingerprint as a partial fingerprint the schema accepts" in {
@@ -1779,15 +1771,11 @@ class MemorySafetyCommandTests extends DataFlowCodeToCpgSuite:
           val findings = render(AtomMemorySafetyConfig()).toOption.get
           // the SARIF schema still accepts the document (the partialFingerprints property bag
           // is part of result), and rejects what is not SARIF
-          val factory = com.networknt.schema.JsonSchemaFactory.getInstance(
-            com.networknt.schema.SpecVersion.VersionFlag.V4
-          )
-          val schema = factory.getSchema(
+          val errorsOf = JsonSchemas.draft4(
             getClass.getResourceAsStream("/sarif/sarif-schema-2.1.0.json")
           )
-          val mapper = new com.fasterxml.jackson.databind.ObjectMapper()
-          schema.validate(mapper.readTree(text)).isEmpty shouldBe true
-          schema.validate(mapper.readTree("""{"runs": []}""")).isEmpty shouldBe false
+          errorsOf(text).isEmpty shouldBe true
+          errorsOf("""{"runs": []}""").isEmpty shouldBe false
           // each result carries the JSON finding's fingerprint under the tool's key
           val results = parse(text).toOption.get.hcursor.downField("runs").downArray
               .downField("results").as[List[io.circe.Json]].toOption.get

@@ -16,7 +16,10 @@ import java.io.{ByteArrayOutputStream, PrintStream}
   */
 class MemorySafetyReuseAtomTests extends AnyWordSpec with Matchers:
 
-  /** Findings from several rule families, so the comparison is not one rule's accident. */
+  /** Findings from several rule families, so the comparison is not one rule's accident. The global
+    * variables are linked between the functions in an atom with data dependencies, and the rules
+    * would take the allocation in `make` for the only, uninitialised, definition in `sum`.
+    */
   private val cSource =
       """#include <stdlib.h>
         |#include <string.h>
@@ -37,6 +40,23 @@ class MemorySafetyReuseAtomTests extends AnyWordSpec with Matchers:
         |    char *p = (char *)malloc(32);
         |    free(p);
         |    free(p);
+        |}
+        |
+        |static unsigned long *files;
+        |static int threads;
+        |
+        |void make(int count)
+        |{
+        |    threads = count;
+        |    files = calloc(count, sizeof(unsigned long));
+        |}
+        |
+        |unsigned long sum(void)
+        |{
+        |    unsigned long total = 0;
+        |    for (int i = 0; i < threads; ++i)
+        |        total += files[i];
+        |    return total;
         |}
         |""".stripMargin
 
