@@ -39,7 +39,7 @@ libraryDependencies ++= Seq(
   ("io.appthreat" %% "c2cpg"     % Versions.chen % Test).classifier("tests"),
   "org.scalatest" %% "scalatest" % "3.2.20"      % Test,
   // validates the SARIF the memory-safety command writes against the official schema
-  "com.networknt" % "json-schema-validator" % "1.5.9" % Test
+  "com.networknt" % "json-schema-validator" % "3.0.9" % Test
 )
 
 excludeDependencies ++= Seq(
